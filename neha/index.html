@@ -216,7 +216,7 @@ const days={
   ['1:30','Lunch','2 to 3 roti, saag or sabzi, dal, raita, salad',810],
   ['4:30','Teatime','Milk or tea with roasted chana, or one laddoo',990],
   ['5:30','Soup and walk','A bowl of veg soup, then the pram walk',1050],
-  ['8:00','Dinner','Paneer or dal sabzi, 2 roti, sabzi',1200],
+  ['8:00','Dinner','Paneer or dal sabzi, 2 roti, salad',1200],
   ['Night','Night feed','A glass of milk if hungry',1500]]
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -276,6 +276,18 @@ const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:(stor
   for(const x of views){document.getElementById('v-'+x).classList.toggle('on',x===v);const t=document.getElementById('t-'+x);if(x===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
   if(views.includes(h)){store.view=h;save()}};
 addEventListener('hashchange',show);show();
+{
+const T=menu[wd],L=x=>x.toLowerCase(),set=(id,i,t)=>{const f=document.querySelectorAll('#'+id+' li .f')[i];if(f)f.textContent=t};
+set('d-neha',0,`${T[2][0]} or vegetable daliya, a glass of milk, 8 to 10 almonds`);
+set('d-neha',2,`${T[3][0]}, ${L(T[5][0])} raita, ${T[9][0]}`);
+set('d-neha',4,`${T[4][0]} soup, then the pram walk`);
+set('d-neha',5,`${T[6][0]}, 2 roti, salad`);
+const pr=/paneer/i.test(T[6][0])?'100 g paneer':/soya/i.test(T[6][0])?'50 g dry soya':'1.5 katori dal';
+set('d-umesh',2,`2 ${L(T[2][0])}, 100 g curd, tea with half a spoon of sugar`);
+set('d-umesh',4,`${T[3][0]}, ${L(T[5][0])} raita, ${T[8][0]}`);
+set('d-umesh',6,`${T[4][0]} soup, a big bowl`);
+set('d-umesh',7,`${T[6][0]} (${pr}), 1 roti, salad`);
+}
 // GROC START
 {
 const G=[
