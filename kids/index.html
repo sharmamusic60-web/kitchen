@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our kids</title>
+<meta name="claude:search" content="One phone app for two children. Switch between a baby's tracker (daily vitamin D tick, CDC milestones, Indian Academy of Pediatrics vaccine dates, growth chart against WHO) and a six-year-old's homeschool tracker (reading, writing and maths goals, writing ladder, practice ticks and a weekly class plan).">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b2240">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--top:light-dark(#2b2240,#1a1526);--topInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;background:light-dark(#fff,#111)}
+.kids{background:var(--top);color:var(--topInk);padding:10px max(3vw,10px) 12px}
+.kids h1{font:800 15px "Baloo 2",sans-serif;margin:0 0 6px;opacity:.85;letter-spacing:.02em}
+.kids div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kids button{font:inherit;min-height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer;text-align:start;padding:6px 12px}
+.kids button b{display:block;font:800 20px "Baloo 2",sans-serif;line-height:1.1}
+.kids button small{font-size:13px;opacity:.85}
+.kids button[aria-pressed=true]{background:#fff;color:#2b2240;border-color:#fff}
+.kids button:focus-visible{outline:3px solid #ffb627;outline-offset:2px}
+.kid[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="kids"><h1>Our kids</h1><div role="group" aria-label="Choose a child"><button type="button" data-kid="viyana" aria-pressed="false"><b>Viyana</b><small>Milestones and vaccines</small></button><button type="button" data-kid="avyaan" aria-pressed="false"><b>Avyaan</b><small>Learning and classes</small></button></div></div>
+<div class="kid" id="kid-viyana" hidden></div><div class="kid" id="kid-avyaan" hidden></div>
+<template id="t-viyana"><style>
+:host{display:block;color-scheme:light dark;
+--bg:light-dark(#fff7f8,#15110f);--ink:light-dark(#21161a,#f6ecee);--soft:light-dark(#6b5a60,#bcaab0);
+--hi:light-dark(#ffc6d3,#f2a7b9);--hiInk:#2a1119;--acc:light-dark(#7a2e57,#e79ac0);--red:light-dark(#b3261e,#ff8a80);
+--ok:light-dark(#1f6b45,#7fd1a3);--card:light-dark(#ffffff,#211a1c);--line:light-dark(#f0dfe3,#3a2f32)}
+*{box-sizing:border-box;min-width:0}
+
+.app{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(18px,4vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+header{background:var(--hi);color:var(--hiInk)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center}
+header h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+header p{margin:6px 0 0;font-size:18px;font-weight:600}
+header svg{width:100%;height:auto;max-height:170px}
+@media(max-width:520px){header .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+nav{position:sticky;top:0;z-index:5;background:var(--acc);display:flex;gap:4px;padding:8px max(3vw,10px)}
+nav a{flex:1;text-align:center;color:light-dark(#fff,#1a0d13);text-decoration:none;font:600 16px "Baloo 2",sans-serif;padding:10px 2px;border-radius:12px;min-height:44px}
+nav a[aria-current=page]{background:var(--hi);color:var(--hiInk)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,5vw,36px);font-weight:800;margin-bottom:6px}
+h3{font-size:21px;font-weight:800;margin:24px 0 10px}
+.sub{color:var(--soft);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.card.alert{border:2px solid var(--red)}
+.big{font:800 30px "Baloo 2",sans-serif;color:var(--acc)}
+.row{display:flex;align-items:center;gap:12px}
+.row>div{flex:1}
+input[type=checkbox]{width:28px;height:28px;accent-color:var(--acc);flex:none}
+button{font:600 17px Mukta,sans-serif;min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--acc);color:light-dark(#fff,#1a0d13);cursor:pointer;padding:0 16px}
+button.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots span{flex:1;text-align:center;font-size:13px;color:var(--soft)}
+.dots i{display:block;height:12px;border-radius:6px;background:var(--line);margin-bottom:2px}
+.dots i.y{background:var(--ok)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+details.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+details.grp.now{border:2px solid var(--acc)}
+details.grp summary{cursor:pointer;padding:12px 16px;font:800 20px "Baloo 2",sans-serif;list-style:none;display:flex;gap:8px;align-items:center;min-height:44px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary b{flex:1}
+details.grp summary small{font:600 15px Mukta,sans-serif;color:var(--soft)}
+details.grp .in{padding:0 16px 12px}
+.area{font:600 14px Mukta,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 2px}
+label.it{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+label.it span{flex:1}
+label.it small{color:var(--ok);font-size:14px;white-space:nowrap}
+.tag{display:inline-block;font:600 13px Mukta,sans-serif;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--soft)}
+.tag.due{background:light-dark(#fde2e0,#4a1f1c);color:var(--red)}
+.tag.soon{background:light-dark(#fff1c9,#3d3417);color:light-dark(#7a5a00,#ffd56b)}
+.tag.ok{background:light-dark(#dcf3e6,#173a28);color:var(--ok)}
+.vac .v{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.vac .v:first-of-type{border-top:0}
+.vac .v span{flex:1}
+.vac .v small{display:block;color:var(--soft);font-size:14px}
+form.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+form.g label{display:grid;gap:2px;font-weight:600;font-size:15px}
+form.g input{font:17px Mukta,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+form.g button{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:7px 4px;border-top:1px solid var(--line)}
+th{color:var(--soft);font-weight:600;border-top:0}
+td small{display:block;color:var(--soft);font-size:13px}
+td button{min-height:36px;min-width:36px;padding:0 8px;background:transparent;color:var(--soft);font-size:20px}
+svg.chart{width:100%;height:auto;display:block}
+.note{font-size:14px;color:var(--soft)}
+.setup input{font:18px Mukta,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%;margin:8px 0}
+textarea{width:100%;min-height:90px;font:14px monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+footer{color:var(--soft);font-size:14px}
+</style><div class="app"><header class="band"><div class="wrap">
+  <div><h1>Viyana's milestones</h1><p id="ageLine">Little steps, every day</p></div>
+  <svg viewBox="0 0 200 150" aria-hidden="true">
+    <circle cx="100" cy="78" r="58" fill="#fff" opacity=".55"/>
+    <circle cx="100" cy="72" r="34" fill="#f6d3b8"/>
+    <path d="M70 62c4-22 52-26 60 0-10-8-22-12-30-4-8-8-22-4-30 4z" fill="#3b2418"/>
+    <circle cx="88" cy="74" r="3.5" fill="#2a1119"/><circle cx="112" cy="74" r="3.5" fill="#2a1119"/>
+    <path d="M90 87q10 8 20 0" stroke="#b3261e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="80" cy="84" r="5" fill="#ffb3c4"/><circle cx="120" cy="84" r="5" fill="#ffb3c4"/>
+    <path d="M60 128q40-30 80 0" fill="#7a2e57"/>
+    <path d="M150 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff"/>
+    <path d="M40 40l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#fff"/>
+  </svg>
+</div></header>
+<nav aria-label="Sections">
+  <a href="#today" data-v="today" aria-current="page">Today</a>
+  <a href="#steps" data-v="steps">Milestones</a>
+  <a href="#vacc" data-v="vacc">Vaccines</a>
+  <a href="#grow" data-v="grow">Growth</a>
+</nav>
+<main>
+<section class="view on band" id="v-today"><div class="wrap">
+  <div class="card setup" id="setup" hidden>
+    <h3 style="margin-top:0">First, Viyana's birth date</h3>
+    <p class="sub">The app works out her age, milestones and vaccine dates from it. It stays on this phone only.</p>
+    <input type="date" id="dobIn" aria-label="Birth date">
+    <button id="dobSave">Save birth date</button>
+  </div>
+  <div id="todayBody"></div>
+</div></section>
+
+<section class="view band" id="v-steps"><div class="wrap">
+  <h2>Milestones</h2>
+  <p class="sub">Tick what she does, and the app keeps the date. Each list is what most babies (3 in 4) can do by that age, from the CDC's 2021 checklists.</p>
+  <div id="mileList"></div>
+  <div class="card"><b>When to talk to the doctor</b><p class="note" style="margin:4px 0 0">If she can't do a few things on the list for her age, or loses a skill she had, mention it at the next visit. Babies grow at their own pace, and the doctor can check if anything needs a look.</p></div>
+</div></section>
+
+<section class="view band" id="v-vacc"><div class="wrap">
+  <h2>Vaccines</h2>
+  <p class="sub">Due dates follow the Indian Academy of Pediatrics schedule (IAP ACVIP 2023). Tick each one when it's given. Your pediatrician's card is the final word on brands and dates.</p>
+  <div id="vacList"></div>
+</div></section>
+
+<section class="view band" id="v-grow"><div class="wrap">
+  <h2>Growth</h2>
+  <p class="sub">Add her weight and length after each check-up. "WHO middle" is the 50th percentile for girls her age. Healthy babies sit above or below it; a steady curve matters more than any one number.</p>
+  <div class="card">
+    <form class="g" id="gForm">
+      <label>Date<input type="date" id="gDate" required></label>
+      <label>Weight (kg)<input type="number" id="gW" step="0.01" min="1" max="30" inputmode="decimal"></label>
+      <label>Length (cm)<input type="number" id="gL" step="0.1" min="30" max="130" inputmode="decimal"></label>
+      <label>Head (cm)<input type="number" id="gH" step="0.1" min="25" max="60" inputmode="decimal"></label>
+      <button type="submit">Add check-up</button>
+      <p class="note" id="gMsg" role="status" style="grid-column:1/-1;margin:0"></p>
+    </form>
+  </div>
+  <div class="card" id="gChartBox"></div>
+  <div class="card" id="gTable"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <details class="card"><summary style="cursor:pointer;font-weight:600;min-height:32px">Settings and backup</summary>
+    <p class="note">Ticks and check-ups are saved on this phone. To move them to another phone, copy the backup text here and paste it there.</p>
+    <p><label>Birth date <input type="date" id="dobEdit" style="font:16px Mukta,sans-serif;min-height:40px"></label></p>
+    <button class="ghost" id="bkCopy" type="button">Copy backup</button>
+    <textarea id="bkText" aria-label="Backup text" placeholder="Paste backup text here to restore"></textarea>
+    <button class="ghost" id="bkLoad" type="button">Restore from pasted text</button>
+    <p class="note" id="bkMsg" role="status"></p>
+  </details>
+  <p>Sources: milestones from the CDC "Learn the Signs. Act Early." checklists (2021); vaccines from the IAP Advisory Committee on Vaccines and Immunization Practices schedule (2023); growth middle line from the WHO Child Growth Standards for girls. This app is a tracker, not medical advice.</p>
+</div></footer></div></template><template id="t-avyaan"><style>
+:host{display:block;color-scheme:light dark;
+--bg:light-dark(#f5f9ff,#0f131a);--ink:light-dark(#101a2a,#eef3fb);--soft:light-dark(#53607a,#a9b4c8);
+--hi:light-dark(#ffb627,#f2a516);--hiInk:#1a1205;--acc:light-dark(#14508c,#8cc2ff);--red:light-dark(#c2410c,#ff9a6b);
+--ok:light-dark(#1f6b45,#7fd1a3);--card:light-dark(#ffffff,#18202c);--line:light-dark(#dde6f3,#2c3646)}
+
+*{box-sizing:border-box;min-width:0}
+
+.app{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(18px,4vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+header{background:var(--acc);color:light-dark(#fff,#0b1626)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center}
+header h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+header p{margin:6px 0 0;font-size:18px;font-weight:600}
+header svg{width:100%;height:auto;max-height:170px}
+nav{position:sticky;top:0;z-index:5;background:var(--hi);display:flex;gap:4px;padding:8px max(3vw,10px)}
+nav a{flex:1;text-align:center;color:var(--hiInk);text-decoration:none;font:600 17px "Baloo 2",sans-serif;padding:10px 2px;border-radius:12px;min-height:44px}
+nav a[aria-current=page]{background:var(--acc);color:light-dark(#fff,#0b1626)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,5vw,36px);font-weight:800;margin-bottom:6px}
+h3{font-size:21px;font-weight:800;margin:24px 0 10px}
+.sub{color:var(--soft);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.big{font:800 30px "Baloo 2",sans-serif;color:var(--acc)}
+.row{display:flex;align-items:center;gap:12px}
+.row>div{flex:1}
+input[type=checkbox]{width:28px;height:28px;accent-color:var(--acc);flex:none}
+button{font:600 17px Mukta,sans-serif;min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--acc);color:light-dark(#fff,#0b1626);cursor:pointer;padding:0 16px}
+button.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+label.it{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+label.it:first-child{border-top:0}
+label.it span{flex:1}
+label.it span small{display:block;color:var(--soft);font-size:14px}
+label.it>small{color:var(--ok);font-size:14px;white-space:nowrap}
+details.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+details.grp.now{border:2px solid var(--acc)}
+details.grp summary{cursor:pointer;padding:12px 16px;font:800 20px "Baloo 2",sans-serif;list-style:none;display:flex;gap:8px;align-items:center;min-height:44px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary b{flex:1}
+details.grp summary small{font:600 15px Mukta,sans-serif;color:var(--soft)}
+details.grp .in{padding:0 16px 12px}
+.area{font:600 14px Mukta,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 2px}
+.tag{display:inline-block;font:600 13px Mukta,sans-serif;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--soft)}
+.tag.now{background:light-dark(#fff1c9,#3d3417);color:light-dark(#7a5a00,#ffd56b)}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ladder li b.n{font:800 22px "Baloo 2",sans-serif;color:var(--acc);text-align:center}
+.ladder li.on{border:2px solid var(--red)}
+.ladder li.on .t::after{content:"Working on this";display:block;color:var(--red);font-size:13px;font-weight:600}
+.ladder li.done .t{opacity:.6}
+.ladder small{display:block;color:var(--soft);font-size:14px}
+.week{display:grid;gap:8px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.day.today{border:2px solid var(--red)}
+.day h4{margin:0 0 4px;font:800 19px "Baloo 2",sans-serif}
+.day.today h4::after{content:" · today";color:var(--red)}
+.day ul{margin:0;padding-left:20px}
+.day li small{color:var(--soft)}
+.edit .cls{border-top:1px solid var(--line);padding:10px 0}
+.edit .cls:first-child{border-top:0}
+.edit .days{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.edit .days label{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;border-radius:10px;border:2px solid var(--line);cursor:pointer;font-weight:600}
+.edit .days input{position:absolute;opacity:0;width:1px;height:1px}
+.edit .days label:has(input:checked){background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1626)}
+.edit .days label:has(input:focus-visible){outline:3px solid var(--red)}
+.edit input[type=time]{font:16px Mukta,sans-serif;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
+.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.count b{display:block;font:800 24px "Baloo 2",sans-serif;color:var(--acc)}
+.count span{color:var(--soft);font-size:14px}
+.note{font-size:14px;color:var(--soft)}
+textarea{width:100%;min-height:90px;font:14px monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+footer{color:var(--soft);font-size:14px}
+</style><div class="app"><header class="band"><div class="wrap">
+  <div><h1>Avyaan's goals</h1><p id="hLine">Learning and classes, one week at a time</p></div>
+  <svg viewBox="0 0 200 150" aria-hidden="true">
+    <circle cx="150" cy="40" r="26" fill="#ffb627"/>
+    <g stroke="#ffb627" stroke-width="5" stroke-linecap="round"><path d="M150 4v6M150 70v6M114 40h6M180 40h6M125 15l4 4M171 61l4 4M175 15l-4 4M129 61l-4 4"/></g>
+    <circle cx="70" cy="95" r="38" fill="#d7f04a"/>
+    <path d="M38 78q32 18 64 0M38 112q32-18 64 0" stroke="#fff" stroke-width="5" fill="none"/>
+    <rect x="120" y="100" width="62" height="38" rx="6" fill="#fff"/>
+    <path d="M128 112h46M128 122h30" stroke="#14508c" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</div></header>
+<nav aria-label="Sections">
+  <a href="#today" data-v="today" aria-current="page">Today</a>
+  <a href="#learn" data-v="learn">Learning</a>
+  <a href="#week" data-v="week">Week</a>
+</nav>
+<main>
+<section class="view on band" id="v-today"><div class="wrap" id="todayBody"></div></section>
+
+<section class="view band" id="v-learn"><div class="wrap">
+  <h2>Learning goals</h2>
+  <p class="sub">Tick a goal once he can do it on his own, on two different days. The app keeps the date. Goals follow India's NIPUN Bharat targets for Balvatika (UKG) and Class 1, with the books and habits from his home plan (Oxford Reading Tree, Math with Confidence, Singapore Math and the others).</p>
+  <h3 style="margin-top:8px">Writing ladder</h3>
+  <p class="sub">Turning sounds into written words, one rung at a time. Tick a rung when he does it without help.</p>
+  <ol class="ladder" id="ladder"></ol>
+  <h3>Goals by year</h3>
+  <div id="goalList"></div>
+</div></section>
+
+<section class="view band" id="v-week"><div class="wrap">
+  <h2>His week</h2>
+  <p class="sub">Tick each class he goes to. The days below are a first guess from how many times a week each class runs, so set the real days and times once with Edit week.</p>
+  <div class="count" id="wkCount"></div>
+  <h3>This week</h3>
+  <div class="week" id="weekList"></div>
+  <p style="margin-top:14px"><button class="ghost" id="editBtn" type="button">Edit week</button></p>
+  <div class="card edit" id="editBox" hidden></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <details class="card"><summary style="cursor:pointer;font-weight:600;min-height:32px">Settings and backup</summary>
+    <p class="note">Ticks and the class plan are saved on this phone. To move them to another phone, copy the backup text here and paste it there.</p>
+    <button class="ghost" id="bkCopy" type="button">Copy backup</button>
+    <textarea id="bkText" aria-label="Backup text" placeholder="Paste backup text here to restore"></textarea>
+    <button class="ghost" id="bkLoad" type="button">Restore from pasted text</button>
+    <p class="note" id="bkMsg" role="status"></p>
+  </details>
+  <p>Sources: year goals from the NIPUN Bharat learning targets (Ministry of Education, India) for Balvatika and Class 1; book goals and practice ticks come from his homeschool plan; the writing ladder is a practice sequence, not an official list.</p>
+</div></footer></div></template>
+<script>
+{
+const MOUNT={};
+MOUNT['viyana']=function(R){
+
+const KEY='viyana-app';
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.m=S.m||{};S.v=S.v||{};S.d=S.d||{};S.g=S.g||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>R.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const addMonths=(d,n)=>{const r=new Date(d.getFullYear(),d.getMonth()+n,d.getDate());if(r.getDate()!==d.getDate())r.setDate(0);return r};
+function twoStep(b,ask,fn){const orig=b.textContent;let armed=false,tm;b.onclick=()=>{if(armed){clearTimeout(tm);armed=false;b.textContent=orig;fn();return}armed=true;b.textContent=ask;tm=setTimeout(()=>{armed=false;b.textContent=orig},4000)}}
+const dob=()=>S.dob?parse(S.dob):null;
+function ageParts(b,t){let m=(t.getFullYear()-b.getFullYear())*12+(t.getMonth()-b.getMonth());if(t.getDate()<b.getDate())m--;const base=addMonths(b,m);const days=Math.round((t-base)/864e5);return{m,days}}
+function ageText(b,t){const {m,days}=ageParts(b,t);const w=Math.floor(days/7);
+  if(m<1)return Math.round((t-b)/864e5/7*10)/10>=1?Math.floor((t-b)/864e5/7)+' weeks old':Math.round((t-b)/864e5)+' days old';
+  if(m<24)return m+(m===1?' month':' months')+(w?', '+w+(w===1?' week':' weeks'):'')+' old';
+  const y=Math.floor(m/12),mm=m%12;return y+' years'+(mm?', '+mm+(mm===1?' month':' months'):'')+' old'}
+const monthsFloat=(b,t)=>(t-b)/864e5/30.4375;
+
+/* CDC milestones (2021), by age in months */
+const MILES=[
+ [2,'2 months',{'Social':['Calms down when spoken to or picked up','Looks at your face','Seems happy to see you when you walk up to her','Smiles when you talk to or smile at her'],'Talking':['Makes sounds other than crying','Reacts to loud sounds'],'Thinking':['Watches you as you move','Looks at a toy for several seconds'],'Moving':['Holds head up when on tummy','Moves both arms and both legs','Opens hands briefly']}],
+ [4,'4 months',{'Social':['Smiles on her own to get your attention','Chuckles when you try to make her laugh','Looks at you, moves, or makes sounds to get or keep your attention'],'Talking':['Coos ("oooo", "aahh")','Makes sounds back when you talk to her','Turns head towards the sound of your voice'],'Thinking':['If hungry, opens mouth when she sees breast or bottle','Looks at her hands with interest'],'Moving':['Holds head steady without support when held','Holds a toy when you put it in her hand','Uses her arm to swing at toys','Brings hands to mouth','Pushes up onto elbows or forearms on tummy']}],
+ [6,'6 months',{'Social':['Knows familiar people','Likes to look at herself in a mirror','Laughs'],'Talking':['Takes turns making sounds with you','Blows "raspberries"','Makes squealing noises'],'Thinking':['Puts things in her mouth to explore them','Reaches to grab a toy she wants','Closes lips to show she doesn\'t want more food'],'Moving':['Rolls from tummy to back','Pushes up with straight arms on tummy','Leans on hands to support herself when sitting']}],
+ [9,'9 months',{'Social':['Is shy, clingy or fearful around strangers','Shows several facial expressions (happy, sad, angry, surprised)','Looks when you call her name','Reacts when you leave (looks, reaches for you, or cries)','Smiles or laughs at peek-a-boo'],'Talking':['Makes sounds like "mamamama" and "babababa"','Lifts arms up to be picked up'],'Thinking':['Looks for things dropped out of sight','Bangs two things together'],'Moving':['Gets to a sitting position by herself','Moves things from one hand to the other','Uses fingers to "rake" food towards herself','Sits without support']}],
+ [12,'12 months',{'Social':['Plays games with you, like pat-a-cake'],'Talking':['Waves "bye-bye"','Calls a parent "mama", "dada" or another special name','Understands "no" (pauses or stops)'],'Thinking':['Puts something in a container, like a block in a cup','Looks for things she sees you hide'],'Moving':['Pulls up to stand','Walks holding on to furniture','Drinks from an open cup as you hold it','Picks up small things between thumb and pointer finger']}],
+ [15,'15 months',{'Social':['Copies other children while playing','Shows you an object she likes','Claps when excited','Hugs a soft toy','Shows you affection (hugs, cuddles, kisses)'],'Talking':['Tries one or two words besides "mama" or "dada"','Looks at a familiar object when you name it','Follows directions given with a gesture and words','Points to ask for something or to get help'],'Thinking':['Tries to use things the right way (phone, cup, book)','Stacks at least two small objects'],'Moving':['Takes a few steps on her own','Uses fingers to feed herself some food']}],
+ [18,'18 months',{'Social':['Moves away from you but looks to make sure you are close','Points to show you something interesting','Puts hands out for you to wash them','Looks at a few pages in a book with you','Helps you dress her (arm through sleeve, lifts foot)'],'Talking':['Tries to say three or more words besides "mama" or "dada"','Follows one-step directions without gestures'],'Thinking':['Copies you doing chores, like sweeping','Plays with toys in a simple way, like pushing a toy car'],'Moving':['Walks without holding on','Scribbles','Drinks from an open cup, may spill sometimes','Feeds herself with her fingers','Tries to use a spoon','Climbs on and off a sofa or chair without help']}],
+ [24,'2 years',{'Social':['Notices when others are hurt or upset','Looks at your face to see how to react in a new situation'],'Talking':['Points to things in a book when you ask','Says at least two words together, like "more milk"','Points to at least two body parts when asked','Uses more gestures, like blowing a kiss or nodding yes'],'Thinking':['Tries switches, knobs or buttons on a toy','Plays with more than one toy at a time','Holds something in one hand while using the other'],'Moving':['Kicks a ball','Runs','Walks up a few stairs with or without help','Eats with a spoon']}],
+ [30,'2½ years',{'Social':['Plays next to other children and sometimes with them','Says "Look at me!" to show what she can do','Follows simple routines, like clean-up time'],'Talking':['Says about 50 words','Says two or more words with an action word, like "doggie run"','Names things in a book when you point and ask','Says words like "I", "me" or "we"'],'Thinking':['Pretends, like feeding a block to a doll','Shows simple problem solving, like using a stool to reach','Follows two-step instructions','Knows at least one colour'],'Moving':['Twists things, like doorknobs or lids','Takes some clothes off by herself','Jumps with both feet','Turns book pages one at a time']}],
+ [36,'3 years',{'Social':['Calms down within 10 minutes after you leave her','Notices other children and joins them to play'],'Talking':['Has a conversation with at least two back-and-forth turns','Asks "who", "what", "where" or "why" questions','Says what action is happening in a picture','Says her first name when asked','Talks well enough for others to understand most of the time'],'Thinking':['Draws a circle when you show her how','Avoids touching hot things when you warn her'],'Moving':['Strings large beads or macaroni','Puts on some clothes by herself','Uses a fork']}]
+];
+
+/* IAP ACVIP 2023 schedule. at: [unit, n] where unit d=days, m=months */
+const VAC=[
+ ['Birth',['d',0],[['bcg','BCG'],['opv0','OPV (oral polio), birth dose'],['hb1','Hepatitis B 1']]],
+ ['6 weeks',['d',42],[['dt1','DTwP/DTaP 1'],['ipv1','IPV 1'],['hib1','Hib 1'],['hb2','Hepatitis B 2'],['rv1','Rotavirus 1'],['pcv1','PCV (pneumococcal) 1']],'DTaP, IPV, Hib and Hep B often come together in one "hexavalent" shot.'],
+ ['10 weeks',['d',70],[['dt2','DTwP/DTaP 2'],['ipv2','IPV 2'],['hib2','Hib 2'],['hb3','Hepatitis B 3'],['rv2','Rotavirus 2'],['pcv2','PCV 2']]],
+ ['14 weeks',['d',98],[['dt3','DTwP/DTaP 3'],['ipv3','IPV 3'],['hib3','Hib 3'],['hb4','Hepatitis B 4'],['rv3','Rotavirus 3 (skip if her brand is the 2-dose one)'],['pcv3','PCV 3']],'Hep B 4 only comes as part of a combination shot.'],
+ ['6 months',['m',6],[['flu1','Influenza 1']]],
+ ['7 months',['m',7],[['flu2','Influenza 2']]],
+ ['6 to 9 months',['m',6],[['tcv','Typhoid conjugate vaccine']]],
+ ['9 months',['m',9],[['mmr1','MMR 1'],['men1','Meningococcal (optional, ask the doctor)']]],
+ ['12 months',['m',12],[['hepa1','Hepatitis A 1']]],
+ ['15 months',['m',15],[['mmr2','MMR 2'],['var1','Varicella (chickenpox) 1'],['pcvb','PCV booster']]],
+ ['16 to 18 months',['m',16],[['dtb1','DTwP/DTaP booster 1'],['hibb1','Hib booster 1'],['ipvb1','IPV booster 1']]],
+ ['18 to 19 months',['m',18],[['hepa2','Hepatitis A 2 (only for the inactivated vaccine)'],['var2','Varicella 2']]],
+ ['4 to 6 years',['m',48],[['dtb2','DTwP/DTaP booster 2'],['ipvb2','IPV booster 2'],['mmr3','MMR 3']]],
+ ['9 to 14 years',['m',108],[['hpv1','HPV 1'],['hpv2','HPV 2 (6 months after HPV 1)']]],
+ ['10 years',['m',120],[['tdap','Tdap']]]
+];
+function vacSchedule(b){
+  const out=VAC.map(([lab,[u,n],items,note])=>({lab,due:u==='d'?addDays(b,n):addMonths(b,n),items,note}));
+  // yearly flu, before the monsoon (mid April), from the season after the first two doses, until age 5
+  const after=addMonths(addMonths(b,7),6),five=addMonths(b,60);
+  for(let y=after.getFullYear();y<=five.getFullYear();y++){const d=new Date(y,3,15);if(d>=after&&d<=five)out.push({lab:'Flu, '+y,due:d,items:[['flu'+y,'Influenza yearly dose']],note:'Yearly before the monsoon, until age 5.'})}
+  return out.sort((a,b)=>a.due-b.due);
+}
+/* WHO girls 50th percentile, months 0-24 */
+const WHO_W=[3.2,4.2,5.1,5.8,6.4,6.9,7.3,7.6,7.9,8.2,8.5,8.7,8.9,9.2,9.4,9.6,9.8,10.0,10.2,10.4,10.6,10.9,11.1,11.3,11.5];
+const WHO_L=[49.1,53.7,57.1,59.8,62.1,64.0,65.7,67.3,68.7,70.1,71.5,72.8,74.0,75.2,76.4,77.5,78.6,79.7,80.7,81.7,82.7,83.7,84.6,85.5,86.4];
+const WHO_H=[33.9,36.5,38.3,39.5,40.6,41.5,42.2,42.8,43.4,43.8,44.2,44.6,44.9,45.2,45.4,45.7,45.9,46.1,46.2,46.4,46.6,46.7,46.9,47.0,47.2];
+const who=(arr,mf)=>{if(mf<0||mf>24)return null;const i=Math.floor(mf),f=mf-i;return i>=24?arr[24]:arr[i]+(arr[i+1]-arr[i])*f};
+
+/* tabs */
+function show(v){R.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  R.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});R.host.scrollIntoView()}
+R.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.v)}));
+
+function renderToday(){
+  const b=dob(),t=today();$('setup').hidden=!!b;
+  if(!b){$('todayBody').innerHTML='';$('ageLine').textContent='Little steps, every day';return}
+  $('ageLine').textContent='Today she is '+ageText(b,t);
+  let h='';
+  // vitamin D
+  const k=iso(t),done=!!S.d[k];
+  let dots='';for(let i=6;i>=0;i--){const d=addDays(t,-i);dots+='<span><i class="'+(S.d[iso(d)]?'y':'')+'"></i>'+(i?['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()]:'Today')+'</span>'}
+  h+='<div class="card"><label class="row" style="cursor:pointer"><input type="checkbox" id="vd" '+(done?'checked':'')+'><div><b>Vitamin D drops today</b><div class="note">Tick when given. Last 7 days below.</div></div></label><div class="dots">'+dots+'</div></div>';
+  // next vaccines
+  const sch=vacSchedule(b);const pend=[];sch.forEach(g=>g.items.forEach(([id,name])=>{if(!S.v[id]&&!/optional/.test(name))pend.push({g,id,name})}));
+  const late=pend.filter(p=>p.g.due<t);const nextG=pend.find(p=>p.g.due>=t);
+  if(late.length){h+='<div class="card alert"><b>Not ticked yet</b><p class="note" style="margin:4px 0 8px">These were due already. If she had them, tick them on the Vaccines tab. If not, ask the doctor about catching up.</p>'+late.slice(0,6).map(p=>'<div>'+esc(p.name)+' <span class="tag due">'+fmt(p.g.due)+'</span></div>').join('')+(late.length>6?'<div class="note">and '+(late.length-6)+' more</div>':'')+'<button class="ghost" style="margin-top:8px" id="lateAll">She had all of these</button></div>'}
+  if(nextG){const g=nextG.g,days=Math.round((g.due-t)/864e5);const names=g.items.filter(([id])=>!S.v[id]).map(x=>x[1]);
+    h+='<div class="card"><div class="note">Next vaccines · '+esc(g.lab)+'</div><div class="big">'+fmt(g.due)+'</div><div>'+(days===0?'Due today':'In '+days+(days===1?' day':' days'))+'</div><div class="note" style="margin-top:6px">'+names.map(esc).join(', ')+'</div></div>'}
+  // milestones now
+  const mf=monthsFloat(b,t);let cur=null,nxt=null;
+  MILES.forEach(g=>{if(g[0]<=mf+0.01)cur=g;else if(!nxt)nxt=g});
+  const prog=g=>{const all=Object.entries(g[2]).flatMap(([a,l])=>l.map((x,i)=>g[0]+'-'+a+'-'+i));const n=all.filter(id=>S.m[id]).length;return[n,all.length]};
+  const mcard=(g,label)=>{const [n,tot]=prog(g);return '<div class="card"><div class="note">'+label+'</div><div class="row"><div><b style="font-size:20px">'+g[1]+' milestones</b><div class="bar"><i style="width:'+(n/tot*100)+'%"></i></div><div class="note">'+n+' of '+tot+' ticked</div></div><button class="ghost" data-go="'+g[0]+'">Open</button></div></div>'};
+  if(cur)h+=mcard(cur,'For her age now');
+  if(nxt)h+=mcard(nxt,'Coming up next');
+  // growth
+  const last=S.g.slice().sort((a,c)=>a.date<c.date?1:-1)[0];
+  if(last){const am=monthsFloat(b,parse(last.date));const bits=[];
+    if(last.w)bits.push(last.w+' kg'+(who(WHO_W,am)?' <span class="note">(WHO middle '+who(WHO_W,am).toFixed(1)+')</span>':''));
+    if(last.l)bits.push(last.l+' cm long'+(who(WHO_L,am)?' <span class="note">(WHO middle '+who(WHO_L,am).toFixed(1)+')</span>':''));
+    h+='<div class="card"><div class="note">Last check-up · '+fmt(parse(last.date))+'</div><div>'+bits.join('<br>')+'</div></div>'}
+  else h+='<div class="card"><b>Growth</b><p class="note" style="margin:4px 0 0">Add her weight and length from the next check-up on the Growth tab.</p></div>';
+  $('todayBody').innerHTML=h;
+  if($('lateAll'))twoStep($('lateAll'),'Tap again to tick all '+late.length,()=>{late.forEach(p=>S.v[p.id]=iso(t));save();renderAll()});
+  $('vd').onchange=e=>{if(e.target.checked)S.d[k]=1;else delete S.d[k];save();renderToday()};
+  R.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{show('steps');const el=$('g'+x.dataset.go);if(el){el.open=true;el.scrollIntoView()}});
+}
+
+function renderMiles(){
+  const b=dob(),mf=b?monthsFloat(b,today()):0;let curAge=null;MILES.forEach(g=>{if(g[0]<=mf+0.01)curAge=g[0]});
+  const nextAge=(MILES.find(g=>g[0]>mf+0.01)||[])[0];
+  $('mileList').innerHTML=MILES.map(([age,lab,areas])=>{
+    let n=0,tot=0;const body=Object.entries(areas).map(([a,list])=>'<div class="area">'+a+'</div>'+list.map((x,i)=>{const id=age+'-'+a+'-'+i;tot++;if(S.m[id])n++;
+      return '<label class="it"><input type="checkbox" data-m="'+id+'" '+(S.m[id]?'checked':'')+'><span>'+esc(x)+'</span>'+(S.m[id]?'<small>'+fmt(parse(S.m[id]))+'</small>':'')+'</label>'}).join('')).join('');
+    const isNow=age===curAge,isNext=age===nextAge;
+    return '<details class="grp'+(isNow?' now':'')+'" id="g'+age+'"'+(isNow||isNext?' open':'')+'><summary><b>'+lab+'</b>'+(isNow?'<span class="tag soon">now</span>':isNext?'<span class="tag">next</span>':'')+'<small>'+n+'/'+tot+'</small></summary><div class="in">'+body+'</div></details>'}).join('');
+  R.querySelectorAll('[data-m]').forEach(c=>c.onchange=()=>{const id=c.dataset.m;if(c.checked)S.m[id]=iso(today());else delete S.m[id];save();const op=[...R.querySelectorAll('details.grp')].filter(d=>d.open).map(d=>d.id);renderMiles();op.forEach(i=>$(i).open=true);renderToday()});
+}
+
+function renderVac(){
+  const b=dob();if(!b){$('vacList').innerHTML='<div class="card">Add her birth date on the Today tab first.</div>';return}
+  const t=today();
+  $('vacList').innerHTML=vacSchedule(b).map(g=>{
+    const left=g.items.filter(([id,nm])=>!S.v[id]&&!/optional/.test(nm)).length;
+    const days=Math.round((g.due-t)/864e5);
+    const tag=!left?'<span class="tag ok">done</span>':days<0?'<span class="tag due">due '+fmt(g.due)+'</span>':days<=30?'<span class="tag soon">'+fmt(g.due)+'</span>':'<span class="tag">'+fmt(g.due)+'</span>';
+    return '<div class="card vac"><div class="row" style="margin-bottom:4px"><div><b style="font-size:19px">'+esc(g.lab)+'</b></div>'+tag+'</div>'+
+      g.items.map(([id,nm])=>'<label class="v"><input type="checkbox" data-v="'+id+'" '+(S.v[id]?'checked':'')+'><span>'+esc(nm)+(S.v[id]?'<small>Given · ticked '+fmt(parse(S.v[id]))+'</small>':'')+'</span></label>').join('')+
+      (g.note?'<p class="note" style="margin:6px 0 0">'+esc(g.note)+'</p>':'')+
+      (left&&days<=0?'<button class="ghost" style="margin-top:8px" data-all="'+g.items.map(x=>x[0]).filter(id=>!/^men/.test(id)).join(',')+'">Tick all as given</button>':'')+'</div>'}).join('')+
+    '<p class="note">The government programme also gives oral polio drops at 6, 10 and 14 weeks and on pulse polio days. Japanese encephalitis and cholera vaccines are only for areas where they are common.</p>';
+  R.querySelectorAll('[data-v]').forEach(c=>c.onchange=()=>{const id=c.dataset.v;if(c.checked)S.v[id]=iso(today());else delete S.v[id];save();renderVac();renderToday()});
+  R.querySelectorAll('[data-all]').forEach(x=>x.onclick=()=>{x.dataset.all.split(',').forEach(id=>{if(!S.v[id])S.v[id]=iso(today())});save();renderVac();renderToday()});
+}
+
+function renderGrow(){
+  const b=dob();const rows=S.g.slice().sort((a,c)=>a.date<c.date?1:-1);
+  $('gTable').innerHTML=rows.length?'<table><tr><th>Date</th><th>Weight</th><th>Length</th><th>Head</th><th></th></tr>'+rows.map(r=>{const am=b?monthsFloat(b,parse(r.date)):-1;
+    const cell=(v,u,arr)=>v?v+' '+u+(who(arr,am)?'<small>WHO '+who(arr,am).toFixed(1)+'</small>':''):'–';
+    return '<tr><td>'+fmt(parse(r.date))+(b?'<small>'+ageText(b,parse(r.date)).replace(' old','')+'</small>':'')+'</td><td>'+cell(r.w,'kg',WHO_W)+'</td><td>'+cell(r.l,'cm',WHO_L)+'</td><td>'+cell(r.h,'cm',WHO_H)+'</td><td><button type="button" aria-label="Delete this check-up" data-del="'+r.t+'">×</button></td></tr>'}).join('')+'</table>':'<p class="note" style="margin:0">No check-ups added yet.</p>';
+  R.querySelectorAll('[data-del]').forEach(x=>twoStep(x,'Delete?',()=>{S.g=S.g.filter(r=>String(r.t)!==x.dataset.del);save();renderGrow();renderToday()}));
+  // chart: weight by age vs WHO middle, 0-24 months
+  const pts=b?S.g.filter(r=>r.w).map(r=>[monthsFloat(b,parse(r.date)),+r.w]).filter(p=>p[0]>=0&&p[0]<=24).sort((a,c)=>a[0]-c[0]):[];
+  if(!pts.length){$('gChartBox').innerHTML='<b>Weight chart</b><p class="note" style="margin:4px 0 0">Shows up once you add a weight.</p>';return}
+  const maxM=Math.min(24,Math.max(6,Math.ceil(pts[pts.length-1][0]+2))),maxW=Math.ceil(Math.max(WHO_W[maxM],...pts.map(p=>p[1]))+1);
+  const W=320,H=180,L=30,B=24,x=m=>L+(m/maxM)*(W-L-8),y=w=>H-B-(w-2)/(maxW-2)*(H-B-8);
+  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weight chart"><g font-size="10" fill="currentColor" opacity=".6">';
+  for(let w=2;w<=maxW;w+=2)s+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y(w)+'" y2="'+y(w)+'" stroke="currentColor" opacity=".15"/><text x="4" y="'+(y(w)+3)+'">'+w+'</text>';
+  const step=maxM>12?3:1;for(let m=0;m<=maxM;m+=step)s+='<text x="'+(x(m)-4)+'" y="'+(H-8)+'">'+m+'</text>';
+  s+='</g><polyline fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4" points="'+WHO_W.slice(0,maxM+1).map((w,m)=>x(m)+','+y(w)).join(' ')+'"/>';
+  s+='<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="'+pts.map(p=>x(p[0])+','+y(p[1])).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="4" fill="var(--acc)"/>').join('')+'</svg>';
+  $('gChartBox').innerHTML='<b>Weight chart</b><div class="note">Kg by age in months. Solid line is Viyana, dashed is the WHO middle for girls.</div>'+s;
+}
+$('gDate').value=iso(today());
+$('gForm').onsubmit=e=>{e.preventDefault();const r={t:Date.now(),date:$('gDate').value,w:$('gW').value,l:$('gL').value,h:$('gH').value};
+  if(!r.date||!(r.w||r.l||r.h)){$('gMsg').textContent='Add a date and at least one measurement.';return}$('gMsg').textContent='';
+  S.g.push(r);save();$('gW').value=$('gL').value=$('gH').value='';renderGrow();renderToday()};
+
+function setDob(v){if(!v)return;S.dob=v;save();$('dobEdit').value=v;renderAll()}
+$('dobSave').onclick=()=>setDob($('dobIn').value);
+$('dobEdit').onchange=e=>setDob(e.target.value);
+$('bkCopy').onclick=()=>{const txt=JSON.stringify(S);$('bkText').value=txt;$('bkText').select();try{navigator.clipboard.writeText(txt)}catch(e){}};
+twoStep($('bkLoad'),'Tap again to replace this phone\'s data',()=>{try{const o=JSON.parse($('bkText').value);if(!o||typeof o!=='object')throw 0;S=o;S.m=S.m||{};S.v=S.v||{};S.d=S.d||{};S.g=S.g||[];save();if(S.dob)$('dobEdit').value=S.dob;renderAll();$('bkMsg').textContent='Restored.'}catch(e){$('bkMsg').textContent='That text is not a backup from this app.'}});
+
+function renderAll(){renderToday();renderMiles();renderVac();renderGrow()}
+if(S.dob)$('dobEdit').value=S.dob;
+renderAll();
+const h0='';if(['steps','vacc','grow'].includes(h0))show(h0);
+// refresh at midnight / when reopened
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
+
+};
+MOUNT['avyaan']=function(R){
+
+{
+const KEY='avyaan-app';
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+const fix=()=>{S.g=S.g||{};S.l=S.l||{};S.p=S.p||{};S.a=S.a||{}};fix();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>R.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt=d=>d.getDate()+' '+MON[d.getMonth()];
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function twoStep(b,ask,fn){const orig=b.textContent;let armed=false,tm;b.onclick=()=>{if(armed){clearTimeout(tm);armed=false;b.textContent=orig;fn();return}armed=true;b.textContent=ask;tm=setTimeout(()=>{armed=false;b.textContent=orig},4000)}}
+
+const GRADE1=new Date(2027,3,1); // Grade 1 homeschool starts 1 Apr 2027
+
+const LADDER=[
+ ['Hears the first sound','Says the first sound of a spoken word: "sun" starts with s.'],
+ ['Hears every sound','Taps out each sound in a 3-letter word: c-a-t.'],
+ ['Builds words with tiles','Makes 3-letter words with letter tiles after hearing them.'],
+ ['Writes 3-letter words','Writes cat, pen, dog by hand after hearing them.'],
+ ['Writes 4-letter words','Writes words like stop, frog, milk (two sounds blended).'],
+ ['Writes a short sentence','Writes a 4 to 5 word sentence you say, like "I can see a dog."'],
+ ['Writes his own sentence','Thinks of a sentence and writes it, spelling by sounds.'],
+ ['Writes 2 to 3 sentences','Tells and writes a few sentences about his day or a picture.']
+];
+
+const GOALS=[
+ ['ukg','UKG, until 27 Mar 2027',{
+  'Reading':['Knows every letter and its sound','Reads simple 2 to 3 letter words','Blends sounds to read new 3-letter words','Reads 10 common sight words (the, is, a, I, to...)','Finishes Oxford Reading Tree phonics stages 1+ to 3'],
+  'Writing':['Holds the pencil correctly','Writes all capital and small letters neatly','Writes his name without help','Writes 3-letter words from sounds (see the ladder)'],
+  'Maths':['Reads numbers up to 10, and then 20','Counts objects up to 20 correctly','Counts aloud to 100','Puts numbers, objects and shapes in order','Says one more and one less than a number up to 10','Names circle, square, triangle and rectangle','Finishes Kindergarten Math with Confidence'],
+  'Habits':['Sits for a 20 to 30 minute lesson','Reads aloud each morning without being asked','Speaks clearly at Thursday show and tell']}],
+ ['g1','Grade 1, from 1 Apr 2027',{
+  'Reading':['Reads small sentences of 4 to 5 simple words','Reads a short unseen story and says what happened','Reads with expression, stopping at full stops','Reads Oxford Reading Tree levels 3 to 5','Finishes Wordly Wise 3000 Book K'],
+  'Writing':['Writes, draws and labels to show his ideas','Writes a sentence with a capital letter and full stop','Copies a sentence he told you (narration)','Writes 2 to 3 sentences about his day','Finishes First Language Lessons Level 1'],
+  'Maths':['Counts objects up to 20, then beyond','Reads and writes numbers up to 99','Adds and subtracts numbers up to 9 in daily life','Knows tens and ones in a 2-digit number','Solves one-step word problems with blocks, then pictures, then numbers','Finishes Singapore Math 1A','Finishes Singapore Math 1B','Finishes Shanghai Maths Project Year 1'],
+  'Speaking':['Talks with friends and teachers about needs and things around him','Asks and answers who, what, where and why questions']}]
+];
+
+const PRACTICE=[['read','Morning reading aloud, 15 minutes'],['phon','Phonics and a reading book'],['write','Handwriting and writing ladder'],['maths','Maths lesson'],['drill','Mental maths drill, 5 minutes'],['err','Review the mistakes notebook'],['piano','Piano practice at home']];
+
+const CLASSES=[
+ ['tennis','Tennis',[1,2,3,4,5]],
+ ['piano','Piano',[1,2,3,4,5]],
+ ['karate','Karate',[1,3,5]],
+ ['art','Art and drawing',[2,4,6]],
+ ['skating','Skating',[2,4]],
+ ['robotics','Robotics',[0,6]],
+ ['show','Show and tell at school',[4]]
+];
+const plan=()=>{const p={};CLASSES.forEach(([id,,days])=>{const s=(S.w||{})[id];p[id]=s?s:{days:days,time:''}});return p};
+
+function show(v){R.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  R.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});R.host.scrollIntoView()}
+R.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.v)}));
+
+const goalIds=g=>Object.entries(g[2]).flatMap(([a,l])=>l.map((x,i)=>g[0]+'-'+a+'-'+i));
+const stage=()=>today()<GRADE1?0:1;
+
+function classesOn(dow){const p=plan();return CLASSES.filter(([id])=>p[id].days.includes(dow)).map(([id,name])=>({id,name,time:p[id].time})).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
+
+function renderToday(){
+  const t=today(),k=iso(t);
+  const dl=Math.round((GRADE1-t)/864e5);
+  $('hLine').textContent=dl>0?'Grade 1 starts in '+dl+' days':'Grade 1 year';
+  let h='';
+  const cls=classesOn(t.getDay());
+  h+='<div class="card"><b style="font-size:20px">Today\'s classes</b>'+(cls.length?cls.map(c=>{const id=k+'|'+c.id;return '<label class="it"><input type="checkbox" data-a="'+id+'" '+(S.a[id]?'checked':'')+'><span>'+esc(c.name)+(c.time?'<small>'+esc(c.time)+'</small>':'')+'</span></label>'}).join(''):'<p class="note" style="margin:4px 0 0">No classes today. A free day.</p>')+'</div>';
+  h+='<div class="card"><b style="font-size:20px">Home practice</b>'+PRACTICE.map(([id,name])=>{const pid=k+'|'+id;return '<label class="it"><input type="checkbox" data-p="'+pid+'" '+(S.p[pid]?'checked':'')+'><span>'+name+'</span></label>'}).join('')+'</div>';
+  // writing rung
+  const rung=LADDER.findIndex((_,i)=>!S.l[i]);
+  h+='<div class="card"><div class="note">Writing ladder</div>'+(rung<0?'<b>All 8 rungs done.</b>':'<b style="font-size:19px">Rung '+(rung+1)+' of 8: '+LADDER[rung][0]+'</b><div class="note">'+LADDER[rung][1]+'</div>')+'<div class="bar"><i style="width:'+(LADDER.filter((_,i)=>S.l[i]).length/8*100)+'%"></i></div></div>';
+  // goals progress
+  GOALS.forEach((g,gi)=>{const ids=goalIds(g),n=ids.filter(i=>S.g[i]).length;
+    h+='<div class="card"><div class="row"><div><b style="font-size:19px">'+g[1]+'</b>'+(gi===stage()?' <span class="tag now">now</span>':'')+'<div class="bar"><i style="width:'+(n/ids.length*100)+'%"></i></div><div class="note">'+n+' of '+ids.length+' goals ticked</div></div><button class="ghost" data-go="'+g[0]+'">Open</button></div></div>'});
+  $('todayBody').innerHTML=h;
+  R.querySelectorAll('[data-a]').forEach(c=>c.onchange=()=>{if(c.checked)S.a[c.dataset.a]=1;else delete S.a[c.dataset.a];save();renderWeek()});
+  R.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{if(c.checked)S.p[c.dataset.p]=1;else delete S.p[c.dataset.p];save();renderWeek()});
+  R.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{show('learn');const el=$('gg-'+x.dataset.go);if(el){el.open=true;el.scrollIntoView()}});
+}
+
+function renderLearn(){
+  const rung=LADDER.findIndex((_,i)=>!S.l[i]);
+  $('ladder').innerHTML=LADDER.map(([t,d],i)=>'<li class="'+(S.l[i]?'done':i===rung?'on':'')+'"><b class="n">'+(i+1)+'</b><div class="t"><b>'+t+'</b><small>'+d+(S.l[i]?' · done '+fmt(parse(S.l[i])):'')+'</small></div><input type="checkbox" aria-label="'+t+'" data-l="'+i+'" '+(S.l[i]?'checked':'')+'></li>').join('');
+  const st=stage();
+  $('goalList').innerHTML=GOALS.map((g,gi)=>{const ids=goalIds(g);let n=0;
+    const body=Object.entries(g[2]).map(([a,list])=>'<div class="area">'+a+'</div>'+list.map((x,i)=>{const id=g[0]+'-'+a+'-'+i;if(S.g[id])n++;return '<label class="it"><input type="checkbox" data-g="'+id+'" '+(S.g[id]?'checked':'')+'><span>'+esc(x)+'</span>'+(S.g[id]?'<small>'+fmt(parse(S.g[id]))+'</small>':'')+'</label>'}).join('')).join('');
+    return '<details class="grp'+(gi===st?' now':'')+'" id="gg-'+g[0]+'"'+(gi===st?' open':'')+'><summary><b>'+g[1]+'</b>'+(gi===st?'<span class="tag now">now</span>':'')+'<small>'+n+'/'+ids.length+'</small></summary><div class="in">'+body+'</div></details>'}).join('');
+  R.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{if(c.checked)S.l[c.dataset.l]=iso(today());else delete S.l[c.dataset.l];save();renderLearn();renderToday()});
+  R.querySelectorAll('[data-g]').forEach(c=>c.onchange=()=>{if(c.checked)S.g[c.dataset.g]=iso(today());else delete S.g[c.dataset.g];save();const op=[...R.querySelectorAll('details.grp')].filter(d=>d.open).map(d=>d.id);renderLearn();op.forEach(i=>$(i).open=true);renderToday()});
+}
+
+function renderWeek(){
+  const t=today(),start=addDays(t,-((t.getDay()+6)%7)); // Monday
+  let planned=0,went=0,prac=0;
+  let html='';
+  for(let i=0;i<7;i++){const d=addDays(start,i),k=iso(d),cls=classesOn(d.getDay());
+    cls.forEach(c=>{if(d<=t){planned++;if(S.a[k+'|'+c.id])went++}});
+    PRACTICE.forEach(([id])=>{if(S.p[k+'|'+id])prac++});
+    html+='<div class="day'+(k===iso(t)?' today':'')+'"><h4>'+DAY[d.getDay()]+' '+fmt(d)+'</h4>'+(cls.length?'<ul>'+cls.map(c=>'<li>'+esc(c.name)+(c.time?' <small>'+esc(c.time)+'</small>':'')+(S.a[k+'|'+c.id]?' <span class="tag now">went</span>':'')+'</li>').join('')+'</ul>':'<span class="note">Free day</span>')+'</div>'}
+  $('weekList').innerHTML=html;
+  $('wkCount').innerHTML='<div><b>'+went+' / '+planned+'</b><span>classes so far this week</span></div><div><b>'+prac+'</b><span>practice ticks this week</span></div>';
+}
+
+function renderEdit(){
+  const p=plan();
+  $('editBox').innerHTML='<p class="note" style="margin-top:0">Tap the days each class runs, and add a start time if you like.</p>'+CLASSES.map(([id,name])=>'<div class="cls"><b>'+name+'</b><div class="days">'+[1,2,3,4,5,6,0].map(dw=>'<label><input type="checkbox" data-ed="'+id+'" value="'+dw+'" '+(p[id].days.includes(dw)?'checked':'')+'>'+DAY[dw]+'</label>').join('')+'</div><label class="note">Start time <input type="time" data-et="'+id+'" value="'+esc(p[id].time||'')+'"></label></div>').join('')+'<button type="button" id="edDone">Done</button>';
+  const upd=id=>{S.w=S.w||{};const days=[...R.querySelectorAll('[data-ed="'+id+'"]:checked')].map(x=>+x.value);S.w[id]={days,time:R.querySelector('[data-et="'+id+'"]').value};save();renderWeek();renderToday()};
+  R.querySelectorAll('[data-ed]').forEach(c=>c.onchange=()=>upd(c.dataset.ed));
+  R.querySelectorAll('[data-et]').forEach(c=>c.onchange=()=>upd(c.dataset.et));
+  $('edDone').onclick=()=>{$('editBox').hidden=true;$('editBtn').hidden=false};
+}
+$('editBtn').onclick=()=>{renderEdit();$('editBox').hidden=false;$('editBtn').hidden=true};
+
+$('bkCopy').onclick=()=>{const txt=JSON.stringify(S);$('bkText').value=txt;$('bkText').select();try{navigator.clipboard.writeText(txt).then(()=>$('bkMsg').textContent='Copied.',()=>{})}catch(e){}};
+twoStep($('bkLoad'),'Tap again to replace this phone\'s data',()=>{try{const o=JSON.parse($('bkText').value);if(!o||typeof o!=='object')throw 0;S=o;fix();save();renderAll();$('bkMsg').textContent='Restored.'}catch(e){$('bkMsg').textContent='That text is not a backup from this app.'}});
+
+function renderAll(){renderToday();renderLearn();renderWeek()}
+renderAll();
+const h0='';if(['learn','week'].includes(h0))show(h0);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
+}
+
+};
+const done={};
+function pick(k){
+  document.querySelectorAll('.kid').forEach(d=>d.hidden=d.id!=='kid-'+k);
+  document.querySelectorAll('[data-kid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kid===k));
+  if(!done[k]){const host=document.getElementById('kid-'+k),R=host.attachShadow({mode:'open'});
+    R.appendChild(document.getElementById('t-'+k).content.cloneNode(true));MOUNT[k](R);done[k]=1}
+  try{localStorage.setItem('kids-last',k)}catch(e){}
+}
+document.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{pick(b.dataset.kid);window.scrollTo(0,0)});
+let last='viyana';try{last=localStorage.getItem('kids-last')||'viyana'}catch(e){}
+pick(MOUNT[last]?last:'viyana');
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
