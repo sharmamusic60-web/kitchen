@@ -88,6 +88,10 @@ button{font:600 18px Mukta,sans-serif;min-width:44px;min-height:44px;border-radi
 button.clear{margin-top:12px;padding:0 16px;background:transparent;color:var(--ink);border:2px solid var(--line)}
 .menu .who{margin:0 0 6px}.menu .who small{display:block;color:var(--soft);font-size:15px}
 .menu dd p:last-child{margin-bottom:0}
+.wkall{display:grid;gap:6px}
+.wkall div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wkall div.on{border:2px solid var(--red)}
+.wkall div.on b::after{content:" · today";color:var(--red);font-weight:600}
 footer{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
 </style>
@@ -135,6 +139,23 @@ footer{color:var(--soft);font-size:14px}
   <h3 id="wk-title">Today's workout</h3>
   <div class="wk" id="wk"></div>
   <p class="note">Use the DLF club in Panchkula, or the two 5 kg dumbbells at home when you're away. Walk instead of running or jumping for the first two months.</p>
+  <h3>Your workout week</h3>
+  <div class="wkall" id="wkall"></div>
+  <div class="wk" style="margin-top:10px">
+    <b>Strength A (club)</b>
+    <ul><li>Leg press, 3 × 12</li><li>Chest press, 3 × 12</li><li>Lat pulldown, 3 × 12</li><li>Seated row, 3 × 12</li><li>Plank, 3 × 30 seconds</li></ul>
+    <b>Strength B (club)</b>
+    <ul><li>Goblet squat, 3 × 12</li><li>Shoulder press, 3 × 12</li><li>Light Romanian deadlift, 3 × 12</li><li>Cable row, 3 × 12</li><li>Dead bug, 3 × 12</li></ul>
+    <b>At home (two 5 kg dumbbells), 3 rounds</b>
+    <ul><li>Chair squats, 12</li><li>Push-ups against a table, 10</li><li>Dumbbell rows, 12 each arm</li><li>Shoulder press, 12</li><li>Glute bridge, 15</li><li>Plank, 30 seconds</li></ul>
+    <p class="note">Start light and add reps before weight. Warm up with 5 minutes of brisk walking first.</p>
+  </div>
+  <h3>Steps</h3>
+  <ul class="rules">
+    <li>8,000 steps a day until the end of January, then 10,000.</li>
+    <li>15 minutes walking after lunch and after the market closes.</li>
+    <li>Check the count on your phone at 9 PM, and walk indoors if you're short.</li>
+  </ul>
   <h3>At the desk</h3>
   <ul class="rules">
     <li>Stand and walk 5 minutes every hour, except the first and last 30 minutes of the session.</li>
@@ -167,7 +188,16 @@ footer{color:var(--soft);font-size:14px}
     <b>2 to 3 times a week, 2 rounds of 10</b>
     <ul><li>Wall push-ups</li><li>Glute bridges</li><li>Chair squats</li><li>Bird-dog</li></ul>
   </div>
-  <p class="note">Feed the baby before exercise, wear a supportive bra, and stop if anything hurts or bleeding returns.</p>
+  <div class="wkall" style="margin-top:10px">
+    <div><b>Monday</b><span>Pram walk 30 min, light strength</span></div>
+    <div><b>Tuesday</b><span>Pram walk 30 to 45 min</span></div>
+    <div><b>Wednesday</b><span>Pram walk 30 min, light strength</span></div>
+    <div><b>Thursday</b><span>Pram walk 30 to 45 min</span></div>
+    <div><b>Friday</b><span>Pram walk 30 min, light strength</span></div>
+    <div><b>Saturday</b><span>Longer walk, 45 min</span></div>
+    <div><b>Sunday</b><span>Rest, easy family walk</span></div>
+  </div>
+  <p class="note">Breathing and pelvic floor squeezes every day. Feed the baby before exercise, wear a supportive bra, and stop if anything hurts or bleeding returns.</p>
   <h3>Sweets</h3>
   <p>Postpartum laddoos are part of your food: one a day at teatime, not at night. The rest stays in the closed box.</p>
   <h3>Milestones (Friday, same scale)</h3>
@@ -283,6 +313,7 @@ const H='At home: chair squats, table push-ups, 5 kg rows, 5 kg shoulder press, 
 const plan=[['Monday','Strength A',A,H],['Tuesday','Brisk or incline walk 40 min, then core',[],''],['Wednesday','Strength B',B,H],['Thursday','Cardio 40 min',['Cycle, pool or tennis at the club'],''],['Friday','Strength A',A,H],['Saturday','Long walk 60 min or tennis',[],''],['Sunday','Rest',['Easy walk with the family'],'']];
 const p=plan[wd];
 document.getElementById('wk-title').textContent=`Today's workout: ${p[0]}`;
+document.getElementById('wkall').innerHTML=plan.map((x,i)=>`<div class="${i===wd?'on':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 document.getElementById('wk').innerHTML=`<b>${p[1]}</b>${p[2].length?'<ul>'+p[2].map(x=>`<li>${x}</li>`).join('')+'</ul>':''}${p[3]?`<p class="note">${p[3]}</p>`:''}`;
 
 const miles={

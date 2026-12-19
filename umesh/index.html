@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umesh's plan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d2b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#14130f);--ink:light-dark(#1c1a14,#f4efe2);--soft:light-dark(#5d5747,#b9b2a0);
+--hi:light-dark(#f2b705,#e0a800);--hiInk:#1c1a14;--grn:light-dark(#1f4d2b,#7fc28e);--red:light-dark(#c8102e,#ff6b7d);
+--card:light-dark(#ffffff,#1f1d17);--line:light-dark(#ece3cc,#34302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--hi);color:var(--hiInk)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+header h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+header p{margin:8px 0 0;font-size:17px;max-width:30ch}
+header svg{width:100%;height:auto;max-height:260px}
+@media(max-width:520px){header .wrap{grid-template-columns:1fr}header svg{max-height:190px}}
+nav{position:sticky;top:0;z-index:5;background:var(--grn);display:flex;gap:6px;padding:8px max(5vw,16px)}
+nav a{flex:1;text-align:center;color:light-dark(#fff,#0f1a12);text-decoration:none;font:600 17px "Baloo 2",sans-serif;padding:10px 4px;border-radius:12px;min-height:44px}
+nav a[aria-current=page]{background:var(--hi);color:var(--hiInk)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(28px,5vw,40px);font-weight:800;margin-bottom:6px}
+h3{font-size:22px;font-weight:800;margin:28px 0 10px}
+.sub{color:var(--soft);margin:0 0 14px}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.targets div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.targets b{display:block;font:800 28px "Baloo 2",sans-serif;color:var(--grn)}
+.targets span{color:var(--soft);font-size:15px}
+ol.day{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ol.day li{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+ol.day li.now{border:2px solid var(--red)}
+ol.day li.now .t::after{content:"Next";display:block;color:var(--red);font-size:13px;font-weight:600}
+ol.day .t{font:800 17px "Baloo 2",sans-serif}
+ol.day .w{font-weight:600}ol.day .f{color:var(--soft);font-size:15px}
+ol.day li.done .w,ol.day li.done .f{text-decoration:line-through;opacity:.55}
+input[type=checkbox]{width:28px;height:28px;accent-color:var(--grn);justify-self:center}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+.count{display:flex;flex-wrap:wrap;gap:10px}
+.count div{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px}
+.count div>span{flex:1}
+.count b{font:800 26px "Baloo 2",sans-serif}
+button{font:600 18px Mukta,sans-serif;min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--grn);color:light-dark(#fff,#0f1a12);cursor:pointer}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.wk ul{margin:8px 0 0;padding-left:20px}
+.miles{display:grid;gap:6px}
+.miles div{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:15px}
+.miles i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.miles i::before{content:"";display:block;height:100%;width:var(--p);background:var(--grn)}
+.miles div.next{font-weight:600;color:var(--red)}
+.miles div.next i::before{background:var(--red)}
+.miles em{font-style:normal;text-align:end}
+.warn{background:light-dark(#fde8eb,#3a1a1f);border-radius:14px;padding:12px 14px;margin:14px 0}
+.menu{display:grid;gap:10px}
+.menu article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.menu article.today{border:2px solid var(--red)}
+.menu h4{margin:0 0 6px;font:800 20px "Baloo 2",sans-serif}
+.menu article.today h4::after{content:" · today / आज";color:var(--red)}
+.menu dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px}
+.menu dt{color:var(--soft)}.menu dd{margin:0}
+.menu dd small{display:block;color:var(--soft);font-size:15px}
+.rules{padding-left:20px}.rules li{margin-bottom:6px}
+.rules small,.por small{display:block;color:var(--soft);font-size:15px}
+.por{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.por div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.por ul{margin:6px 0 0;padding-left:20px}
+.groc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.groc fieldset{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0}
+.groc legend{font:800 18px "Baloo 2",sans-serif;padding:0 4px}
+.groc label{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+.groc label:first-of-type{border-top:0}
+.groc label small{display:block;color:var(--soft);font-size:15px}
+.groc input:checked+span{text-decoration:line-through;opacity:.55}
+.groc input{width:24px;height:24px}
+button.clear{margin-top:12px;padding:0 16px;background:transparent;color:var(--ink);border:2px solid var(--line)}
+.menu .who{margin:0 0 6px}.menu .who small{display:block;color:var(--soft);font-size:15px}
+.menu dd p:last-child{margin-bottom:0}
+.wkall{display:grid;gap:6px}
+.wkall div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wkall div.on{border:2px solid var(--red)}
+.wkall div.on b::after{content:" · today";color:var(--red);font-weight:600}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Our healthy kitchen</h1>
+    <p>Your day, your workouts and milestones, plus Neha's plan and the week's menu.</p>
+  </div>
+  <svg viewBox="0 0 320 240" role="img" aria-label="A steel thali with dal, curd, paneer sabzi, rotis and salad">
+    <ellipse cx="160" cy="214" rx="132" ry="18" fill="#000" opacity=".12"/>
+    <circle cx="160" cy="120" r="112" fill="#c9ccd1"/>
+    <circle cx="160" cy="120" r="100" fill="#e3e5e8"/>
+    <path d="M86 52a100 100 0 0 1 120-20" stroke="#fff" stroke-width="6" fill="none" opacity=".7" stroke-linecap="round"/>
+    <g><circle cx="112" cy="82" r="30" fill="#aeb2b8"/><circle cx="112" cy="82" r="25" fill="#e9b42a"/><circle cx="104" cy="76" r="4" fill="#fff3c4"/></g>
+    <g><circle cx="194" cy="70" r="28" fill="#aeb2b8"/><circle cx="194" cy="70" r="23" fill="#fbfaf5"/><path d="M180 66q14-8 28 0" stroke="#e7e2d4" stroke-width="3" fill="none"/></g>
+    <g><circle cx="226" cy="136" r="30" fill="#aeb2b8"/><circle cx="226" cy="136" r="25" fill="#4f8a3a"/><rect x="214" y="126" width="9" height="9" rx="2" fill="#fbf5e6"/><rect x="228" y="138" width="9" height="9" rx="2" fill="#fbf5e6"/><rect x="216" y="142" width="8" height="8" rx="2" fill="#fbf5e6"/></g>
+    <g><ellipse cx="128" cy="160" rx="46" ry="30" fill="#d9a35c"/><ellipse cx="122" cy="152" rx="44" ry="28" fill="#e8bd78"/><circle cx="108" cy="146" r="3" fill="#a8702e"/><circle cx="134" cy="158" r="3" fill="#a8702e"/><circle cx="124" cy="142" r="2.5" fill="#a8702e"/></g>
+    <g><circle cx="180" cy="186" r="9" fill="#d7263d"/><circle cx="196" cy="180" r="9" fill="#e9eef0"/><circle cx="196" cy="180" r="5" fill="#9cc57a"/><rect x="160" y="172" width="22" height="7" rx="3" fill="#f2a541" transform="rotate(-20 171 175)"/></g>
+  </svg>
+</div></header>
+
+<nav aria-label="Whose page">
+  <a href="#umesh" id="t-umesh">Umesh</a>
+  <a href="#neha" id="t-neha">Neha</a>
+  <a href="#cook" id="t-cook">Menu · खाना</a>
+</nav>
+
+<main>
+<section class="view band" id="v-umesh"><div class="wrap">
+  <h2>Umesh: 117 to 92 kg</h2>
+  <p class="sub">The first 4 to 5 kg should come off in about 4 weeks, as the extra water goes. After that, about 0.6 kg a week. Goal date Friday 3 Sep 2027. See the doctor for a check-up before the big changes.</p>
+  <div class="targets">
+    <div><b>1,900</b><span>kcal a day, over 6 small eats</span></div>
+    <div><b>125 g</b><span>protein a day</span></div>
+    <div><b>8,000</b><span>steps (10,000 from February)</span></div>
+    <div><b>3 L</b><span>water, 7 hours sleep</span></div>
+  </div>
+  <h3>Today</h3>
+  <ol class="day" id="d-umesh"></ol>
+  <p class="note">Ticks and counts are kept on this phone only and start fresh each day.</p>
+  <h3>Water and walks</h3>
+  <div class="count" id="c-umesh"></div>
+  <h3 id="wk-title">Today's workout</h3>
+  <div class="wk" id="wk"></div>
+  <p class="note">Use the DLF club in Panchkula, or the two 5 kg dumbbells at home when you're away. Walk instead of running or jumping for the first two months.</p>
+  <h3>Your workout week</h3>
+  <div class="wkall" id="wkall"></div>
+  <div class="wk" style="margin-top:10px">
+    <b>Strength A (club)</b>
+    <ul><li>Leg press, 3 × 12</li><li>Chest press, 3 × 12</li><li>Lat pulldown, 3 × 12</li><li>Seated row, 3 × 12</li><li>Plank, 3 × 30 seconds</li></ul>
+    <b>Strength B (club)</b>
+    <ul><li>Goblet squat, 3 × 12</li><li>Shoulder press, 3 × 12</li><li>Light Romanian deadlift, 3 × 12</li><li>Cable row, 3 × 12</li><li>Dead bug, 3 × 12</li></ul>
+    <b>At home (two 5 kg dumbbells), 3 rounds</b>
+    <ul><li>Chair squats, 12</li><li>Push-ups against a table, 10</li><li>Dumbbell rows, 12 each arm</li><li>Shoulder press, 12</li><li>Glute bridge, 15</li><li>Plank, 30 seconds</li></ul>
+    <p class="note">Start light and add reps before weight. Warm up with 5 minutes of brisk walking first.</p>
+  </div>
+  <h3>Steps</h3>
+  <ul class="rules">
+    <li>8,000 steps a day until the end of January, then 10,000.</li>
+    <li>15 minutes walking after lunch and after the market closes.</li>
+    <li>Check the count on your phone at 9 PM, and walk indoors if you're short.</li>
+  </ul>
+  <h3>At the desk</h3>
+  <ul class="rules">
+    <li>Stand and walk 5 minutes every hour, except the first and last 30 minutes of the session.</li>
+    <li>Take phone calls standing or walking.</li>
+    <li>After the 7:30 PM dinner, only the eat-anytime foods (veg sticks, clear soup, chaach) during evening US work.</li>
+  </ul>
+  <h3>Milestones (Friday, fasted, before tea)</h3>
+  <div class="miles" id="m-umesh"></div>
+</div></section>
+
+<section class="view band" id="v-neha"><div class="wrap">
+  <h2>Neha: 85 to 72 kg, gently</h2>
+  <p class="sub">About 1.5 kg a month while breastfeeding, goal Friday 27 Aug 2027. Check with your doctor before starting exercise or eating less.</p>
+  <div class="targets">
+    <div><b>1,800+</b><span>kcal a day, never less</span></div>
+    <div><b>75 g</b><span>protein a day</span></div>
+    <div><b>3 L</b><span>water: a glass at every feed</span></div>
+    <div><b>30 min</b><span>pram walk, building to 45</span></div>
+  </div>
+  <div class="warn">If milk drops, the baby seems hungrier, or there are fewer wet nappies: eat more, slow down and tell the doctor. No fasting, detox teas or fat burners while feeding.</div>
+  <h3>Today</h3>
+  <ol class="day" id="d-neha"></ol>
+  <p class="note">Times are a guide; feeds come first. Ticks are kept on this phone only.</p>
+  <h3>Water</h3>
+  <div class="count" id="c-neha"></div>
+  <h3>Movement, once the doctor agrees</h3>
+  <div class="wk">
+    <b>Every day</b>
+    <ul><li>Pram walk 20 to 30 minutes, building to 45</li><li>5 minutes of deep belly breathing and pelvic floor squeezes</li></ul>
+    <b>2 to 3 times a week, 2 rounds of 10</b>
+    <ul><li>Wall push-ups</li><li>Glute bridges</li><li>Chair squats</li><li>Bird-dog</li></ul>
+  </div>
+  <div class="wkall" style="margin-top:10px">
+    <div><b>Monday</b><span>Pram walk 30 min, light strength</span></div>
+    <div><b>Tuesday</b><span>Pram walk 30 to 45 min</span></div>
+    <div><b>Wednesday</b><span>Pram walk 30 min, light strength</span></div>
+    <div><b>Thursday</b><span>Pram walk 30 to 45 min</span></div>
+    <div><b>Friday</b><span>Pram walk 30 min, light strength</span></div>
+    <div><b>Saturday</b><span>Longer walk, 45 min</span></div>
+    <div><b>Sunday</b><span>Rest, easy family walk</span></div>
+  </div>
+  <p class="note">Breathing and pelvic floor squeezes every day. Feed the baby before exercise, wear a supportive bra, and stop if anything hurts or bleeding returns.</p>
+  <h3>Sweets</h3>
+  <p>Postpartum laddoos are part of your food: one a day at teatime, not at night. The rest stays in the closed box.</p>
+  <h3>Milestones (Friday, same scale)</h3>
+  <div class="miles" id="m-neha"></div>
+</div></section>
+
+<section class="view band" id="v-cook"><div class="wrap">
+  <h2>Weekly menu · हफ़्ते का खाना</h2>
+  <p class="sub">Winter menu, vegetarian, no eggs. Six small meals a day, so nobody stays hungry. Each meal shows what to serve Umesh bhaiya and Neha bhabhi. Today comes first, then the rest of the week. आज का दिन सबसे ऊपर है।</p>
+  <div class="menu" id="menu"></div>
+  <h3>Eat anytime · कभी भी खा सकते हैं</h3>
+  <ul class="rules">
+    <li>Cucumber, carrot and mooli sticks with green chutney or lemon <small>खीरा, गाजर, मूली, हरी चटनी या नींबू के साथ</small></li>
+    <li>Clear veg soup, chaach, green tea <small>सब्ज़ियों का पतला सूप, छाछ, ग्रीन टी</small></li>
+    <li>Salad with every lunch and dinner, as much as they want <small>हर खाने के साथ सलाद, जितना चाहें</small></li>
+  </ul>
+  <h3>Winter foods to keep small · सर्दी में कम रखें</h3>
+  <ul class="rules">
+    <li>Gajar halwa, til-gur laddoo, pinni: one small piece on Sunday only <small>गाजर हलवा, तिल-गुड़ लड्डू, पिन्नी: सिर्फ़ रविवार, छोटा टुकड़ा</small></li>
+    <li>Pakoras and fried snacks: skip, or air-fry <small>पकौड़े और तला हुआ: नहीं, या एयर-फ्राई</small></li>
+    <li>Butter or ghee on makki roti and saag: only on Sunday, 1 tsp <small>मक्की रोटी, साग पर मक्खन या घी: सिर्फ़ रविवार, 1 चम्मच</small></li>
+    <li>No sugar in ABC juice or raita <small>ABC जूस और रायते में चीनी नहीं</small></li>
+  </ul>
+  <h3>Portions · कितना बनाना है</h3>
+  <div class="por">
+    <div><b>Umesh bhaiya · उमेश भैया</b><ul>
+      <li>Lunch 2 roti, dinner 1 roti, no ghee <small>दोपहर 2 रोटी, रात 1 रोटी, बिना घी</small></li>
+      <li>1.5 katori dal <small>डेढ़ कटोरी दाल</small></li>
+      <li>Dinner: 100 g paneer or 50 g dry soya <small>रात: 100 ग्राम पनीर या 50 ग्राम सूखा सोया</small></li>
+      <li>Big plate of salad, raita with lunch <small>बड़ी प्लेट सलाद, दोपहर में रायता</small></li>
+    </ul></div>
+    <div><b>Neha bhabhi · नेहा भाभी</b><ul>
+      <li>2 to 3 roti, 1 tsp ghee is fine <small>2-3 रोटी, 1 चम्मच घी ठीक है</small></li>
+      <li>1 full katori dal, 1 bowl curd <small>1 कटोरी दाल, 1 कटोरी दही</small></li>
+      <li>Breakfast: poha or daliya with milk and almonds <small>नाश्ता: पोहा या दलिया, दूध और बादाम</small></li>
+      <li>Glass of milk at night if she asks <small>रात को दूध, अगर माँगें</small></li>
+    </ul></div>
+  </div>
+  <h3>Kitchen rules · रसोई के नियम</h3>
+  <ol class="rules">
+    <li>Measure oil with a teaspoon: 1 tsp per person per dish. <small>तेल चम्मच से नापें: हर सब्ज़ी में एक व्यक्ति के लिए 1 चम्मच।</small></li>
+    <li>Dinner on the table by 7:30 PM. <small>रात का खाना 7:30 बजे तक तैयार।</small></li>
+    <li>Umesh's tea: half a spoon of sugar for 2 weeks, then none. <small>उमेश भैया की चाय: 2 हफ़्ते आधा चम्मच चीनी, फिर बिना चीनी।</small></li>
+    <li>No fried snacks on weekdays. Tawa or air-fry instead. <small>हफ़्ते में तला हुआ नहीं। तवे पर बनाएँ।</small></li>
+    <li>Sweets stay in the closed box in the cupboard, not on the table. <small>मिठाई बंद डिब्बे में अलमारी में रखें, मेज़ पर नहीं।</small></li>
+  </ol>
+  <h3>Grocery checklist · सामान की लिस्ट</h3>
+  <p class="sub">Amounts for one week for Umesh and Neha. Add more for the rest of the family. Check on Sunday evening, buy fresh things twice a week. Ticks stay on this phone only. एक हफ़्ते का सामान, उमेश भैया और नेहा भाभी के लिए।</p>
+  <div class="groc" id="groc"></div>
+  <button type="button" id="groc-clear" class="clear">Clear all ticks · सब हटाएँ</button>
+  <h3>Night before · रात को तैयारी</h3>
+  <ul class="rules" id="prep"></ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">A plan to follow, not medical advice. The doctor's word comes first for both Umesh and Neha.</div></footer>
+
+<script>
+{
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const wd=(now.getDay()+6)%7; // Monday = 0
+const mins=now.getHours()*60+now.getMinutes();
+let store={};
+try{store=JSON.parse(localStorage.getItem('umesh-plan')||'{}')}catch(e){store={}}
+if(store.day!==today)store={day:today,tick:{},cnt:{}};
+const save=()=>{try{localStorage.setItem('umesh-plan',JSON.stringify(store))}catch(e){}};
+
+const days={
+ umesh:[
+  ['6:30','Wake','Warm water with lemon. Fridays: weigh in before tea',390],
+  ['6:45','Workout','Yeast protein in water after',405],
+  ['8:15','Breakfast','2 stuffed chillas (besan, moong or ragi) with green chutney, 100 g curd, tea with half a spoon of sugar',495],
+  ['11:00','Mid-market','1 scoop whey in water, plus ABC juice (150 ml, no sugar) or a guava, orange or amla',660],
+  ['1:00','Lunch','2 protein-atta or makki roti, big bowl of winter sabzi or saag, raita, mooli-gajar salad, chaach',780],
+  ['3:45','After the close','15 min walk, tea, 30 g roasted chana or makhana',945],
+  ['5:30','Soup time','1 big bowl of the day\'s veg soup',1050],
+  ['7:30','Dinner','100 g paneer or 50 g soya dish, 1 roti, sabzi, salad',1170],
+  ['9:30','If hungry','Cucumber, carrot or mooli sticks with chutney. Gym days: haldi milk, no sugar',1290],
+  ['11:00','Sleep','7 hours, even after late calls',1380]],
+ neha:[
+  ['8:30','Breakfast','Stuffed chilla or vegetable daliya, a glass of milk, 8 to 10 almonds',510],
+  ['11:00','Mid-morning','ABC juice or a fruit, and a bowl of curd',660],
+  ['1:30','Lunch','2 to 3 roti, saag or sabzi, dal, raita, salad',810],
+  ['4:30','Teatime','Milk or tea with roasted chana, or one laddoo',990],
+  ['5:30','Soup and walk','A bowl of veg soup, then the pram walk',1050],
+  ['8:00','Dinner','Paneer or dal sabzi, 2 roti, salad',1200],
+  ['Night','Night feed','A glass of milk if hungry',1500]]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const who of ['umesh','neha']){
+  const list=days[who];
+  const next=list.findIndex(x=>x[3]>=mins);
+  const ol=document.getElementById('d-'+who);
+  ol.innerHTML=list.map((x,i)=>{
+    const id=`${who}-${i}`,on=store.tick[id];
+    return `<li class="${on?'done':''} ${i===next?'now':''}"><span class="t">${x[0]}</span><span><span class="w">${x[1]}</span><br><span class="f">${x[2]}</span></span><input type="checkbox" id="k-${id}" aria-label="Done: ${esc(x[1])}" ${on?'checked':''}></li>`}).join('');
+  ol.addEventListener('change',e=>{const id=e.target.id.slice(2);store.tick[id]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);save()});
+}
+
+const counters={umesh:[['water','Glasses of water',12],['walk','Hourly desk walks',6]],neha:[['water','Glasses of water',12]]};
+for(const who in counters){
+  const box=document.getElementById('c-'+who);
+  const draw=()=>{box.innerHTML=counters[who].map(([k,l,goal])=>{const v=store.cnt[who+k]||0;return `<div><span>${l}<br><b>${v}</b> / ${goal}</span><button data-k="${who+k}" data-d="-1" aria-label="One less">−</button><button data-k="${who+k}" data-d="1" aria-label="One more">+</button></div>`}).join('')};
+  draw();
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;store.cnt[k]=Math.max(0,(store.cnt[k]||0)+Number(b.dataset.d));save();draw()});
+}
+
+const A=['Leg press, 3 × 12','Chest press, 3 × 12','Lat pulldown, 3 × 12','Seated row, 3 × 12','Plank, 3 × 30 seconds'];
+const B=['Goblet squat, 3 × 12','Shoulder press, 3 × 12','Light Romanian deadlift, 3 × 12','Cable row, 3 × 12','Dead bug, 3 × 12'];
+const H='At home: chair squats, table push-ups, 5 kg rows, 5 kg shoulder press, glute bridge, plank. 3 rounds.';
+const plan=[['Monday','Strength A',A,H],['Tuesday','Brisk or incline walk 40 min, then core',[],''],['Wednesday','Strength B',B,H],['Thursday','Cardio 40 min',['Cycle, pool or tennis at the club'],''],['Friday','Strength A',A,H],['Saturday','Long walk 60 min or tennis',[],''],['Sunday','Rest',['Easy walk with the family'],'']];
+const p=plan[wd];
+document.getElementById('wk-title').textContent=`Today's workout: ${p[0]}`;
+document.getElementById('wkall').innerHTML=plan.map((x,i)=>`<div class="${i===wd?'on':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+document.getElementById('wk').innerHTML=`<b>${p[1]}</b>${p[2].length?'<ul>'+p[2].map(x=>`<li>${x}</li>`).join('')+'</ul>':''}${p[3]?`<p class="note">${p[3]}</p>`:''}`;
+
+const miles={
+ umesh:{start:117,end:92,unit:'kg',rows:[['2026-12-25',115.5,129],['2027-01-01',114.5,128],['2027-01-15',112,125],['2027-02-12',109.6,123],['2027-03-12',107.2,120],['2027-04-09',104.8,118],['2027-05-07',102.4,115],['2027-06-04',100,113],['2027-07-02',97.6,110],['2027-07-30',95.2,108],['2027-08-27',92.8,106],['2027-09-03',92,105]]},
+ neha:{start:85,end:72,rows:[['2027-01-15',83.5],['2027-02-12',82],['2027-03-12',80.5],['2027-04-09',79],['2027-05-07',77.5],['2027-06-04',76],['2027-07-02',74.5],['2027-07-30',73],['2027-08-27',72]]}
+};
+const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+for(const who in miles){
+  const M=miles[who],span=M.start-M.end;
+  const next=M.rows.findIndex(r=>r[0]>=today);
+  document.getElementById('m-'+who).innerHTML=M.rows.map((r,i)=>`<div class="${i===next?'next':''}"><span>${fmt(r[0])}</span><i style="--p:${Math.round((M.start-r[1])/span*100)}%"></i><em>${r[1]} kg${r[2]?`<br><small>${r[2]} cm</small>`:''}</em></div>`).join('');
+}
+
+const menu=[
+ ['Monday','सोमवार',['Moong chilla stuffed with paneer and palak','मूंग चीला, पनीर-पालक भरकर'],['Sarson saag, mooli salad, chaach','सरसों का साग, मूली सलाद, छाछ'],['Tomato-carrot','टमाटर-गाजर'],['Cucumber','खीरा'],['Paneer bhurji with peas','मटर पनीर भुर्जी'],'ABC',['2 makki or protein-atta roti, no ghee','2 मक्की या प्रोटीन आटा रोटी, बिना घी'],['2 to 3 makki or protein-atta roti, 1 tsp ghee is fine','2-3 मक्की या प्रोटीन आटा रोटी, 1 चम्मच घी ठीक है']],
+ ['Tuesday','मंगलवार',['Ragi-besan chilla with onion and tomato','रागी-बेसन चीला, प्याज़-टमाटर'],['Methi matar, dal','मेथी मटर, दाल'],['Palak','पालक'],['Beetroot','चुकंदर'],['Soya chunks with gobhi','सोया चंक्स गोभी'],'fruit',['2 protein-atta roti, no ghee','2 प्रोटीन आटा रोटी, बिना घी'],['2 to 3 roti, 1 tsp ghee is fine','2-3 रोटी, 1 चम्मच घी ठीक है']],
+ ['Wednesday','बुधवार',['Besan chilla with grated lauki and carrot','बेसन चीला, लौकी-गाजर कद्दूकस'],['Rajma, big salad','राजमा, बड़ी प्लेट सलाद'],['Mixed veg','मिक्स वेज'],['Lauki','लौकी'],['Tawa paneer tikka with capsicum and onion, mint chutney','तवा पनीर टिक्का, शिमला मिर्च-प्याज़, पुदीना चटनी'],'ABC',['1 roti or a small bowl of rice','1 रोटी या छोटी कटोरी चावल'],['2 roti or a bowl of rice','2 रोटी या एक कटोरी चावल']],
+ ['Thursday','गुरुवार',['Moong dal chilla','मूंग दाल चीला'],['Palak dal, gobhi-gajar sabzi','पालक दाल, गोभी-गाजर सब्ज़ी'],['Carrot-ginger','गाजर-अदरक'],['Bathua','बथुआ'],['Soya keema with peas','सोया कीमा मटर'],'fruit',['2 protein-atta roti, no ghee','2 प्रोटीन आटा रोटी, बिना घी'],['2 to 3 roti, 1 tsp ghee is fine','2-3 रोटी, 1 चम्मच घी ठीक है']],
+ ['Friday','शुक्रवार',['Methi besan chilla','मेथी बेसन चीला'],['Chole, onion salad','छोले, प्याज़ सलाद'],['Tomato','टमाटर'],['Cucumber','खीरा'],['Palak paneer','पालक पनीर'],'ABC',['1 roti, no ghee','1 रोटी, बिना घी'],['2 roti','2 रोटी']],
+ ['Saturday','शनिवार',['Ragi chilla','रागी चीला'],['Bathua or palak paratha, made on the tawa with 1 tsp oil','बथुआ या पालक परांठा, तवे पर 1 चम्मच तेल में'],['Sweet corn and veg','स्वीट कॉर्न वेज'],['Mint-onion','पुदीना-प्याज़'],['Soya with mixed veg','सोया मिक्स सब्ज़ी'],'fruit',['2 parathas','2 परांठे'],['2 to 3 parathas','2-3 परांठे']],
+ ['Sunday','रविवार',['Moong chilla with paneer stuffing','मूंग चीला, पनीर भरकर'],['Sarson saag, a small piece of gur after','सरसों का साग, बाद में छोटा टुकड़ा गुड़'],['Palak','पालक'],['Beetroot','चुकंदर'],['Masoor dal, seasonal sabzi','मसूर दाल, मौसमी सब्ज़ी'],'ABC',['2 makki roti with 1 tsp white butter','2 मक्की रोटी, 1 चम्मच सफ़ेद मक्खन'],['2 to 3 makki roti with white butter','2-3 मक्की रोटी, सफ़ेद मक्खन के साथ']]
+];
+document.getElementById('menu').innerHTML=menu.map((d,i)=>[d,i]).sort((x,y)=>((x[1]-wd+7)%7)-((y[1]-wd+7)%7)).map(([d,i])=>{
+const pr=/paneer/i.test(d[6][0])?['100 g paneer','100 ग्राम पनीर']:/soya/i.test(d[6][0])?['50 g dry soya','50 ग्राम सूखा सोया']:['1.5 katori dal','डेढ़ कटोरी दाल'];
+const fr=d[7]==='ABC'?['ABC juice, 150 ml, no sugar','ABC जूस 150 मिली, बिना चीनी']:['Guava, orange or amla','अमरूद, संतरा या आंवला'];
+const row=(t,th,u,uh,n,nh)=>`<dt>${t}<br>${th}</dt><dd><p class="who"><b>Umesh bhaiya:</b> ${u}<small>उमेश भैया: ${uh}</small></p><p class="who"><b>Neha bhabhi:</b> ${n}<small>नेहा भाभी: ${nh}</small></p></dd>`;
+return `<article class="${i===wd?'today':''}"><h4>${d[0]} · ${d[1]}</h4><dl>
+${row('Breakfast','नाश्ता',`2 ${d[2][0].toLowerCase()}, 100 g curd, tea with half a spoon of sugar`,`2 ${d[2][1]}, 100 ग्राम दही, आधा चम्मच चीनी की चाय`,`${d[2][0]} or vegetable daliya, a glass of milk, 8 to 10 almonds`,`${d[2][1]} या सब्ज़ी वाला दलिया, एक गिलास दूध, 8-10 बादाम`)}
+${row('11 AM','11 बजे',fr[0],fr[1],`${fr[0]}, a bowl of curd`,`${fr[1]}, एक कटोरी दही`)}
+${row('Lunch','दोपहर',`${d[3][0]}, ${d[5][0].toLowerCase()} raita, ${d[8][0]}`,`${d[3][1]}, ${d[5][1]} रायता, ${d[8][1]}`,`${d[3][0]}, ${d[5][0].toLowerCase()} raita, ${d[9][0]}`,`${d[3][1]}, ${d[5][1]} रायता, ${d[9][1]}`)}
+${row('4 PM','4 बजे','Tea and 30 g roasted chana or makhana','चाय और 30 ग्राम भुना चना या मखाना','Milk or tea with roasted chana, or one laddoo','दूध या चाय, भुना चना या एक लड्डू')}
+${row('5:30 PM','शाम',`${d[4][0]} soup, a big bowl`,`${d[4][1]} सूप, बड़ा कटोरा`,`${d[4][0]} soup, a bowl`,`${d[4][1]} सूप, एक कटोरा`)}
+${row('Dinner, 7:30','रात 7:30',`${d[6][0]} (${pr[0]}), 1 roti without ghee, big salad`,`${d[6][1]} (${pr[1]}), 1 रोटी बिना घी, बड़ी प्लेट सलाद`,`${d[6][0]}, 2 roti, salad`,`${d[6][1]}, 2 रोटी, सलाद`)}
+</dl><p class="who"><b>Night:</b> a glass of milk for Neha bhabhi if she asks<small>रात: नेहा भाभी माँगें तो एक गिलास दूध</small></p></article>`}).join('');
+
+const views=['umesh','neha','cook'];
+const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:(store.view||'umesh');
+  for(const x of views){document.getElementById('v-'+x).classList.toggle('on',x===v);const t=document.getElementById('t-'+x);if(x===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+  if(views.includes(h)){store.view=h;save()}};
+addEventListener('hashchange',show);show();
+{
+const T=menu[wd],L=x=>x.toLowerCase(),set=(id,i,t)=>{const f=document.querySelectorAll('#'+id+' li .f')[i];if(f)f.textContent=t};
+set('d-neha',0,`${T[2][0]} or vegetable daliya, a glass of milk, 8 to 10 almonds`);
+set('d-neha',2,`${T[3][0]}, ${L(T[5][0])} raita, ${T[9][0]}`);
+set('d-neha',4,`${T[4][0]} soup, then the pram walk`);
+set('d-neha',5,`${T[6][0]}, 2 roti, salad`);
+const pr=/paneer/i.test(T[6][0])?'100 g paneer':/soya/i.test(T[6][0])?'50 g dry soya':'1.5 katori dal';
+set('d-umesh',2,`2 ${L(T[2][0])}, 100 g curd, tea with half a spoon of sugar`);
+set('d-umesh',4,`${T[3][0]}, ${L(T[5][0])} raita, ${T[8][0]}`);
+set('d-umesh',6,`${T[4][0]} soup, a big bowl`);
+set('d-umesh',7,`${T[6][0]} (${pr}), 1 roti, salad`);
+}
+// GROC START
+{
+const G=[
+ ['Fresh vegetables, buy twice a week','ताज़ी सब्ज़ी, हफ़्ते में दो बार',[
+  ['Sarson 2 kg, bathua 500 g','सरसों 2 किलो, बथुआ 500 ग्राम'],['Palak 1.5 kg, methi 4 bunches','पालक 1.5 किलो, मेथी 4 गड्डी'],['Carrots 3 kg','गाजर 3 किलो'],['Tomatoes 3 kg','टमाटर 3 किलो'],['Onions 2 kg','प्याज़ 2 किलो'],['Beetroot 1.5 kg','चुकंदर 1.5 किलो'],['Mooli 1 kg, cucumber 2 kg','मूली 1 किलो, खीरा 2 किलो'],['Gobhi 2, lauki 1, bhindi 500 g, capsicum 4','गोभी 2, लौकी 1, भिंडी 500 ग्राम, शिमला मिर्च 4'],['Green peas 1 kg','हरी मटर 1 किलो'],['Ginger, garlic, green chilli, lemons','अदरक, लहसुन, हरी मिर्च, नींबू'],['Coriander and mint','धनिया और पुदीना']]],
+ ['Fruit','फल',[['Apples 1 kg (for ABC juice)','सेब 1 किलो (ABC जूस)'],['Guava, oranges or amla 2 kg','अमरूद, संतरा या आंवला 2 किलो']]],
+ ['Milk and paneer','दूध और पनीर',[['Toned milk 2 litres a day (tea, curd, Neha)','टोंड दूध रोज़ 2 लीटर (चाय, दही, नेहा भाभी)'],['Paneer 1 kg, in two lots','पनीर 1 किलो, दो बार में'],['Curd set every night','दही रोज़ रात को जमाएँ']]],
+ ['Flours and grains','आटा और अनाज',[['Protein atta 2 kg','प्रोटीन आटा 2 किलो'],['Makki atta 1 kg','मक्की का आटा 1 किलो'],['Besan 1 kg','बेसन 1 किलो'],['Ragi flour 500 g','रागी आटा 500 ग्राम'],['Daliya 500 g, poha 500 g','दलिया 500 ग्राम, पोहा 500 ग्राम'],['Rice, small amount','चावल, थोड़ा']]],
+ ['Dals and soya','दाल और सोया',[['Yellow moong dal 1 kg','पीली मूंग दाल 1 किलो'],['Rajma 500 g, kabuli chana 500 g','राजमा 500 ग्राम, काबुली चना 500 ग्राम'],['Chana dal 250 g, masoor dal 250 g','चना दाल 250 ग्राम, मसूर दाल 250 ग्राम'],['Soya chunks 500 g','सोया चंक्स 500 ग्राम'],['Frozen sweet corn 500 g','फ्रोज़न स्वीट कॉर्न 500 ग्राम']]],
+ ['Snacks and nuts','नमकीन और मेवा',[['Roasted chana 500 g','भुना चना 500 ग्राम'],['Makhana 200 g','मखाना 200 ग्राम'],['Almonds 250 g','बादाम 250 ग्राम'],['Gur, a small piece for Sunday','गुड़, रविवार के लिए छोटा टुकड़ा']]],
+ ['Shelf, check monthly','अलमारी, महीने में देखें',[['Mustard oil 1 litre','सरसों का तेल 1 लीटर'],['Ghee and white butter, small','घी और सफ़ेद मक्खन, थोड़ा'],['Haldi, jeera, ajwain, hing, red chilli','हल्दी, जीरा, अजवाइन, हींग, लाल मिर्च'],['Garam masala, chaat masala, black salt','गरम मसाला, चाट मसाला, काला नमक'],['Green tea','ग्रीन टी'],['Whey and yeast protein (Umesh)','व्हे और यीस्ट प्रोटीन (उमेश भैया)']]]
+];
+const P=[['Every night','हर रात','Set curd','दही जमाएँ'],['Sunday night','रविवार रात','Soak moong dal for Monday chilla','सोमवार के चीले के लिए मूंग दाल भिगोएँ'],['Tuesday night','मंगलवार रात','Soak rajma for Wednesday lunch','बुधवार के लिए राजमा भिगोएँ'],['Wednesday night','बुधवार रात','Soak moong dal for Thursday chilla','गुरुवार के चीले के लिए मूंग दाल भिगोएँ'],['Thursday night','गुरुवार रात','Soak chole for Friday lunch','शुक्रवार के लिए छोले भिगोएँ'],['Saturday night','शनिवार रात','Soak moong dal for Sunday chilla','रविवार के चीले के लिए मूंग दाल भिगोएँ'],['Soya days','सोया वाले दिन','Soak soya chunks in hot water 30 minutes before cooking','पकाने से 30 मिनट पहले सोया गर्म पानी में भिगोएँ']];
+let T={};try{T=JSON.parse(localStorage.getItem('fam-groc')||'{}')}catch(e){T={}}
+const box=document.getElementById('groc');
+box.innerHTML=G.map((g,i)=>`<fieldset><legend>${g[0]} · ${g[1]}</legend>${g[2].map((x,j)=>`<label><input type="checkbox" id="g-${i}-${j}" ${T['g-'+i+'-'+j]?'checked':''}><span>${x[0]}<small>${x[1]}</small></span></label>`).join('')}</fieldset>`).join('');
+const put=()=>{try{localStorage.setItem('fam-groc',JSON.stringify(T))}catch(e){}};
+box.addEventListener('change',e=>{T[e.target.id]=e.target.checked;put()});
+document.getElementById('groc-clear').addEventListener('click',()=>{T={};put();box.querySelectorAll('input').forEach(c=>c.checked=false)});
+document.getElementById('prep').innerHTML=P.map(x=>`<li><b>${x[0]}:</b> ${x[2]}<small>${x[1]}: ${x[3]}</small></li>`).join('');
+addEventListener('claude:export',e=>e.detail.setRows('#groc',G.flatMap((g,i)=>g[2].map((x,j)=>({Group:g[0],Item:x[0],Hindi:x[1],Have:T['g-'+i+'-'+j]?'yes':'no'})))));
+}
+// GROC END
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
