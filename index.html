@@ -87,6 +87,8 @@ button{font:600 18px Mukta,sans-serif;min-width:44px;min-height:44px;border-radi
 .groc input:checked+span{text-decoration:line-through;opacity:.55}
 .groc input{width:24px;height:24px}
 button.clear{margin-top:12px;padding:0 16px;background:transparent;color:var(--ink);border:2px solid var(--line)}
+.menu .who{margin:0 0 6px}.menu .who small{display:block;color:var(--soft);font-size:15px}
+.menu dd p:last-child{margin-bottom:0}
 footer{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
 </style>
@@ -114,7 +116,7 @@ footer{color:var(--soft);font-size:14px}
 <main>
 <section class="view band on" id="v-cook"><div class="wrap">
   <h2>Weekly menu · हफ़्ते का खाना</h2>
-  <p class="sub">Winter menu, vegetarian, no eggs. Six small meals a day, so nobody stays hungry. Today is marked. आज का दिन लाल रंग में है।</p>
+  <p class="sub">Winter menu, vegetarian, no eggs. Six small meals a day, so nobody stays hungry. Each meal shows what to serve Umesh bhaiya and Neha bhabhi. Today is marked. आज का दिन लाल रंग में है।</p>
   <div class="menu" id="menu"></div>
   <h3>Eat anytime · कभी भी खा सकते हैं</h3>
   <ul class="rules">
@@ -175,12 +177,17 @@ const menu=[
  ['Saturday','शनिवार',['Ragi chilla','रागी चीला'],['Bathua or palak paratha on tawa with 1 tsp oil, raita','बथुआ या पालक परांठा, तवे पर 1 चम्मच तेल, रायता'],['Sweet corn and veg','स्वीट कॉर्न वेज'],['Mint-onion','पुदीना-प्याज़'],['Soya with mixed veg','सोया मिक्स सब्ज़ी'],'fruit'],
  ['Sunday','रविवार',['Moong chilla with paneer stuffing','मूंग चीला, पनीर भरकर'],['Sarson saag, makki roti with 1 tsp white butter, a small piece of gur after','सरसों का साग, मक्की रोटी 1 चम्मच सफ़ेद मक्खन, बाद में छोटा टुकड़ा गुड़'],['Palak','पालक'],['Beetroot','चुकंदर'],['Masoor dal, seasonal sabzi','मसूर दाल, मौसमी सब्ज़ी'],'ABC']
 ];
-document.getElementById('menu').innerHTML=menu.map((d,i)=>`<article class="${i===wd?'today':''}"><h4>${d[0]} · ${d[1]}</h4><dl>
-<dt>Breakfast<br>नाश्ता</dt><dd>${d[2][0]}, curd<small>${d[2][1]}, दही · Neha: chilla or veg daliya with milk · नेहा: चीला या दलिया, दूध</small></dd>
-<dt>11 AM<br>11 बजे</dt><dd>${d[7]==='ABC'?'ABC juice, 150 ml, no sugar, keep the pulp<small>ABC जूस (सेब-चुकंदर-गाजर), 150 मिली, बिना चीनी, छाना नहीं</small>':'Whole fruit: guava, orange or amla<small>पूरा फल: अमरूद, संतरा या आंवला</small>'}</dd>
-<dt>Lunch<br>दोपहर</dt><dd>${d[3][0]}, ${d[5][0].toLowerCase()} raita<small>${d[3][1]}, ${d[5][1]} रायता</small></dd>
-<dt>5:30 PM<br>शाम</dt><dd>${d[4][0]} soup, a big bowl<small>${d[4][1]} सूप, बड़ा कटोरा</small></dd>
-<dt>Dinner<br>रात</dt><dd>${d[6][0]}, roti, salad<small>${d[6][1]}, रोटी, सलाद</small></dd></dl></article>`).join('');// GROC START
+document.getElementById('menu').innerHTML=menu.map((d,i)=>{
+const fr=d[7]==='ABC'?['ABC juice, 150 ml, no sugar','ABC जूस 150 मिली, बिना चीनी']:['Guava, orange or amla','अमरूद, संतरा या आंवला'];
+const row=(t,th,u,uh,n,nh)=>`<dt>${t}<br>${th}</dt><dd><p class="who"><b>Umesh bhaiya:</b> ${u}<small>उमेश भैया: ${uh}</small></p><p class="who"><b>Neha bhabhi:</b> ${n}<small>नेहा भाभी: ${nh}</small></p></dd>`;
+return `<article class="${i===wd?'today':''}"><h4>${d[0]} · ${d[1]}</h4><dl>
+${row('Breakfast','नाश्ता',`2 ${d[2][0].toLowerCase()}, 100 g curd, tea with half a spoon of sugar`,`2 ${d[2][1]}, 100 ग्राम दही, आधा चम्मच चीनी की चाय`,`${d[2][0]} or vegetable daliya, a glass of milk, 8 to 10 almonds`,`${d[2][1]} या सब्ज़ी वाला दलिया, एक गिलास दूध, 8-10 बादाम`)}
+${row('11 AM','11 बजे',fr[0],fr[1],`${fr[0]}, a bowl of curd`,`${fr[1]}, एक कटोरी दही`)}
+${row('Lunch','दोपहर',`${d[3][0]}, ${d[5][0].toLowerCase()} raita. Roti without ghee`,`${d[3][1]}, ${d[5][1]} रायता। रोटी बिना घी`,`${d[3][0]}, ${d[5][0].toLowerCase()} raita, 2 to 3 roti, 1 tsp ghee is fine`,`${d[3][1]}, ${d[5][1]} रायता, 2-3 रोटी, 1 चम्मच घी ठीक है`)}
+${row('4 PM','4 बजे','Tea and 30 g roasted chana or makhana','चाय और 30 ग्राम भुना चना या मखाना','Milk or tea with roasted chana, or one laddoo','दूध या चाय, भुना चना या एक लड्डू')}
+${row('5:30 PM','शाम',`${d[4][0]} soup, a big bowl`,`${d[4][1]} सूप, बड़ा कटोरा`,`${d[4][0]} soup, a bowl`,`${d[4][1]} सूप, एक कटोरा`)}
+${row('Dinner, 7:30','रात 7:30',`${d[6][0]} (100 g paneer or 50 g soya), 1 roti without ghee, big salad`,`${d[6][1]} (100 ग्राम पनीर या 50 ग्राम सोया), 1 रोटी बिना घी, बड़ी प्लेट सलाद`,`${d[6][0]}, 2 roti, sabzi`,`${d[6][1]}, 2 रोटी, सब्ज़ी`)}
+</dl><p class="who"><b>Night:</b> a glass of milk for Neha bhabhi if she asks<small>रात: नेहा भाभी माँगें तो एक गिलास दूध</small></p></article>`}).join('');// GROC START
 {
 const G=[
  ['Fresh vegetables, buy twice a week','ताज़ी सब्ज़ी, हफ़्ते में दो बार',[
