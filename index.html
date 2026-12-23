@@ -100,6 +100,18 @@ button.clear{margin-top:12px;padding:0 16px;background:transparent;color:var(--i
 .recipes li small{display:block;color:var(--soft);font-size:15px}
 footer{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
+.nextup{background:var(--hi);color:var(--hiInk);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.nextup b{display:block;font:800 20px/1.3 "Baloo 2",sans-serif}
+.nextup .go{display:inline-block;margin-top:8px;background:var(--hiInk);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+.nextup small{display:block;font-size:15px}
+.alarms{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:0 0 18px}
+.alarms summary{font:800 18px "Baloo 2",sans-serif;padding:10px 0;cursor:pointer;min-height:44px}
+.alarms table{width:100%;border-collapse:collapse;margin:4px 0 10px}
+.alarms td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}
+.alarms td:first-child{font-weight:800;white-space:nowrap;width:80px}
+.alarms ol{padding-left:22px;margin:4px 0 12px}.alarms li{margin-bottom:6px}
+.alarms small{display:block;color:var(--soft);font-size:15px}
+.fam{display:block;width:100%;height:auto;aspect-ratio:900/807;border-radius:18px;margin:0 0 14px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -124,6 +136,35 @@ footer{color:var(--soft);font-size:14px}
 
 <main>
 <section class="view band on" id="v-cook"><div class="wrap">
+  <img class="fam" src="family.jpg" width="900" height="807" alt="Family photo · परिवार की फ़ोटो">
+  <div class="nextup" id="nextup" aria-live="polite"></div>
+  <details class="alarms"><summary>⏰ Meal alarms: set once · खाने के अलार्म: एक बार लगाएँ</summary>
+  <p>Set these 6 alarms once in the phone's Clock app. They ring every day, 30 minutes before each meal, even when this app is closed and the phone is locked. When one rings, open this app: the yellow box at the top shows what to start.<small>फ़ोन की घड़ी (Clock) ऐप में ये 6 अलार्म एक बार लगा दें। ये रोज़ हर खाने से 30 मिनट पहले बजेंगे, ऐप बंद हो या फ़ोन लॉक हो तब भी। अलार्म बजे तो यह ऐप खोलें: ऊपर पीले डिब्बे में लिखा है क्या बनाना है।</small></p>
+  <table>
+  <tr><td>7:45 AM</td><td>Breakfast, served 8:15<small>नाश्ता शुरू करें (8:15 बजे)</small></td></tr>
+  <tr><td>10:30 AM</td><td>ABC juice or fruit, 11 AM<small>ABC जूस या फल (11 बजे)</small></td></tr>
+  <tr><td>12:30 PM</td><td>Lunch, served 1 PM<small>दोपहर का खाना शुरू करें (1 बजे)</small></td></tr>
+  <tr><td>3:30 PM</td><td>Tea and roasted chana, 4 PM<small>चाय और भुना चना (4 बजे)</small></td></tr>
+  <tr><td>5:00 PM</td><td>Soup, served 5:30<small>सूप शुरू करें (5:30 बजे)</small></td></tr>
+  <tr><td>7:00 PM</td><td>Dinner, served 7:30<small>रात का खाना शुरू करें (7:30 बजे)</small></td></tr>
+  </table>
+  <p><b>Android phone</b><small>एंड्रॉयड फ़ोन</small></p>
+  <ol>
+  <li>Open the Clock app and tap Alarm.<small>घड़ी (Clock) ऐप खोलें, Alarm दबाएँ।</small></li>
+  <li>Tap + and set the time, for example 7:45 AM.<small>+ दबाएँ और समय लगाएँ, जैसे सुबह 7:45।</small></li>
+  <li>Under Repeat, pick every day.<small>Repeat (दोहराएँ) में हर दिन चुनें।</small></li>
+  <li>Under Label, type the meal, for example Nashta.<small>Label में खाने का नाम लिखें, जैसे नाश्ता।</small></li>
+  <li>Tap Save. Do the same for all 6 times.<small>Save दबाएँ। सभी 6 समय के लिए ऐसे ही करें।</small></li>
+  </ol>
+  <p><b>iPhone</b><small>आईफ़ोन</small></p>
+  <ol>
+  <li>Open Clock, tap Alarms, then +.<small>Clock खोलें, Alarms दबाएँ, फिर +।</small></li>
+  <li>Set the time. Under Repeat, tick every day. Type the meal under Label.<small>समय लगाएँ। Repeat में सारे दिन चुनें। Label में खाने का नाम लिखें।</small></li>
+  <li>Tap Save. Do the same for all 6 times.<small>Save दबाएँ। सभी 6 समय के लिए ऐसे ही करें।</small></li>
+  </ol>
+  <p>Keep the alarm volume up. If a meal time changes, change that alarm.<small>अलार्म की आवाज़ ऊँची रखें। किसी खाने का समय बदले तो वही अलार्म बदल दें।</small></p>
+  </details>
+
   <h2>Weekly menu · हफ़्ते का खाना</h2>
   <p class="sub">Winter menu, vegetarian, no eggs. Six small meals a day, so nobody stays hungry. Each meal shows what to serve Umesh bhaiya and Neha bhabhi. Today comes first, then the rest of the week. आज का दिन सबसे ऊपर है।</p>
   <div class="menu" id="menu"></div>
@@ -229,6 +270,23 @@ document.getElementById('prep').innerHTML=P.map(x=>`<li><b>${x[0]}:</b> ${x[2]}<
 addEventListener('claude:export',e=>e.detail.setRows('#groc',G.flatMap((g,i)=>g[2].map((x,j)=>({Group:g[0],Item:x[0],Hindi:x[1],Have:T['g-'+i+'-'+j]?'yes':'no'})))));
 }
 // GROC END
+// ALERTS START
+{
+const box=document.getElementById('nextup');
+const S=[[465,'8:15','Breakfast','नाश्ता',d=>d[2]],
+[630,'11','ABC juice or fruit','ABC जूस या फल',d=>d[7]==='ABC'?['ABC juice, no sugar','ABC जूस, बिना चीनी']:['Fruit of the season','मौसमी फल']],
+[750,'1','Lunch','दोपहर का खाना',d=>d[3]],
+[930,'4','Tea and roasted chana','चाय और भुना चना',d=>['Tea, roasted chana or makhana','चाय, भुना चना या मखाना']],
+[1020,'5:30','Soup','सूप',d=>[d[4][0]+' soup',d[4][1]+' सूप']],
+[1140,'7:30','Dinner','रात का खाना',d=>d[6]]];
+const hm=m=>{const h=Math.floor(m/60),x=m%60;return (((h+11)%12)+1)+':'+String(x).padStart(2,'0')};
+function show(){const n=new Date(),now=n.getHours()*60+n.getMinutes();let day=(n.getDay()+6)%7,tom=false,s=S.find(x=>now<x[0]+30);
+if(!s){s=S[0];day=(day+1)%7;tom=true}
+const dish=s[4](menu[day]),go=!tom&&now>=s[0];
+box.innerHTML=`<small>${tom?'Tomorrow · कल':'Next · अगला'}</small><b>${s[2]} at ${s[1]} · ${s[3]}, ${s[1]} बजे</b>${dish[0]}<small>${dish[1]}</small><span class="go">${go?'Start now · अभी शुरू करें':`Start at ${hm(s[0])} · ${hm(s[0])} बजे शुरू करें`}</span>`}
+show();setInterval(show,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)show()});
+}
+// ALERTS END
 }
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
