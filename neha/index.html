@@ -56,6 +56,13 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--grn);justify-self
 button{font:600 18px Mukta,sans-serif;min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--grn);color:light-dark(#fff,#0f1a12);cursor:pointer}
 .wk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .wk ul{margin:8px 0 0;padding-left:20px}
+.wlog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.wlog .big{font:800 28px/1.1 "Baloo 2",Mukta,sans-serif}
+.wlog .row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-size:15px}
+.wlog .row b{font-weight:700}
+.wlog ol{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:15px}
+.wlog li{display:flex;justify-content:space-between;padding:2px 0}
+.miles div.done{color:var(--soft)}
 .miles{display:grid;gap:6px}
 .miles div{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:15px}
 .miles i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
@@ -168,6 +175,7 @@ footer{color:var(--soft);font-size:14px}
     <li>After the 7:30 PM dinner, only the eat-anytime foods (veg sticks, clear soup, chaach) during evening US work.</li>
   </ul>
   <h3>Milestones (Friday, fasted, before tea)</h3>
+  <div class="wlog" id="w-umesh"></div>
   <div class="miles" id="m-umesh"></div>
 </div></section>
 
@@ -206,6 +214,7 @@ footer{color:var(--soft);font-size:14px}
   <h3>Sweets</h3>
   <p>Postpartum laddoos are part of your food: one a day at teatime, not at night. The rest stays in the closed box.</p>
   <h3>Milestones (Friday, same scale)</h3>
+  <div class="wlog" id="w-neha"></div>
   <div class="miles" id="m-neha"></div>
 </div></section>
 
@@ -335,10 +344,19 @@ const miles={
  neha:{start:85,end:72,rows:[['2027-01-15',83.5],['2027-02-12',82],['2027-03-12',80.5],['2027-04-09',79],['2027-05-07',77.5],['2027-06-04',76],['2027-07-02',74.5],['2027-07-30',73],['2027-08-27',72]]}
 };
 const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+// WEIGH-INS: add newest last as ['YYYY-MM-DD', kg]
+const weighins={
+ umesh:[['2026-12-24',114.3]],
+ neha:[['2026-12-24',81.5]]
+};
+const startDate='2026-12-19';
 for(const who in miles){
-  const M=miles[who],span=M.start-M.end;
-  const next=M.rows.findIndex(r=>r[0]>=today);
-  document.getElementById('m-'+who).innerHTML=M.rows.map((r,i)=>`<div class="${i===next?'next':''}"><span>${fmt(r[0])}</span><i style="--p:${Math.round((M.start-r[1])/span*100)}%"></i><em>${r[1]} kg${r[2]?`<br><small>${r[2]} cm</small>`:''}</em></div>`).join('');
+  const M=miles[who],span=M.start-M.end,W=weighins[who]||[],last=W[W.length-1];
+  const reached=r=>last&&last[1]<=r[1];
+  const next=last?M.rows.findIndex(r=>!reached(r)):M.rows.findIndex(r=>r[0]>=today);
+  const box=document.getElementById('w-'+who);
+  if(box){box.innerHTML=last?`<div>Latest weigh-in, ${fmt(last[0])}</div><div class="big">${last[1]} kg</div><div class="row"><span>Start <b>${M.start} kg</b> on ${fmt(startDate)}</span><span>Down <b>${(M.start-last[1]).toFixed(1)} kg</b></span>${next>=0?`<span>Next milestone <b>${M.rows[next][1]} kg</b> by ${fmt(M.rows[next][0])}</span>`:''}</div>${W.length>1?`<ol>${W.slice().reverse().map(w=>`<li><span>${fmt(w[0])}</span><b>${w[1]} kg</b></li>`).join('')}</ol>`:''}`:'';}
+  document.getElementById('m-'+who).innerHTML=M.rows.map((r,i)=>`<div class="${i===next?'next':reached(r)?'done':''}"><span>${fmt(r[0])}</span><i style="--p:${Math.round((M.start-r[1])/span*100)}%"></i><em>${reached(r)?'✓ ':''}${r[1]} kg${r[2]?`<br><small>${r[2]} cm</small>`:''}</em></div>`).join('');
 }
 
 const menu=[
