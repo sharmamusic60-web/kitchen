@@ -378,6 +378,7 @@ footer{color:var(--soft);font-size:14px}
 
 
 /* SCHOOL START */
+.sc-tiles .t9{background:linear-gradient(135deg,#fff1d6,#ffd98f);color:#6b3e00}
 .sc-tiles .t8{background:linear-gradient(135deg,#dff6f3,#b5e8e0);color:#0e5a52}
 .sc-tiles .t7{background:linear-gradient(135deg,#e9f9d8,#c8efa8);color:#2f5d12}
 .sc-tiles .t6{background:linear-gradient(135deg,#fff1d6,#ffd9a8);color:#7a3e00}
@@ -653,6 +654,7 @@ button.ghost{background:#fff}
       <button type="button" class="t3" data-sc="tell"><i>&#127908;</i>Tell a story</button>
       <button type="button" class="t4" data-sc="robot"><i>&#129302;</i>Robot coding</button>
       <button type="button" class="t5" data-sc="stairs" style="grid-column:1/-1;min-height:72px"><i>&#129518;</i>Number stairs</button>
+      <button type="button" class="t9" id="scWorld" style="grid-column:1/-1;min-height:72px"><i>&#127982;</i>My World</button>
       <button type="button" class="t8" id="scMath" style="grid-column:1/-1;min-height:72px"><i>&#128063;&#65039;</i>My Maths</button>
       <button type="button" class="t7" id="scEng" style="grid-column:1/-1;min-height:72px"><i>&#129436;</i>My English</button>
       <button type="button" class="t6" id="scGita" style="grid-column:1/-1;min-height:72px"><i>&#128220;</i>My Gita Book</button>
@@ -1038,8 +1040,8 @@ const WB_THEMES=[["Cats and maps", "🗺️", "Sound tiles: short a words", "til
 const ENG_WEEKS=+'1'||1, MATHS_DAYS=+'10'||0; // lessons that are in the app now
 const MATHS_PARK=["Go and find ten sticks. Lay them in a row. Is it longer than you?", "Collect sticks. Make bundles of ten. How many bundles, and how many are left?", "Climb the steps and count them. How many tens did you climb today?", "On the swing, count every push. Stop at a ten. How many tens can you do?", "Collect leaves with a friend. Who has more? How many more?", "Find five stones. Hide some behind your back. Let a friend say how many are hiding.", "Throw five leaves up. How many fall with the shiny side up?", "Bounce a ball three times, then two times. How many bounces? Make up your own.", "Tell someone you will swing ten times. After six, ask: how many more?", "Your ten chains make one hundred rings! Join them. Is it as long as your room?"], MATHS_KEEP=[["Coloured paper in two colours, about 3 sheets of each", "Glue stick and his scissors", "About 60 dry rajma or other big beans", "6 small bowls", "Pencil and a maths notebook", "White paper for number cards and paper ten-rupee notes", "10 one-rupee coins", "A piece of string or a few rubber bands for bundles of sticks"], ["Coloured paper in two colours, about 3 more sheets of each, and glue", "7 beans and a cup he can't see through", "6 coins (or bottle caps) with a sticker on one side", "White paper, crayons and his scissors", "Brown and green paper for two finger puppets", "Pencil and the maths notebook", "A ball"]];
 const wbWeekday=t=>{let n=0;for(let d=new Date(WB0);d<t;d=addDays(d,1)){const w=d.getDay();if(w>0&&w<6)n++}return n};
-function wbOpen(o){show('school');if(o==='eng'){if(window.__openEng)window.__openEng()}else if(o==='gita'){if(window.__openGita)window.__openGita()}else if(o==='maths'){if(window.__openMath)window.__openMath()}else{const b=R.querySelector('[data-sc='+o+']');if(b)b.click()}}
-function wbDay(t){const i=Math.round((t-WB0)/864e5),th=WB_THEMES[i],dow=t.getDay(),wk=dow===0||dow===6,sun=dow===0;
+function wbOpen(o){show('school');if(o==='eng'){if(window.__openEng)window.__openEng()}else if(o==='gita'){if(window.__openGita)window.__openGita()}else if(o==='maths'){if(window.__openMath)window.__openMath()}else if(o==='world'){if(window.__openWorld)window.__openWorld()}else{const b=R.querySelector('[data-sc='+o+']');if(b)b.click()}}
+function wbDay0(t){const i=Math.round((t-WB0)/864e5),th=WB_THEMES[i],dow=t.getDay(),wk=dow===0||dow===6,sun=dow===0;
   const night=(i%2===0)?['A story in Story time','stories']:['A Gita lesson','gita'];
   const eng=!sun&&(Math.floor(i/7)+1)<=ENG_WEEKS, mi=wk?-1:wbWeekday(t), mth=mi>=0&&mi<MATHS_DAYS;
   const parts=[],ops=[];let mins=10;
@@ -1065,13 +1067,39 @@ function wbDay(t){const i=Math.round((t-WB0)/864e5),th=WB_THEMES[i],dow=t.getDay
     ['wb-make','2:30 PM',mth?'Make something':'Make something, 20 minutes',make,[]],
     ['wb-wind','7:30 PM','Wind down','About 10 minutes: '+night[0].charAt(0).toLowerCase()+night[0].slice(1)+', then lights out.',[night[1]]]];
   return {i,th,B,wk,sun,mins,mth,mw:mth?Math.floor(mi/5):-1}}
+
+/* MY WORLD IN THE BREAK */
+const WL={"s1":{"t":"Float or sink?","keep":["A big bowl of water and a towel","An orange","A steel spoon, a leaf, a bottle cap","Kitchen foil","10 coins"],"out":"Find a leaf, a stick and a stone. Guess which ones float. Try them at home."},"s2":{"t":"Is the glass empty?","keep":["A plastic glass and a tissue","A deep bowl or bucket of water","A handkerchief, thread and a small toy"],"out":"Hold a strip of paper and run. What does the air do to it?"},"s3":{"t":"Where do shadows come from?","keep":["A torch and a dark room","A small toy","Paper, scissors, tape and a straw or stick","Chalk for outside"],"out":"Draw round your shadow with chalk in the morning. Go back after lunch. Has it moved? Do not look at the sun."},"s4":{"t":"What wakes a seed?","keep":["10 moong seeds","Cotton and 2 small bowls","Water, paper and a pencil for labels"],"out":"Find a seed at the park. Look on the ground or in a pod. How did it get there? Do not taste it."},"s5":{"t":"Colours hiding in black","keep":["A black sketch pen, not a permanent marker","Kitchen paper and scissors","A glass with a little water","A pencil","Other dark sketch pens to try"],"out":"Find five different greens at the park. Pick up only fallen leaves."},"s6":{"t":"Listen to your heart","keep":["A sheet of paper and tape","A quiet room","Someone to listen to"],"out":"Run to a tree, then come back. Put your hand on your chest. Can you feel it?"},"t1":{"t":"The doves who flew together","keep":["White paper, scissors, thread and tape"],"out":""},"t2":{"t":"The monkey's clever idea","keep":["Green paper, scissors, glue and a crayon"],"out":""},"t3":{"t":"The squirrel who helped","keep":["A tray, some stones and sand or rava","A toy car"],"out":""},"t4":{"t":"Once around the world","keep":["Yellow and green paper, scissors, glue, a pencil"],"out":""},"t5":{"t":"The well and the water","keep":["A paper cup, thread, a pencil and tape"],"out":""},"t6":{"t":"The hill like an umbrella","keep":["Green paper, white paper, crayons, scissors, tape, a pencil"],"out":""}};
+// day index from 28 Dec: s = experiment, t = story in the evening
+const WB_WORLD={5:{s:'s1',t:'t1',n:['Water day','💧'],in:'Float and sink more things in a bucket: a ball, a crayon, a key.'},6:{t:'t3',show:1},
+ 12:{s:'s3',t:'t2',n:['Light and shadow','🔦'],in:'Make shadow animals with a torch on a wall.'},13:{t:'t5',show:1},
+ 14:{s:'s4'},15:{t:'t4',look:1},16:{s:'s5',n:['Hidden colours','🎨'],in:'Find five things of one colour at home.',look:1},17:{s:'s6',look:1},18:{t:'t6',look:1},
+ 19:{s:'s2',n:['Air all around','🌬️'],in:'Blow a paper ball across the table with a straw.'}};
+function wbDay(t){const d=wbDay0(t),w=WB_WORLD[d.i];if(!w)return d;
+  d.th=d.th.slice();if(w.n){d.th[0]=w.n[0];d.th[1]=w.n[1]}
+  d.B=d.B.map(r=>r.slice());const g=id=>d.B.find(r=>r[0]===id),learn=g('wb-learn'),park=g('wb-park'),make=g('wb-make'),wind=g('wb-wind');
+  const eng=(Math.floor(d.i/7)+1)<=ENG_WEEKS,first=eng?'today\'s My English lesson':'one My English day he liked, again (the next week is on its way)';
+  const keepOps=o=>o.slice(0,1);
+  if(w.s){const L=WL[w.s];park[3]='From My World: '+L.out+' Cold or foggy? '+(w.in||d.th[5]);
+    if(d.wk){learn[3]='About 15 minutes on the phone: '+first+'.';learn[4]=keepOps(learn[4]);d.mins=10+15+10;
+      make[2]='Experiment';make[3]='My World: '+L.t+' He guesses first, then tries it with his own hands. About 10 minutes on the phone, the rest is hands-on.';make[4]=['world']}
+    else{learn[3]='About 25 minutes on the phone: '+first+', then the My World experiment "'+L.t+'". He guesses first, then tries it with his own hands.';learn[4]=keepOps(learn[4]).concat(['world']);d.mins=10+25}}
+  if(w.look){learn[3]+=' Before that, he looks at his moong seeds and draws them in today\'s box. If a seed has woken up, he opens My World to finish the seed lesson.';if(!learn[4].includes('world'))learn[4]=learn[4].concat(['world'])}
+  if(w.t){const L=WL[w.t];wind[3]='About 15 minutes: the My World story "'+L.t+'". It reads itself to him, then he makes its paper craft and tells the story back.';wind[4]=['world'];
+    if(w.show){make[3]='Get the family show ready: pick a stage spot and a seat for everyone. After tonight\'s story he makes its paper craft and uses it to tell the story to the family.'}
+    else if(!w.s||!d.wk){make[2]='Make something';make[3]='No craft this afternoon: tonight\'s My World story ends with a short paper craft. Free drawing time if he wants.'}}
+  return d}
+function wbKeep(t){const w=WB_WORLD[Math.round((t-WB0)/864e5)];if(!w)return [];return [].concat(w.s?WL[w.s].keep:[],w.t?WL[w.t].keep:[])}
+function wbKeepTomorrow(t){const n=addDays(t,1);if(!inBreak(n))return [];let k=wbKeep(n);const dn=wbDay(n);if(dn.mth&&wbWeekday(n)%5===0&&MATHS_KEEP[dn.mw])k=MATHS_KEEP[dn.mw].concat(k);return k}
 function wbCard(t,k,ro,lab){const d=wbDay(t),left=Math.round((WB1-t)/864e5)+1;
   let h='<div class="card"><div class="row" style="align-items:center"><div><div class="note">'+(lab||'Winter break')+', day '+(d.i+1)+' of 21 · '+DAY[t.getDay()]+' '+fmt(t)+'</div><b style="font-size:20px">'+d.th[1]+' '+esc(d.th[0])+'</b></div></div>';
   h+='<p class="note" style="margin:6px 0 8px">Phone time: about '+d.mins+' minutes, in two parts. The rest of the day is away from it.'+(d.wk?'':' Art 4 to 6 PM and dance 6 to 7 PM.')+'</p>';
-  const lb=o=>({eng:'My English',maths:'My Maths',gita:'My Gita Book',stories:'Story time',tiles:'Sound tiles',tell:'Tell a story',robot:'Robot coding',stairs:'Number stairs'})[o];
+  const lb=o=>({world:'My World',eng:'My English',maths:'My Maths',gita:'My Gita Book',stories:'Story time',tiles:'Sound tiles',tell:'Tell a story',robot:'Robot coding',stairs:'Number stairs'})[o];
   h+=d.B.map(([id,tm,ti,tx,ops])=>{const pid=k+'|'+id;
     return '<div style="border-top:1px solid rgba(0,0,0,.07);padding-top:8px;margin-top:8px">'+(ro?'<b style="display:block;margin-left:40px">'+esc(ti)+'</b>':'<label class="it"><input type="checkbox" data-p="'+pid+'" '+(S.p[pid]?'checked':'')+'><span>'+esc(ti)+'</span></label>')+'<div class="note" style="margin:2px 0 0 40px"><b>'+esc(tm)+'</b> · '+esc(tx)+'</div>'+(ops.length?'<div style="margin:6px 0 0 40px;display:flex;gap:8px;flex-wrap:wrap">'+ops.map(o=>'<button type="button" class="ghost" data-wbopen="'+o+'">'+lb(o)+'</button>').join('')+'</div>':'')+'</div>'}).join('');
   if(d.mth&&MATHS_KEEP[d.mw])h+='<details style="margin-top:10px"><summary><b>Keep ready for this week\'s maths</b></summary><ul class="note" style="margin:6px 0 0;padding-left:20px">'+MATHS_KEEP[d.mw].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>';
+  {const kt=wbKeep(t);if(kt.length)h+='<details style="margin-top:10px"><summary><b>Keep ready for today\'s My World</b></summary><ul class="note" style="margin:6px 0 0;padding-left:20px">'+kt.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>';
+   const km=wbKeepTomorrow(t);if(km.length)h+='<details style="margin-top:10px"><summary><b>Keep ready for tomorrow</b></summary><ul class="note" style="margin:6px 0 0;padding-left:20px">'+km.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>';}
   if(ro!==true){h+='<details style="margin-top:10px"><summary class="note">For grown-ups: see any day of the break</summary><select data-wbsel="1" style="margin:8px 0;font:inherit;padding:6px;border-radius:10px;max-width:100%">'+WB_THEMES.map((x,i)=>{const dd=addDays(WB0,i);return '<option value="'+i+'"'+(i===d.i?' selected':'')+'>'+DAY[dd.getDay()]+' '+fmt(dd)+': '+esc(x[0])+'</option>'}).join('')+'</select><div data-wbshow="1"></div></details>'}
   if(ro===true)return h+'</div>';
   h+='<p class="note" style="margin:10px 0 0">'+(left>1?left+' days until school opens on Monday 18 January.':'School opens tomorrow, Monday 18 January.')+'</p></div>';
@@ -1546,6 +1574,11 @@ function openMaths(){try{vstop()}catch(e){}if(document.body.querySelector('#math
   f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#fff';document.body.appendChild(f);document.body.style.overflow='hidden'}
 if(!window.__mathMsg){window.__mathMsg=1;window.addEventListener('message',e=>{if(e.data==='maths-close'){const f=document.body.querySelector('#mathFrame');if(f)f.remove();document.body.style.overflow=''}})}
 window.__openMath=openMaths;
+function openWorld(){try{vstop()}catch(e){}if(document.body.querySelector('#worldFrame'))return;
+  const f=document.createElement('iframe');f.id='worldFrame';f.src='world/index.html#app';f.title='My World';f.setAttribute('allow','autoplay');
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#fff';document.body.appendChild(f);document.body.style.overflow='hidden'}
+if(!window.__worldMsg){window.__worldMsg=1;window.addEventListener('message',e=>{if(e.data==='world-close'){const f=document.body.querySelector('#worldFrame');if(f)f.remove();document.body.style.overflow=''}})}
+window.__openWorld=openWorld;
 window.__openEng=openEnglish;window.__openGita=()=>openGita();
 function openGita(){try{vstop()}catch(e){}if(document.body.querySelector('#gitaFrame'))return;
   const f=document.createElement('iframe');f.id='gitaFrame';f.src='gita/index.html#app';f.title='My Gita Book';f.setAttribute('allow','autoplay');
@@ -1555,6 +1588,7 @@ function renderHome(){
   const gb=$('scGita');if(gb)gb.onclick=openGita;
   const eb=$('scEng');if(eb)eb.onclick=openEnglish;
   const mb=$('scMath');if(mb)mb.onclick=openMaths;
+  const wb2=$('scWorld');if(wb2)wb2.onclick=openWorld;
   const tb=$('scTest');if(tb)tb.onclick=()=>testSound($('scTestNote'));
   const wi=weekInfo();
   if(wi.g){$('scWeekLine').textContent='Grade 1, '+wi.g[0];$('scPlan').innerHTML='<b style="font-size:19px">This month</b><div class="wkplan"><div><b>English</b><span>'+wi.g[1]+', with My English</span></div><div><b>Maths</b><span>'+wi.g[2]+'</span></div><div><b>Coding</b><span>robot levels and his class</span></div></div>';return}
