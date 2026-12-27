@@ -378,6 +378,7 @@ footer{color:var(--soft);font-size:14px}
 
 
 /* SCHOOL START */
+.sc-tiles .t8{background:linear-gradient(135deg,#dff6f3,#b5e8e0);color:#0e5a52}
 .sc-tiles .t7{background:linear-gradient(135deg,#e9f9d8,#c8efa8);color:#2f5d12}
 .sc-tiles .t6{background:linear-gradient(135deg,#fff1d6,#ffd9a8);color:#7a3e00}
 .vlist{display:grid;gap:8px;margin-top:6px}.vlist button{text-align:left;min-height:52px;justify-content:flex-start}.vlist button b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;margin-right:8px}.vlist button.on{border-color:var(--hi);background:light-dark(#fff4d6,#3a3115)}
@@ -652,6 +653,7 @@ button.ghost{background:#fff}
       <button type="button" class="t3" data-sc="tell"><i>&#127908;</i>Tell a story</button>
       <button type="button" class="t4" data-sc="robot"><i>&#129302;</i>Robot coding</button>
       <button type="button" class="t5" data-sc="stairs" style="grid-column:1/-1;min-height:72px"><i>&#129518;</i>Number stairs</button>
+      <button type="button" class="t8" id="scMath" style="grid-column:1/-1;min-height:72px"><i>&#128063;&#65039;</i>My Maths</button>
       <button type="button" class="t7" id="scEng" style="grid-column:1/-1;min-height:72px"><i>&#129436;</i>My English</button>
       <button type="button" class="t6" id="scGita" style="grid-column:1/-1;min-height:72px"><i>&#128220;</i>My Gita Book</button>
     </div>
@@ -1026,16 +1028,65 @@ R.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventD
 const goalIds=g=>Object.entries(g[2]).flatMap(([a,l])=>l.map((x,i)=>g[0]+'-'+a+'-'+i));
 const stage=()=>today()<GRADE1?0:1;
 
-function classesOn(dow){const p=plan();return CLASSES.filter(([id])=>p[id].days.includes(dow)).map(([id,name])=>({id,name,time:p[id].time})).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
+
+/* WINTER BREAK START */
+const WB0=new Date(2026,11,28),WB1=new Date(2027,0,17); // school reopens Mon 18 Jan 2027
+const inBreak=d=>d>=WB0&&d<=WB1;
+// Classes during the break, as Umesh gave them (27 Dec): art 4 to 6 PM, dance 6 to 7 PM, Monday to Friday.
+const BREAK_CLASSES=[{id:'wb-art',name:'Art',time:'4 to 6 PM',days:[1,2,3,4,5]},{id:'wb-dance',name:'Dance',time:'6 to 7 PM',days:[1,2,3,4,5]}];
+const WB_THEMES=[["Cats and maps", "🗺️", "Sound tiles: short a words", "tiles", "Treasure map: draw the park on paper, mark 3 things, then find them.", "Hide a toy, draw him a map of the room, let him find it.", "Cut out a paper cat face and give it whiskers."], ["Number stairs", "🪜", "Number stairs", "stairs", "Hop the stairs: hop 1, then 1, then 2, then 3, then 5. What comes next?", "Count the stairs at home going up, and count back coming down.", "Make a paper chain of 10 links and count them."], ["Robot day", "🤖", "Robot coding", "robot", "Robot says: he gives you steps (2 steps forward, turn left) and you follow. Then swap.", "The same game in the living room, with cushions as rocks.", "Cut rectangles and squares and stick them into a paper robot."], ["Story day", "🎤", "Tell a story", "tell", "Story walk: find 3 things, then make up a story that uses all 3.", "Pick 3 toys and make a story with them.", "Fold paper into a 4-page mini book and draw the story."], ["Shape hunt", "🔺", "Number stairs: Going down", "stairs", "Find circles, squares and triangles in the park. Count each kind.", "Shape hunt around the house.", "Cut circles, squares and triangles and make a picture from them."], ["Kite day", "🪁", "Story time: Kite Day", "stories", "run with a paper windmill or a small kite.", "Blow a paper windmill and see who can make it spin longest.", "Bigger project: make a paper kite (a grown-up ties the string)."], ["Family show", "🎭", "My Gita Book", "gita", "Family picnic and races at the park.", "Indoor races: crawl, hop, tiptoe.", "Bigger project: make show tickets and a stage sign. This evening he shows his dance or tells his story to the family."], ["Animals", "🐷", "Story time: Pip the Big Pig", "stories", "Animal walk: hop like a frog, waddle like a duck. Count the birds you see.", "Animal acting game: he acts, you guess.", "Cut out paper finger puppets of two animals."], ["Big and small", "📏", "Number stairs", "stairs", "Collect 5 leaves and line them up, smallest to biggest.", "Line up his toys by size.", "Cut paper strips, longest to shortest, and stick them as a ladder."], ["Sounds around us", "🔤", "Sound tiles", "tiles", "I spy with first sounds: something that starts with t.", "The same game at home.", "Cut letters from old newspaper and stick his name together."], ["Sky and weather", "☁️", "Tell a story: a rainy day", "tell", "Shadow tag, then lie down and name the cloud shapes.", "Draw today's weather and tell what it feels like.", "Cut a paper sun with rays and tear paper clouds."], ["Colours", "🌈", "Story time: Tom the Fox", "stories", "Colour hunt: find something red, green, yellow, blue, white.", "Colour hunt around the house.", "Cut paper strips and make a rainbow."], ["Builders", "🧱", "Robot coding: a longer path", "robot", "lay a path of sticks and stones and walk it like the robot.", "Build a cushion path and walk it with robot steps.", "Bigger project: a cardboard box house or car (a grown-up cuts the thick card, he cuts windows from paper)."], ["Family show", "🎭", "My Gita Book", "gita", "Family games at the park: a relay race.", "Indoor relay with a soft toy as the baton.", "Bigger project: a thank-you card for someone in the family. This evening he reads a story aloud or dances for the family."], ["Bugs and gardens", "🐛", "Story time: Bug in a Mug", "stories", "Bug and leaf hunt. Look closely, no touching.", "Draw a garden full of bugs.", "Cut out paper flowers and one paper bug."], ["Little shop", "🪙", "Number stairs: Spot the mistake", "stairs", "Count the steps from one tree to another, then race it.", "Play shop with paper coins of 1, 2 and 5 rupees.", "Cut out paper coins and price tags for the shop."], ["Patterns", "🔁", "Robot coding: repeat blocks", "robot", "Hop patterns: hop, hop, jump. Then clap patterns.", "The same patterns indoors, with claps and stamps.", "Make a paper chain in a colour pattern."], ["Feelings", "💛", "Tell a story: my best friend", "tell", "Freeze dance, then breathe slowly like a balloon.", "Freeze dance at home.", "Cut paper circles and draw a happy, a sad and a scared face."], ["Hens and eggs", "🐔", "Story time: Ben and the Red Hen", "stories", "Egg and spoon race, using a small ball.", "The same race indoors.", "Cut out a paper hen and three chicks."], ["Space", "🚀", "Robot coding", "robot", "rocket races, counting down from 10.", "Count down from 10 and blast off from the sofa.", "Bigger project: a paper rocket with cut fins. Tonight, look for the moon."], ["Ready for school", "🎒", "Story time: his favourite story", "stories", "His favourite park game.", "His favourite indoor game.", "Bigger project: a 'My winter break' mini book with drawings. This evening he shows the family what he made, and packs his school bag."]];
+const ENG_WEEKS=+'1'||1, MATHS_DAYS=+'10'||0; // lessons that are in the app now
+const MATHS_PARK=["Go and find ten sticks. Lay them in a row. Is it longer than you?", "Collect sticks. Make bundles of ten. How many bundles, and how many are left?", "Climb the steps and count them. How many tens did you climb today?", "On the swing, count every push. Stop at a ten. How many tens can you do?", "Collect leaves with a friend. Who has more? How many more?", "Find five stones. Hide some behind your back. Let a friend say how many are hiding.", "Throw five leaves up. How many fall with the shiny side up?", "Bounce a ball three times, then two times. How many bounces? Make up your own.", "Tell someone you will swing ten times. After six, ask: how many more?", "Your ten chains make one hundred rings! Join them. Is it as long as your room?"], MATHS_KEEP=[["Coloured paper in two colours, about 3 sheets of each", "Glue stick and his scissors", "About 60 dry rajma or other big beans", "6 small bowls", "Pencil and a maths notebook", "White paper for number cards and paper ten-rupee notes", "10 one-rupee coins", "A piece of string or a few rubber bands for bundles of sticks"], ["Coloured paper in two colours, about 3 more sheets of each, and glue", "7 beans and a cup he can't see through", "6 coins (or bottle caps) with a sticker on one side", "White paper, crayons and his scissors", "Brown and green paper for two finger puppets", "Pencil and the maths notebook", "A ball"]];
+const wbWeekday=t=>{let n=0;for(let d=new Date(WB0);d<t;d=addDays(d,1)){const w=d.getDay();if(w>0&&w<6)n++}return n};
+function wbOpen(o){show('school');if(o==='eng'){if(window.__openEng)window.__openEng()}else if(o==='gita'){if(window.__openGita)window.__openGita()}else if(o==='maths'){if(window.__openMath)window.__openMath()}else{const b=R.querySelector('[data-sc='+o+']');if(b)b.click()}}
+function wbDay(t){const i=Math.round((t-WB0)/864e5),th=WB_THEMES[i],dow=t.getDay(),wk=dow===0||dow===6,sun=dow===0;
+  const night=(i%2===0)?['A story in Story time','stories']:['A Gita lesson','gita'];
+  const eng=!sun&&(Math.floor(i/7)+1)<=ENG_WEEKS, mi=wk?-1:wbWeekday(t), mth=mi>=0&&mi<MATHS_DAYS;
+  const parts=[],ops=[];let mins=10;
+  if(eng){parts.push('today\'s My English lesson');ops.push('eng');mins+=15}
+  else if(sun){parts.push('a story he reads aloud to the family');ops.push('stories');mins+=10}
+  else{parts.push('one My English day he liked, again (the next week is on its way)');ops.push('eng');mins+=15}
+  if(mth){parts.push('the next My Maths lesson');ops.push('maths');mins+=15}else{parts.push(th[2]);mins+=10}
+  let morn='About '+(mins-10)+' minutes on the phone: '+parts.join(', then ')+'.';
+  if(mth)morn+=' Extra, only if he wants more: '+th[2]+'.';
+  if(th[3]&&!ops.includes(th[3]))ops.push(th[3]);
+  const park=(mth?'From My Maths: '+MATHS_PARK[mi]:th[4])+' Cold or foggy? '+th[5];
+  const make=mth?'No extra craft today: the making part of his My Maths lesson is the craft. If it is done, free drawing time.':th[6];
+  const B=wk?[
+    ['wb-learn','9:30 AM','Morning lesson',morn,ops],
+    ['wb-write','10:00 AM','Pencil and paper','Write three words, or one sentence, from the lesson.',[]],
+    ['wb-park','11:00 AM to 1:30 PM','Long park outing',park,[]],
+    ['wb-make','3:00 PM','Make something',make,[]],
+    ['wb-wind','7:30 PM','Wind down','About 10 minutes: '+night[0].charAt(0).toLowerCase()+night[0].slice(1)+', then lights out.',[night[1]]]]
+   :[
+    ['wb-learn','9:30 AM','Morning lesson',morn,ops],
+    ['wb-write','10:00 AM','Pencil and paper','Write three words, or one sentence, from the lesson.',[]],
+    ['wb-park','11:30 AM to 1:00 PM','Park play',park,[]],
+    ['wb-make','2:30 PM',mth?'Make something':'Make something, 20 minutes',make,[]],
+    ['wb-wind','7:30 PM','Wind down','About 10 minutes: '+night[0].charAt(0).toLowerCase()+night[0].slice(1)+', then lights out.',[night[1]]]];
+  return {i,th,B,wk,sun,mins,mth,mw:mth?Math.floor(mi/5):-1}}
+function wbCard(t,k,ro,lab){const d=wbDay(t),left=Math.round((WB1-t)/864e5)+1;
+  let h='<div class="card"><div class="row" style="align-items:center"><div><div class="note">'+(lab||'Winter break')+', day '+(d.i+1)+' of 21 · '+DAY[t.getDay()]+' '+fmt(t)+'</div><b style="font-size:20px">'+d.th[1]+' '+esc(d.th[0])+'</b></div></div>';
+  h+='<p class="note" style="margin:6px 0 8px">Phone time: about '+d.mins+' minutes, in two parts. The rest of the day is away from it.'+(d.wk?'':' Art 4 to 6 PM and dance 6 to 7 PM.')+'</p>';
+  const lb=o=>({eng:'My English',maths:'My Maths',gita:'My Gita Book',stories:'Story time',tiles:'Sound tiles',tell:'Tell a story',robot:'Robot coding',stairs:'Number stairs'})[o];
+  h+=d.B.map(([id,tm,ti,tx,ops])=>{const pid=k+'|'+id;
+    return '<div style="border-top:1px solid rgba(0,0,0,.07);padding-top:8px;margin-top:8px">'+(ro?'<b style="display:block;margin-left:40px">'+esc(ti)+'</b>':'<label class="it"><input type="checkbox" data-p="'+pid+'" '+(S.p[pid]?'checked':'')+'><span>'+esc(ti)+'</span></label>')+'<div class="note" style="margin:2px 0 0 40px"><b>'+esc(tm)+'</b> · '+esc(tx)+'</div>'+(ops.length?'<div style="margin:6px 0 0 40px;display:flex;gap:8px;flex-wrap:wrap">'+ops.map(o=>'<button type="button" class="ghost" data-wbopen="'+o+'">'+lb(o)+'</button>').join('')+'</div>':'')+'</div>'}).join('');
+  if(d.mth&&MATHS_KEEP[d.mw])h+='<details style="margin-top:10px"><summary><b>Keep ready for this week\'s maths</b></summary><ul class="note" style="margin:6px 0 0;padding-left:20px">'+MATHS_KEEP[d.mw].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>';
+  if(ro!==true){h+='<details style="margin-top:10px"><summary class="note">For grown-ups: see any day of the break</summary><select data-wbsel="1" style="margin:8px 0;font:inherit;padding:6px;border-radius:10px;max-width:100%">'+WB_THEMES.map((x,i)=>{const dd=addDays(WB0,i);return '<option value="'+i+'"'+(i===d.i?' selected':'')+'>'+DAY[dd.getDay()]+' '+fmt(dd)+': '+esc(x[0])+'</option>'}).join('')+'</select><div data-wbshow="1"></div></details>'}
+  if(ro===true)return h+'</div>';
+  h+='<p class="note" style="margin:10px 0 0">'+(left>1?left+' days until school opens on Monday 18 January.':'School opens tomorrow, Monday 18 January.')+'</p></div>';
+  return h}
+/* WINTER BREAK END */
+function classesOn(dow,d){if(d&&inBreak(d))return BREAK_CLASSES.filter(c=>c.days.includes(dow)).map(({id,name,time})=>({id,name,time}));const p=plan();return CLASSES.filter(([id])=>p[id].days.includes(dow)).map(([id,name])=>({id,name,time:p[id].time})).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
 
 function renderToday(){
   const t=today(),k=iso(t);
   const dl=Math.round((GRADE1-t)/864e5);
   $('hLine').textContent=dl>0?'Grade 1 starts in '+dl+' days':'Grade 1 year';
   let h='';
-  const cls=classesOn(t.getDay());
+  const cls=classesOn(t.getDay(),t);
   h+='<div class="card"><b style="font-size:20px">Today\'s classes</b>'+(cls.length?cls.map(c=>{const id=k+'|'+c.id;return '<label class="it"><input type="checkbox" data-a="'+id+'" '+(S.a[id]?'checked':'')+'><span>'+esc(c.name)+(c.time?'<small>'+esc(c.time)+'</small>':'')+'</span></label>'}).join(''):'<p class="note" style="margin:4px 0 0">No classes today. A free day.</p>')+'</div>';
-  h+='<div class="card"><b style="font-size:20px">Today\'s practice</b>'+PRACTICE.map(([id,name,op])=>{const pid=k+'|'+id;return '<div class="row" style="align-items:center"><label class="it" style="flex:1"><input type="checkbox" data-p="'+pid+'" '+(S.p[pid]?'checked':'')+'><span>'+name+'</span></label>'+(op?'<button type="button" class="ghost" data-open="'+op+'">Open</button>':'')+'</div>'}).join('')+'</div>';
+  if(inBreak(t))h+=wbCard(t,k);else if(inBreak(addDays(t,1)))h+=wbCard(addDays(t,1),'','t','Winter break starts tomorrow');if(!inBreak(t))h+='<div class="card"><b style="font-size:20px">Today\'s practice</b>'+PRACTICE.map(([id,name,op])=>{const pid=k+'|'+id;return '<div class="row" style="align-items:center"><label class="it" style="flex:1"><input type="checkbox" data-p="'+pid+'" '+(S.p[pid]?'checked':'')+'><span>'+name+'</span></label>'+(op?'<button type="button" class="ghost" data-open="'+op+'">Open</button>':'')+'</div>'}).join('')+'</div>';
   // writing rung
   const rung=LADDER.findIndex((_,i)=>!S.l[i]);
   h+='<div class="card"><div class="note">Writing ladder</div>'+(rung<0?'<b>All 8 rungs done.</b>':'<b style="font-size:19px">Rung '+(rung+1)+' of 8: '+LADDER[rung][0]+'</b><div class="note">'+LADDER[rung][1]+'</div>')+'<div class="bar"><i style="width:'+(LADDER.filter((_,i)=>S.l[i]).length/8*100)+'%"></i></div></div>';
@@ -1047,6 +1098,8 @@ function renderToday(){
   R.querySelectorAll('[data-a]').forEach(c=>c.onchange=()=>{if(c.checked)S.a[c.dataset.a]=1;else delete S.a[c.dataset.a];save();renderWeek()});
   R.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{if(c.checked)S.p[c.dataset.p]=1;else delete S.p[c.dataset.p];save();renderWeek()});
   R.querySelectorAll('[data-play]').forEach(x=>x.onclick=()=>{show('play')});
+  R.querySelectorAll('[data-wbopen]').forEach(x=>x.onclick=()=>wbOpen(x.dataset.wbopen));
+  R.querySelectorAll('[data-wbsel]').forEach(x=>{const sh=()=>{const box=x.parentNode.querySelector('[data-wbshow]');box.innerHTML=wbCard(addDays(WB0,+x.value),'',true,'Plan');box.querySelectorAll('[data-wbopen]').forEach(b=>b.onclick=()=>wbOpen(b.dataset.wbopen))};x.onchange=sh});
   R.querySelectorAll('[data-open]').forEach(x=>x.onclick=()=>{show('school');if(x.dataset.open==='eng'){if(window.__openEng)window.__openEng()}else{const b=R.querySelector('[data-sc=stories]');if(b)b.click()}});
   R.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{show('learn');const el=$('gg-'+x.dataset.go);if(el){el.open=true;el.scrollIntoView()}});
 }
@@ -1066,9 +1119,9 @@ function renderWeek(){
   const t=today(),start=addDays(t,-((t.getDay()+6)%7)); // Monday
   let planned=0,went=0,prac=0;
   let html='';
-  for(let i=0;i<7;i++){const d=addDays(start,i),k=iso(d),cls=classesOn(d.getDay());
+  for(let i=0;i<7;i++){const d=addDays(start,i),k=iso(d),cls=classesOn(d.getDay(),d);
     cls.forEach(c=>{if(d<=t){planned++;if(S.a[k+'|'+c.id])went++}});
-    PRACTICE.forEach(([id])=>{if(S.p[k+'|'+id])prac++});
+    PRACTICE.forEach(([id])=>{if(S.p[k+'|'+id])prac++});['wb-learn','wb-write','wb-park','wb-make','wb-wind'].forEach(id=>{if(S.p[k+'|'+id])prac++});
     html+='<div class="day'+(k===iso(t)?' today':'')+'"><h4>'+DAY[d.getDay()]+' '+fmt(d)+'</h4>'+(cls.length?'<ul>'+cls.map(c=>'<li>'+esc(c.name)+(c.time?' <small>'+esc(c.time)+'</small>':'')+(S.a[k+'|'+c.id]?' <span class="tag now">went</span>':'')+'</li>').join('')+'</ul>':'<span class="note">Free day</span>')+'</div>'}
   $('weekList').innerHTML=html;
   $('wkCount').innerHTML='<div><b>'+went+' / '+planned+'</b><span>classes so far this week</span></div><div><b>'+prac+'</b><span>practice ticks this week</span></div>';
@@ -1488,7 +1541,12 @@ function openEnglish(){try{vstop()}catch(e){}if(document.body.querySelector('#en
   const f=document.createElement('iframe');f.id='engFrame';f.src='english/index.html#app';f.title='My English';f.setAttribute('allow','microphone; autoplay');
   f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#fff';document.body.appendChild(f);document.body.style.overflow='hidden'}
 if(!window.__engMsg){window.__engMsg=1;window.addEventListener('message',e=>{if(e.data==='english-close'){const f=document.body.querySelector('#engFrame');if(f)f.remove();document.body.style.overflow=''}})}
-window.__openEng=openEnglish;
+function openMaths(){try{vstop()}catch(e){}if(document.body.querySelector('#mathFrame'))return;
+  const f=document.createElement('iframe');f.id='mathFrame';f.src='maths/index.html#app';f.title='My Maths';f.setAttribute('allow','autoplay');
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#fff';document.body.appendChild(f);document.body.style.overflow='hidden'}
+if(!window.__mathMsg){window.__mathMsg=1;window.addEventListener('message',e=>{if(e.data==='maths-close'){const f=document.body.querySelector('#mathFrame');if(f)f.remove();document.body.style.overflow=''}})}
+window.__openMath=openMaths;
+window.__openEng=openEnglish;window.__openGita=()=>openGita();
 function openGita(){try{vstop()}catch(e){}if(document.body.querySelector('#gitaFrame'))return;
   const f=document.createElement('iframe');f.id='gitaFrame';f.src='gita/index.html#app';f.title='My Gita Book';f.setAttribute('allow','autoplay');
   f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#fff8ec';document.body.appendChild(f);document.body.style.overflow='hidden'}
@@ -1496,12 +1554,13 @@ if(!window.__gitaMsg){window.__gitaMsg=1;window.addEventListener('message',e=>{i
 function renderHome(){
   const gb=$('scGita');if(gb)gb.onclick=openGita;
   const eb=$('scEng');if(eb)eb.onclick=openEnglish;
+  const mb=$('scMath');if(mb)mb.onclick=openMaths;
   const tb=$('scTest');if(tb)tb.onclick=()=>testSound($('scTestNote'));
   const wi=weekInfo();
   if(wi.g){$('scWeekLine').textContent='Grade 1, '+wi.g[0];$('scPlan').innerHTML='<b style="font-size:19px">This month</b><div class="wkplan"><div><b>English</b><span>'+wi.g[1]+', with My English</span></div><div><b>Maths</b><span>'+wi.g[2]+'</span></div><div><b>Coding</b><span>robot levels and his class</span></div></div>';return}
   const w=wi.w||1,W=WEEKS[w-1];
   $('scWeekLine').textContent=wi.w?'UKG, week '+w+' of 13':'Starts Monday 28 December';
-  $('scPlan').innerHTML='<b style="font-size:19px">This week</b><div class="wkplan"><div><b>English</b><span>My English, one lesson a day</span></div><div><b>Sounds</b><span>'+W[0]+'</span></div><div><b>Maths</b><span>'+W[1]+'</span></div><div><b>Coding</b><span>'+W[2]+'</span></div><div><b>Story to tell</b><span>'+W[3]+' (Thursday show and tell)</span></div></div>';
+  $('scPlan').innerHTML='<b style="font-size:19px">This week</b><div class="wkplan"><div><b>English</b><span>My English, one lesson a day</span></div><div><b>Sounds</b><span>'+W[0]+'</span></div><div><b>Maths</b><span>'+W[1]+'</span></div><div><b>Coding</b><span>'+W[2]+'</span></div><div><b>Story to tell</b><span>'+W[3]+(inBreak(today())?' (tell it to the family on Sunday)':' (Thursday show and tell)')+'</span></div></div>';
 }
 
 /* ---------- story reader ---------- */
