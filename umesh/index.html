@@ -155,9 +155,6 @@ html.mt .pop,html.mt .rp{animation-duration:3s!important}
 @keyframes mDone{0%{transform:scale(1)}40%{transform:scale(.98)}100%{transform:none}}
 @keyframes mRip{to{transform:scale(28);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scrollbar,.nextup .bar{display:none}}
-header .hero{position:relative;margin:0;justify-self:center;width:min(100%,420px)}
-header .hero img{display:block;width:100%;height:auto;aspect-ratio:900/602;object-fit:cover;border-radius:22px;box-shadow:0 10px 30px color-mix(in srgb,var(--hiInk) 22%,transparent)}
-header .hero svg{position:absolute;width:34%;left:-4%;bottom:-3%;max-height:none;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--hiInk) 25%,transparent))}
 .qwrap{padding-top:18px;padding-bottom:0}
 .quote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;position:relative;overflow:hidden}
 .quote::before{content:"\201C";position:absolute;right:10px;top:-14px;font:800 84px/1 "Baloo 2",serif;color:color-mix(in srgb,var(--grn) 18%,transparent)}
@@ -165,13 +162,9 @@ header .hero svg{position:absolute;width:34%;left:-4%;bottom:-3%;max-height:none
 .quote blockquote{margin:0;font:700 19px/1.4 "Baloo 2",Mukta,sans-serif}
 .quote figcaption{margin-top:6px;color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:no-preference){
-header .hero img{animation:mKen 22s ease-in-out infinite alternate}
-header .hero{animation:mRise .7s cubic-bezier(.2,.7,.3,1) .1s both}
-header .hero svg{animation:mPlate .9s cubic-bezier(.2,.8,.3,1.2) .35s both,mBob 6s ease-in-out 1.3s infinite}
 .quote .w{display:inline-block;animation:mWord .5s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i) * 45ms + .3s)}
 .quote figcaption{animation:mRise .5s ease-out both;animation-delay:calc(var(--n,10) * 45ms + .45s)}
 }
-@keyframes mKen{from{transform:scale(1)}to{transform:scale(1.06) translateY(-1%)}}
 @keyframes mBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes mWord{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
@@ -182,7 +175,7 @@ header .hero svg{animation:mPlate .9s cubic-bezier(.2,.8,.3,1.2) .35s both,mBob 
     <h1>Our healthy kitchen</h1>
     <p>Your day, your workouts and milestones, plus Neha's plan and the week's menu.</p>
   </div>
-  <figure class="hero"><img src="../family2.jpg" alt="Family photo" width="900" height="602" decoding="async"><svg viewBox="0 0 320 240" role="img" class="plate" aria-label="A steel thali with dal, curd, paneer sabzi, rotis and salad">
+  <svg viewBox="0 0 320 240" role="img" aria-label="A steel thali with dal, curd, paneer sabzi, rotis and salad">
     <ellipse cx="160" cy="214" rx="132" ry="18" fill="#000" opacity=".12"/>
     <circle cx="160" cy="120" r="112" fill="#c9ccd1"/>
     <circle cx="160" cy="120" r="100" fill="#e3e5e8"/>
@@ -192,7 +185,7 @@ header .hero svg{animation:mPlate .9s cubic-bezier(.2,.8,.3,1.2) .35s both,mBob 
     <g><circle cx="226" cy="136" r="30" fill="#aeb2b8"/><circle cx="226" cy="136" r="25" fill="#4f8a3a"/><rect x="214" y="126" width="9" height="9" rx="2" fill="#fbf5e6"/><rect x="228" y="138" width="9" height="9" rx="2" fill="#fbf5e6"/><rect x="216" y="142" width="8" height="8" rx="2" fill="#fbf5e6"/></g>
     <g><ellipse cx="128" cy="160" rx="46" ry="30" fill="#d9a35c"/><ellipse cx="122" cy="152" rx="44" ry="28" fill="#e8bd78"/><circle cx="108" cy="146" r="3" fill="#a8702e"/><circle cx="134" cy="158" r="3" fill="#a8702e"/><circle cx="124" cy="142" r="2.5" fill="#a8702e"/></g>
     <g><circle cx="180" cy="186" r="9" fill="#d7263d"/><circle cx="196" cy="180" r="9" fill="#e9eef0"/><circle cx="196" cy="180" r="5" fill="#9cc57a"/><rect x="160" y="172" width="22" height="7" rx="3" fill="#f2a541" transform="rotate(-20 171 175)"/></g>
-  </svg></figure>
+  </svg>
 </div></header>
 
 <nav aria-label="Whose page">
