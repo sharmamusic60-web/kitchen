@@ -1164,12 +1164,23 @@ const sfx={
 };
 /* VOICE CLIPS START */
 const VO={"p":{"cat-0":[1.46,0.03,0.4,0.78,1.07],"cat-1":[1.77,0.03,0.27,0.56,0.86,1.16,1.41],"cat-2":[1.86,0.03,0.29,0.61,0.95,1.19,1.47],"cat-3":[1.68,0.03,0.34,0.75,1.16],"cat-4":[2.02,0.03,0.35,0.61,0.85,1.14,1.4,1.65],"pig-0":[1.64,0.03,0.35,0.65,0.93,1.25],"pig-1":[1.31,0.03,0.43,0.84],"pig-2":[1.51,0.03,0.38,0.78,1.08],"pig-3":[1.7,0.03,0.36,0.73,1.03,1.3],"pig-4":[1.31,0.03,0.36,0.66,0.94],"fox-0":[1.55,0.03,0.41,0.74,1.05],"fox-1":[1.65,0.03,0.42,0.85,1.17],"fox-2":[1.76,0.03,0.45,0.89,1.29],"fox-3":[1.31,0.03,0.46,0.84],"fox-4":[1.76,0.03,0.37,0.75,1.08,1.35],"bug-0":[1.66,0.03,0.27,0.55,0.81,1.07,1.31],"bug-1":[1.45,0.03,0.31,0.66,0.98],"bug-2":[2.21,0.03,0.36,0.7,1.03,1.48,1.79],"bug-3":[1.26,0.03,0.29,0.63,0.92],"bug-4":[1.4,0.03,0.3,0.63,1.01],"hen-0":[1.74,0.03,0.38,0.75,1.04,1.34],"hen-1":[1.62,0.03,0.25,0.53,0.78,1.04,1.27],"hen-2":[1.55,0.03,0.32,0.68,1.09],"hen-3":[1.59,0.03,0.34,0.73,1.16],"hen-4":[2.06,0.03,0.38,0.75,1.02,1.36,1.69],"kite-0":[1.48,0.03,0.3,0.64,1.05],"kite-1":[2.14,0.03,0.53,0.97,1.3,1.65],"kite-2":[1.71,0.03,0.34,0.65,0.97,1.22],"kite-3":[1.54,0.03,0.32,0.71,1.04],"kite-4":[1.68,0.03,0.35,0.68,0.98,1.25]},"w":["a","and","ant","at","avyaan","bat","bed","ben","big","box","bug","bus","can","cap","cat","chick","crab","cup","day","dig","digs","dog","drum","duck","eggs","fan","fast","fish","fox","frog","fun","gets","goes","had","has","hat","hen","hit","hops","hot","in","is","it","kite","log","map","mug","nap","naps","on","pen","pig","pin","pip","pit","ran","rat","red","ring","runs","sam","sat","shell","ship","sits","sky","snug","sock","star","sun","tent","the","to","tom","top","up","van","web","wet","what","wind"],"n":[0,199]};
-let VAUD=null;
-function vstop(){if(VAUD){try{VAUD.pause()}catch(e){}VAUD=null}}
-function vslug(w){return String(w).toLowerCase().replace(/[^a-z]/g,'')}
-function vhasW(w){return VO.w.indexOf(vslug(w))>=0}
-function vhasN(n){return Number.isInteger(n)&&n>=VO.n[0]&&n<=VO.n[1]}
-function vplay(keys,onend){vstop();let i=0;const next=()=>{if(i>=keys.length){VAUD=null;onend&&onend();return}const a=new Audio('audio/'+keys[i++]+'.mp3');VAUD=a;a.onended=next;a.onerror=()=>{VAUD=null;onend&&onend(true)};const p=a.play();if(p&&p.catch)p.catch(()=>{VAUD=null;onend&&onend(true)})};next()}
+let VAUD=null,VSRC=null,VTOK=0,VT0=0;const VBUF={};
+function vload(k){if(!VBUF[k])VBUF[k]=fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>{const c=ac();if(!c)return rej(new Error('noac'));c.decodeAudioData(b,res,rej)})).catch(e=>{delete VBUF[k];throw e});return VBUF[k]}
+function vstop(){VTOK++;if(VSRC){try{VSRC.onended=null;VSRC.stop()}catch(e){}VSRC=null}if(VAUD){try{VAUD.pause()}catch(e){}VAUD=null}}
+function vtime(){const c=AC;return (VSRC&&c)?c.currentTime-VT0:-1}
+function velPlay(k){return new Promise((res,rej)=>{const a=new Audio('audio/'+k+'.mp3');VAUD=a;a.onended=()=>res();a.onerror=()=>rej(new Error('el'));const p=a.play();if(p&&p.catch)p.catch(rej)})}
+function vone(k,tok,onstart,tries){const c=ac();
+  if(!c)return velPlay(k);
+  if(c.state==='suspended'){try{c.resume()}catch(e){}}
+  return vload(k).then(buf=>new Promise((res,rej)=>{if(tok!==VTOK)return res('stopped');const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);VSRC=src;VT0=c.currentTime;
+    src.onended=()=>{if(VSRC===src)VSRC=null;res()};try{src.start()}catch(e){return rej(e)}onstart&&onstart();
+    // if the phone has paused the sound engine, the clip never moves on: fall back
+    setTimeout(()=>{if(tok===VTOK&&VSRC===src&&c.state!=='running'){try{src.onended=null;src.stop()}catch(e){}VSRC=null;rej(new Error('suspended'))}},700)}))
+   .catch(e=>{if(tok!==VTOK)return 'stopped';if((tries||0)<1){delete VBUF[k];return vone(k,tok,onstart,1)}return velPlay(k).then(()=>{onstart&&onstart()})})}
+function vplay(keys,onend,onstart){vstop();const tok=VTOK;let i=0;
+  const next=()=>{if(tok!==VTOK)return;if(i>=keys.length){onend&&onend();return}const k=keys[i++];
+    vone(k,tok,i===1?onstart:null).then(r=>{if(r==='stopped'||tok!==VTOK)return;next()},()=>{if(tok!==VTOK)return;onend&&onend(true)})};
+  next()}
 function vword(w){if(vhasW(w)){vplay(['w/'+vslug(w)]);return true}if(VOICE){say(w);return true}return false}
 function testSound(note){try{if(typeof ac==='function')ac();tone(523,0,.18,.25,'triangle');tone(784,.2,.25,.25,'triangle')}catch(e){}
   if(note)note.textContent='Playing a beep, then a voice…';
@@ -1354,7 +1365,7 @@ async function renderPage(){
   $('srBack').onclick=()=>{stopAll();renderStoryList()};
   $('srPrev').onclick=()=>{SR.p--;SR.auto=false;renderPage()};
   $('srNext').onclick=()=>{if(SR.p<st.pages.length-1){SR.p++;renderPage();if(SR.auto)setTimeout(()=>readPage(),500)}else{S.sc.st[st.id]=iso(today());scSave();sfx.tune&&sfx.tune();renderStoryList()}};
-  $('srRead').onclick=()=>{SR.auto=true;readPage()};
+  $('srRead').onclick=()=>{ac();SR.auto=true;readPage()};
   RT().querySelectorAll('[data-w]').forEach(sp=>sp.onclick=()=>{lightAt(+sp.dataset.w);vword(sp.textContent.replace(/[^A-Za-z']/g,''))});
   const rb=$('srRec');if(rb)rb.onclick=()=>recToggle(rb,key);
 }
@@ -1366,8 +1377,12 @@ async function readPage(){
   const blob=await clipGet(key);
   if(blob){AUD=new Audio(URL.createObjectURL(blob));AUD.onloadedmetadata=()=>{const d=isFinite(AUD.duration)&&AUD.duration>0?AUD.duration:n*0.6;litSequence(n,Math.max(250,d*1000/n),null)};AUD.onended=()=>{lightAt(-1);next()};AUD.play().catch(()=>{});return}
   const vk=st.id+'-'+SR.p,vt=VO.p[vk];
-  if(vt){const times=vt.slice(1);let started=false;vplay(['p/'+vk],err=>{clearInterval(stopAll.i);lightAt(-1);if(err&&!started){if(VOICE)phoneRead();else litSequence(n,900,()=>next());return}next()});
-    const a=VAUD;if(a){a.onplaying=()=>{started=true};stopAll.i=setInterval(()=>{if(!a||a.paused&&a.ended)return;const t=a.currentTime;let i=-1;for(let j=0;j<times.length;j++)if(t>=times[j])i=j;if(i>=0)lightAt(i)},60)}return}
+  if(vt){const times=vt.slice(1);
+    vplay(['p/'+vk],err=>{clearInterval(stopAll.i);lightAt(-1);
+      if(err){const nt=$('srNote');if(nt)nt.textContent='The voice stopped here. Tap \u201cRead to me\u201d to play this page again.';SR.auto=false;return}
+      const nx=st.pages[SR.p+1];if(nx)vload('p/'+st.id+'-'+(SR.p+1)).catch(()=>{});next()},
+     ()=>{clearInterval(stopAll.i);const nt=$('srNote');if(nt)nt.textContent='';stopAll.i=setInterval(()=>{const t=vtime();if(t<0)return;let i=-1;for(let j=0;j<times.length;j++)if(t>=times[j])i=j;if(i>=0)lightAt(i)},60)});
+    return}
   phoneRead();
   function phoneRead(){
   if(VOICE){try{const u=new SpeechSynthesisUtterance(pg.t);u.lang='en-IN';u.rate=.8;let got=false;const starts=[];let c=0;pg.t.split(' ').forEach(w=>{starts.push(c);c+=w.length+1});
