@@ -379,6 +379,7 @@ footer{color:var(--soft);font-size:14px}
 
 /* SCHOOL START */
 .sc-tiles .t6{background:linear-gradient(135deg,#fff1d6,#ffd9a8);color:#7a3e00}
+.vlist{display:grid;gap:8px;margin-top:6px}.vlist button{text-align:left;min-height:52px;justify-content:flex-start}.vlist button b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;margin-right:8px}.vlist button.on{border-color:var(--hi);background:light-dark(#fff4d6,#3a3115)}
 .sc-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .sc-tiles button{min-height:96px;border-radius:22px;font:800 19px/1.15 "Baloo 2",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
 .sc-tiles button i{font-style:normal;font-size:34px;line-height:1}
@@ -486,6 +487,23 @@ footer{color:var(--soft);font-size:14px}
 @keyframes fHop{0%{transform:translate(var(--dx),var(--dy))}50%{transform:translate(calc(var(--dx) / 2),calc(var(--up) - 34px))}100%{transform:translate(0,0)}}
 @keyframes fBob{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.03,.97)}}
 @keyframes fShake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.fmodes{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.fmodes button{flex:0 0 auto;min-height:48px;border-radius:16px;padding:6px 12px;font:700 15px Mukta,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;display:flex;align-items:center;gap:6px}
+.fmodes button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fmodes button i{font-style:normal;font-size:20px}
+.ffriends{display:flex;gap:6px;align-items:center;margin:0 0 10px;font:600 15px Mukta,sans-serif;color:var(--soft)}
+.ffriends button{min-width:48px;min-height:48px;border-radius:50%;font-size:24px;padding:0;background:var(--card);border:2px solid var(--line);box-shadow:none}
+.ffriends button[aria-pressed="true"]{border-color:var(--hi);background:light-dark(#fff4d6,#3a3115)}
+.pmeta{display:flex;justify-content:space-between;align-items:center;font:700 15px Mukta,sans-serif;color:var(--soft);margin:4px 2px 8px}
+.pmeta .stars{letter-spacing:2px;font-size:18px}
+.pstep{font:800 16px "Baloo 2",sans-serif}
+.pchoices button.bad{background:light-dark(#ffd9d2,#5a2a22)}
+.tsteps{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}
+.tsteps .n{font:800 44px "Baloo 2",sans-serif;min-width:56px;text-align:center}
+.tsteps button{min-width:56px;min-height:56px;border-radius:50%;font:800 28px "Baloo 2",sans-serif;padding:0}
+.trow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.trow button{min-width:64px;min-height:64px;border-radius:18px;font:800 26px "Baloo 2",sans-serif}
+.fact{background:light-dark(#eef8ea,#1d2e1a);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px;font-size:16px}
 /* NUMBER STAIRS END */
 /* MOTION START */
 @media(prefers-reduced-motion:no-preference){
@@ -647,13 +665,17 @@ button.ghost{background:#fff}
 </div></section>
 <section class="view band" id="v-play"><div class="wrap">
   <h2>Number stairs</h2>
-  <p class="sub">The stairs grow by a secret rule. Can you work out the next step?</p>
+  <p class="sub" id="fSub">The stairs grow by a secret rule. Can you work out the next step?</p>
+  <div class="fmodes" id="fModes" role="group" aria-label="Ways to play"></div>
+  <div class="ffriends" id="fFriends" role="group" aria-label="Pick a friend"></div>
+  <div id="pBox" hidden></div>
   <div class="stage" id="fStage"></div>
   <div id="fAsk"></div>
   <div id="fWin"></div>
   <div class="fbar"><button class="ghost" type="button" id="fSnd" aria-pressed="true">Sound on</button><button class="ghost" type="button" id="fHear">Hear it</button><button class="ghost" type="button" id="fTest">Test sound</button><button class="ghost" type="button" id="fRestart">Start again</button></div><p class="rnote" id="fTestNote"></p>
   <div id="fSpiral"></div>
   <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:32px">For grown-ups</summary>
+    <p class="note">Ways to play: Secret stairs (find the rule), New starts (same rule, other first numbers), Missing step, Going down (take away to find the step before), Spot the mistake, Mystery rule (other patterns like counting by 2s, 5s, 10s or doubling) and You be the teacher (he makes stairs for you to solve). The numbers grow as he gets more right: up to 20 at first, then 40, 70 and 99.</p>
     <p class="note">The stairs are the Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Each one is the two before it added together. The game doesn't tell him the rule at first. Wrong answers bring hints: first the last two steps light up, then they show as blocks to count. Once he gets three right in a row without hints, the app names the rule. If he hasn't found it by 21, it shows him.</p>
     <p class="note">After 89 there are "new stairs" that start from other numbers, so he uses the same rule rather than remembering a list. Sunflowers and pinecones often show Fibonacci numbers in their spirals, which is fun to look for together.</p>
     <p class="note" id="fBest"></p>
@@ -1073,12 +1095,13 @@ const fRM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function newGame(mode){
   let seq;
-  if(mode==='new')seq=SEEDS[Math.floor(Math.random()*SEEDS.length)].slice();
+  let goal=0;
+  if(mode==='new'){seq=startPair();goal=3;while(goal<8&&fibFrom(seq[0],seq[1],goal+1)[goal]<=CAP())goal++}
   else seq=S.f.found?[1,1]:[1,1,2,3];
-  G={mode,seq,hints:0,streak:0,wrong:[],choices:[],done:false,msg:'',grew:false};
+  G={mode,seq,goal,hints:0,streak:0,wrong:[],choices:[],done:false,msg:'',grew:false};
   makeChoices();renderPlay();
 }
-const goalLen=()=>G.mode==='fib'?11:8;
+const goalLen=()=>G.mode==='fib'?11:(G.goal||8);
 function makeChoices(){
   const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1],c=a+b;
   const uniq=(arr)=>arr.filter((x,i)=>x>0&&x!==c&&arr.indexOf(x)===i);
@@ -1114,6 +1137,7 @@ function stageSVG(){
   // the tennis ball friend sits on the newest step
   const li=seq.length-1,bx=x(li)+cw/2,by=base-ht(seq[li])-13;
   let hop='';if(G.grew&&li>0){const pdx=(x(li-1)+cw/2)-bx,pdy=(base-ht(seq[li-1])-13)-by;hop=' class="hop" style="--dx:'+pdx.toFixed(1)+'px;--dy:'+pdy.toFixed(1)+'px;--up:'+Math.min(pdy,0).toFixed(1)+'px"'}
+  const fe=friendE();if(fe){s+='<g'+hop+'><g class="bob"><text x="'+bx+'" y="'+(by+9)+'" font-size="28" text-anchor="middle">'+fe+'</text></g></g>';return s+'</svg>'}
   s+='<g'+hop+'><g class="bob"><circle cx="'+bx+'" cy="'+by+'" r="13" fill="#d7f04a" stroke="#9fb52a" stroke-width="1.5"/><path d="M'+(bx-12)+' '+(by-5)+'q12 7 24 0" stroke="#fff" stroke-width="2" fill="none"/><circle cx="'+(bx-4.5)+'" cy="'+(by+1)+'" r="2" fill="#1a1205"/><circle cx="'+(bx+4.5)+'" cy="'+(by+1)+'" r="2" fill="#1a1205"/><path d="M'+(bx-4)+' '+(by+6)+'q4 3 8 0" stroke="#1a1205" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g>';
   return s+'</svg>';
 }
@@ -1165,7 +1189,7 @@ const sfx={
   tune(){if(!sndOn())return;[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.51].forEach((f,i)=>tone(f,i*0.12,i===6?0.7:0.25,0.24))}
 };
 /* VOICE CLIPS START */
-const VO={"p":{"cat-0":[1.27,0.03,0.36,0.67,0.93],"cat-1":[1.56,0.03,0.21,0.49,0.74,0.99,1.24],"cat-2":[1.67,0.03,0.22,0.51,0.84,1.03,1.29],"cat-3":[1.52,0.03,0.26,0.64,1.04],"cat-4":[1.75,0.03,0.32,0.55,0.71,0.95,1.21,1.43],"pig-0":[1.45,0.03,0.26,0.49,0.79,1.08],"pig-1":[1.1,0.03,0.3,0.72],"pig-2":[1.38,0.03,0.27,0.69,1.0],"pig-3":[1.43,0.03,0.26,0.56,0.86,1.07],"pig-4":[1.2,0.03,0.28,0.53,0.84],"fox-0":[1.36,0.03,0.39,0.61,0.89],"fox-1":[1.33,0.03,0.35,0.66,0.91],"fox-2":[1.59,0.03,0.44,0.85,1.18],"fox-3":[1.14,0.03,0.44,0.69],"fox-4":[1.53,0.03,0.34,0.67,0.92,1.17],"bug-0":[1.46,0.03,0.26,0.51,0.68,0.92,1.15],"bug-1":[1.41,0.03,0.27,0.64,0.9],"bug-2":[1.77,0.03,0.28,0.52,0.77,1.21,1.41],"bug-3":[1.23,0.03,0.26,0.63,0.88],"bug-4":[1.31,0.03,0.24,0.54,0.9],"hen-0":[1.5,0.03,0.32,0.63,0.88,1.14],"hen-1":[1.48,0.03,0.2,0.49,0.68,0.92,1.17],"hen-2":[1.4,0.03,0.25,0.61,0.98],"hen-3":[1.38,0.03,0.24,0.59,0.98],"hen-4":[1.75,0.03,0.33,0.68,0.87,1.18,1.41],"kite-0":[1.32,0.03,0.25,0.49,0.88],"kite-1":[1.73,0.03,0.49,0.81,1.07,1.34],"kite-2":[1.48,0.03,0.28,0.53,0.78,0.98],"kite-3":[1.47,0.03,0.27,0.7,0.96],"kite-4":[1.52,0.03,0.33,0.65,0.92,1.11]},"w":["a","and","ant","at","avyaan","bat","bed","ben","big","box","bug","bus","can","cap","cat","chick","crab","cup","day","dig","digs","dog","drum","duck","eggs","fan","fast","fish","fox","frog","fun","gets","goes","had","has","hat","hen","hit","hops","hot","in","is","it","kite","log","map","mug","nap","naps","on","pen","pig","pin","pip","pit","ran","rat","red","ring","runs","sam","sat","shell","ship","sits","sky","snug","sock","star","sun","tent","the","to","tom","top","up","van","web","wet","what","wind"],"n":[0,199]};
+const VO={"p":{"cat-0":[1.27,0.03,0.36,0.67,0.93],"cat-1":[1.56,0.03,0.21,0.49,0.74,0.99,1.24],"cat-2":[1.67,0.03,0.22,0.51,0.84,1.03,1.29],"cat-3":[1.52,0.03,0.26,0.64,1.04],"cat-4":[1.75,0.03,0.32,0.55,0.71,0.95,1.21,1.43],"pig-0":[1.45,0.03,0.26,0.49,0.79,1.08],"pig-1":[1.1,0.03,0.3,0.72],"pig-2":[1.38,0.03,0.27,0.69,1.0],"pig-3":[1.43,0.03,0.26,0.56,0.86,1.07],"pig-4":[1.2,0.03,0.28,0.53,0.84],"fox-0":[1.36,0.03,0.39,0.61,0.89],"fox-1":[1.33,0.03,0.35,0.66,0.91],"fox-2":[1.59,0.03,0.44,0.85,1.18],"fox-3":[1.14,0.03,0.44,0.69],"fox-4":[1.53,0.03,0.34,0.67,0.92,1.17],"bug-0":[1.46,0.03,0.26,0.51,0.68,0.92,1.15],"bug-1":[1.41,0.03,0.27,0.64,0.9],"bug-2":[1.77,0.03,0.28,0.52,0.77,1.21,1.41],"bug-3":[1.23,0.03,0.26,0.63,0.88],"bug-4":[1.31,0.03,0.24,0.54,0.9],"hen-0":[1.5,0.03,0.32,0.63,0.88,1.14],"hen-1":[1.48,0.03,0.2,0.49,0.68,0.92,1.17],"hen-2":[1.4,0.03,0.25,0.61,0.98],"hen-3":[1.38,0.03,0.24,0.59,0.98],"hen-4":[1.75,0.03,0.33,0.68,0.87,1.18,1.41],"kite-0":[1.32,0.03,0.25,0.49,0.88],"kite-1":[1.73,0.03,0.49,0.81,1.07,1.34],"kite-2":[1.48,0.03,0.28,0.53,0.78,0.98],"kite-3":[1.47,0.03,0.27,0.7,0.96],"kite-4":[1.52,0.03,0.33,0.65,0.92,1.11]},"w":["a","and","ant","at","avyaan","bat","bed","ben","big","box","bug","bus","can","cap","cat","chick","crab","cup","day","dig","digs","dog","drum","duck","eggs","fan","fast","fish","fox","frog","fun","gets","goes","had","has","hat","hen","hit","hops","hot","in","is","it","kite","log","map","mug","nap","naps","on","pen","pig","pin","pip","pit","ran","rat","red","ring","runs","sam","sat","shell","ship","sits","sky","snug","sock","star","sun","tent","the","to","tom","top","up","van","web","wet","what","wind"],"t":["cat","hat","bat","map","van","ant","can","fan","pig","pin","fox","dog","box","sun","bus","cup","bug","hen","bed","web","ship","fish","shell","chick","duck","sock","ring","frog","drum","crab","tent","star"],"n":[0,199]};
 let VAUD=null,VSRC=null,VTOK=0,VT0=0;const VBUF={};
 function vload(k){if(!VBUF[k])VBUF[k]=fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>{const c=ac();if(!c)return rej(new Error('noac'));c.decodeAudioData(b,res,rej)})).catch(e=>{delete VBUF[k];throw e});return VBUF[k]}
 function vstop(){VTOK++;if(VSRC){try{VSRC.onended=null;VSRC.stop()}catch(e){}VSRC=null}if(VAUD){try{VAUD.pause()}catch(e){}VAUD=null}}
@@ -1183,6 +1207,10 @@ function vplay(keys,onend,onstart){vstop();const tok=VTOK;let i=0;
   const next=()=>{if(tok!==VTOK)return;if(i>=keys.length){onend&&onend();return}const k=keys[i++];
     vone(k,tok,i===1?onstart:null).then(r=>{if(r==='stopped'||tok!==VTOK)return;next()},()=>{if(tok!==VTOK)return;onend&&onend(true)})};
   next()}
+function vslug(w){return String(w).toLowerCase().replace(/[^a-z]/g,'')}
+function vhasW(w){return VO.w.indexOf(vslug(w))>=0}
+function vhasN(n){return Number.isInteger(n)&&n>=VO.n[0]&&n<=VO.n[1]}
+function vtile(w){if(VO.t&&VO.t.indexOf(w)>=0){vplay(['t/'+w]);return true}return vword(w)}
 function vword(w){if(vhasW(w)){vplay(['w/'+vslug(w)]);return true}if(VOICE){say(w);return true}return false}
 function testSound(note){try{if(typeof ac==='function')ac();tone(523,0,.18,.25,'triangle');tone(784,.2,.25,.25,'triangle')}catch(e){}
   if(note)note.textContent='Playing a beep, then a voice…';
@@ -1210,7 +1238,7 @@ function renderPlay(){
     h+='<div class="choices" role="group" aria-label="Pick the next number">'+G.choices.map(x=>'<button type="button" data-ans="'+x+'"'+(G.wrong.includes(x)?' disabled':'')+'>'+x+'</button>').join('')+'</div>';
   }
   $('fAsk').innerHTML=h;
-  $('fWin').innerHTML=G.done?'<div class="card win"><div class="big">'+(G.mode==='fib'?'You built the stairs to 89!':'You did it!')+'</div><p>'+(G.mode==='fib'?'1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Every step was the last two added together.':'Same secret, new start: '+G.seq.join(', ')+'.')+'</p><div class="fbar">'+'<button type="button" id="fNew">Try new stairs</button><button class="ghost" type="button" id="fAgain">Play again</button></div></div>':'';
+  $('fWin').innerHTML=G.done?'<div class="card win"><div class="big">'+(G.mode==='fib'?'You built the stairs to 89!':'You did it!')+'</div><p>'+(G.mode==='fib'?'1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Every step was the last two added together.':'Same secret, new start: '+G.seq.join(', ')+'.')+'</p>'+factHTML()+'<div class="fbar">'+'<button type="button" id="fNew">Try new stairs</button><button class="ghost" type="button" id="fAgain">Play again</button></div></div>':'';
   $('fSpiral').innerHTML=(S.f.found&&G.mode==='fib'&&G.seq.length>=4)?'<div class="card spiral"><b style="font-size:19px">Squares of the stairs</b><p class="note" style="margin:2px 0 8px">Each number makes a square, and the squares fit together into a spiral.</p>'+spiralSVG(G.seq)+'</div>':'';
   $('fBest').textContent=S.f.best?'Best so far: reached '+S.f.best+(S.f.wins?', finished '+S.f.wins+(S.f.wins===1?' time':' times'):'')+'.':'';
   R2().querySelectorAll('[data-ans]').forEach(btn=>btn.onclick=()=>answer(+btn.dataset.ans,btn));
@@ -1225,6 +1253,7 @@ function answer(x,btn){
   if(x!==c){sfx.wrong();G.wrong.push(x);G.streak=0;if(G.mode==='fib'&&!S.f.found)G.hints=Math.min(2,G.hints+1);G.msg='';renderPlay();
     const nb=R2().querySelector('.choices');if(nb&&!fRM()){nb.classList.remove('shake');void nb.offsetWidth;nb.classList.add('shake')}return}
   const hinted=G.hints>0||G.wrong.length>0;
+  if(!hinted)S.f.xp=(S.f.xp||0)+1;
   sfx.right(G.seq.length-2);
   G.seq.push(c);G.grew=true;G.msg='';
   let party=false;
@@ -1241,7 +1270,7 @@ function answer(x,btn){
   if(party){confetti();setTimeout(()=>sfx.tune(),350)}
   renderToday();
 }
-$('fHear').onclick=()=>{if(!G||G.done){vplay(['x/built']);return}const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1];const t=askText();
+$('fHear').onclick=()=>{if(PM!=='fib'&&PM!=='new'){pHear();return}if(!G||G.done){vplay(['x/built']);return}const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1];const t=askText();
   let k=null;if(/plus/.test(t)&&vhasN(a)&&vhasN(b))k=['n/'+a,'x/plus','n/'+b,'x/makes'];else if(G.seq.every(vhasN))k=['x/after',...G.seq.map(n=>'n/'+n)];
   if(k)vplay(k,err=>{if(err&&VOICE)say(t)});else if(VOICE)say(t)};
 const sndBtn=()=>{const b=$('fSnd');b.textContent=sndOn()?'Sound on':'Sound off';b.setAttribute('aria-pressed',sndOn())};
@@ -1249,7 +1278,120 @@ $('fSnd').onclick=()=>{S.f.snd=!sndOn();save();sndBtn();if(sndOn()){ac();sfx.rig
 checkVoice();try{speechSynthesis.addEventListener('voiceschanged',checkVoice)}catch(e){}
 $('fRestart').onclick=()=>newGame('fib');
 $('fTest').onclick=()=>testSound($('fTestNote'));
-newGame('fib');
+/* STAIRS MODES START */
+const MODES=[['fib','\u{1F3BE}','Secret stairs'],['new','\u{1F331}','New starts'],['miss','\u{1F50D}','Missing step'],['down','\u{2B07}\uFE0F','Going down'],['spot','\u{1F575}\uFE0F','Spot the mistake'],['myst','\u{1F381}','Mystery rule'],['make','\u{1F9D1}\u200D\u{1F3EB}','You be the teacher']];
+const SUBS={fib:'The stairs grow by a secret rule. Can you work out the next step?',new:'Same secret rule, new first steps. Add the last two.',miss:'One step is hiding. Which number is it?',down:'Walk down the stairs. Which step came before?',spot:'One step is wrong. Can you find it and fix it?',myst:'A new secret rule every time. Look, think, and find the next step.',make:'Pick two numbers. The app builds the stairs, and you check a grown-up\u2019s answers.'};
+const FRIENDS=[['ball',null,'Tennis ball',''],['rabbit','\u{1F430}','Rabbits','Rabbit families can grow like the stairs: 1, 1, 2, 3, 5 pairs.'],['flower','\u{1F338}','Flowers','Lots of flowers have 3, 5, 8 or 13 petals. Those are stair numbers!'],['shell','\u{1F41A}','Shells','A snail shell curls round like the squares of the stairs.']];
+function friendE(){const f=FRIENDS.find(x=>x[0]===S.f.th);return f?f[1]:null}
+function factHTML(){const f=FRIENDS.find(x=>x[0]===S.f.th);return f&&f[3]?'<p class="fact">'+f[1]+' '+f[3]+'</p>':''}
+let PM='fib',P=null;
+function lv(){return Math.min(4,1+Math.floor((S.f.xp||0)/12))}
+function CAP(){return [0,20,40,70,99][lv()]}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fibFrom(a,b,n){const q=[a,b];while(q.length<n)q.push(q[q.length-2]+q[q.length-1]);return q.slice(0,n)}
+function startPair(n){const m=[0,2,3,5,9][lv()];n=n||6;let a,b,t=0;do{a=rnd(1,m);b=rnd(1,m);t++}while(t<80&&fibFrom(a,b,n)[n-1]>CAP());if(fibFrom(a,b,n)[n-1]>CAP()){a=1;b=1}return [a,b]}
+function nearChoices(ans,extra){const pool=[...(extra||[]),ans+1,ans-1,ans+2,ans-2,ans+10,ans-10].filter((x,i,a)=>x>0&&x!==ans&&a.indexOf(x)===i);const pick=[];
+  if(extra)for(const x of extra)if(x>0&&x!==ans&&!pick.includes(x)&&pick.length<1)pick.push(x);
+  for(const x of shuffle(pool))if(pick.length<2&&!pick.includes(x))pick.push(x);return shuffle([ans,...pick])}
+const MYST=[
+ {L:1,n:'goes up by 2',mk(){const a=rnd(0,8);return [a,a+2,a+4,a+6]},nx:q=>q[q.length-1]+2},
+ {L:1,n:'goes up by 10',mk(){const a=rnd(1,9);return [a,a+10,a+20,a+30]},nx:q=>q[q.length-1]+10},
+ {L:1,n:'goes up by 5',mk(){const a=5*rnd(0,3);return [a,a+5,a+10,a+15]},nx:q=>q[q.length-1]+5},
+ {L:1,n:'goes down by 1',mk(){const a=rnd(8,15);return [a,a-1,a-2,a-3]},nx:q=>q[q.length-1]-1},
+ {L:1,n:'is the last two added together',mk(){const p=startPair(5);return fibFrom(p[0],p[1],4)},nx:q=>q[q.length-2]+q[q.length-1]},
+ {L:2,n:'goes up by 3',mk(){const a=rnd(0,9);return [a,a+3,a+6,a+9]},nx:q=>q[q.length-1]+3},
+ {L:2,n:'goes down by 2',mk(){const a=rnd(12,20);return [a,a-2,a-4,a-6]},nx:q=>q[q.length-1]-2},
+ {L:2,n:'doubles (the same number added again)',mk(){const a=rnd(1,3);return [a,2*a,4*a,8*a]},nx:q=>q[q.length-1]*2},
+ {L:3,n:'grows by one more each time',mk(){const a=rnd(1,5);return [a,a+1,a+3,a+6]},nx:q=>q[q.length-1]+(q[3]-q[2])+1},
+ {L:3,n:'goes down by 10',mk(){const a=rnd(5,9)*10+rnd(0,9);return [a,a-10,a-20,a-30]},nx:q=>q[q.length-1]-10}
+];
+function makeRound(m){
+  const L=lv();
+  if(m==='miss'){const n=L>=3?7:6,[a,b]=startPair(n),q=fibFrom(a,b,n);const i=(L>=3&&Math.random()<.35)?1:rnd(2,n-2);
+    return {show:q.map((x,j)=>j===i?null:x),q:i,ans:q[i],say:'missing',ask:'Which number is hiding?',tip:i>=2?[q[i-2],'+',q[i-1]]:[q[i+1],'take away',q[i-1]],hl:i>=2?[i-2,i-1]:[i-1,i+1],choices:nearChoices(q[i],[i>=2?q[i-1]+1:q[i+1]-q[i-1]+1])}}
+  if(m==='down'){const n=L>=2?6:5,[a,b]=startPair(n),q=fibFrom(a,b,n);const k=rnd(0,Math.min(2,n-3));const top=q.slice(k);
+    return {show:[null,...top.slice(1)],q:0,ans:q[k],say:'before',ask:'What came before '+q[k+1]+'?',tip:[q[k+2],'take away',q[k+1]],hl:[1,2],choices:nearChoices(q[k],[q[k+2]+q[k+1]])}}
+  if(m==='spot'){const n=rnd(4,L>=2?7:6),[a,b]=startPair(n),q=fibFrom(a,b,n);const d=shuffle([-2,-1,1,2]).find(x=>q[n-1]+x>0);const bad=q.slice();bad[n-1]=q[n-1]+d;
+    return {show:bad,q:-1,spot:n-1,ans:q[n-1],shown:bad[n-1],say:'wrong',ask:'Which step is wrong?',tip:[q[n-3],'+',q[n-2]],hl:[n-3,n-2],choices:nearChoices(q[n-1],[bad[n-1]])}}
+  if(m==='myst'){const R=shuffle(MYST.filter(r=>r.L<=L))[0];let q=R.mk();const ans=R.nx(q);
+    const lin=q[q.length-1]+(q[q.length-1]-q[q.length-2]);
+    return {show:[...q,null],q:q.length,ans,say:'next',ask:'What comes next?',rule:R.n,tip:null,hl:[],choices:nearChoices(ans,[lin!==ans?lin:ans+1])}}
+}
+function pStage(r,opt){
+  const show=r.show,cols=show.length,W=360,H=200,base=H-16,top=50,gap=4,cw=(W-8-gap*(cols-1))/cols;
+  const known=show.map((x,i)=>x==null?(opt.reveal?r.ans:null):x);const mx=Math.max(...known.filter(x=>x!=null),r.ans),avail=base-top;
+  const ht=n=>Math.max(8,mx<=21?avail*n/mx:avail*Math.sqrt(n/mx));const x=i=>4+i*(cw+gap);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Steps: '+show.map(v=>v==null?'question mark':v).join(', ')+'">';
+  s+='<rect x="0" y="'+base+'" width="'+W+'" height="'+(H-base)+'" fill="light-dark(#7cc36b,#2f6b3a)" rx="4"/>';
+  known.forEach((n,i)=>{
+    if(n==null){const h=ht(r.ans);s+='<rect x="'+x(i)+'" y="'+(base-h)+'" width="'+cw+'" height="'+h+'" rx="5" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"/><text class="q" x="'+(x(i)+cw/2)+'" y="'+(base-h/2+8)+'" text-anchor="middle">?</text>';return}
+    const h=ht(n),y=base-h,isHl=opt.hint&&r.hl.includes(i),isBad=opt.badAt===i,isNew=opt.reveal&&i===r.q;
+    const fill=isBad?'var(--red)':isNew?'#7cc36b':isHl?(i===r.hl[0]?'#ffb627':'var(--acc)'):'light-dark(#9fc3ea,#3d5f86)';
+    s+='<g'+(isNew?' class="grow"':'')+'><rect x="'+x(i)+'" y="'+y+'" width="'+cw+'" height="'+h+'" rx="5" fill="'+fill+'"/></g>';
+    const inside=h>=26;s+='<text class="lbl'+(inside?' in':'')+'" x="'+(x(i)+cw/2)+'" y="'+(inside?base-8:y-6)+'" text-anchor="middle">'+n+'</text>'});
+  const fe=friendE()||'\u{1F3BE}';const li=show.length-1;const lh=known[li]==null?ht(r.ans):ht(known[li]);
+  s+='<g class="bob"><text x="'+(x(li)+cw/2)+'" y="'+(base-lh-6)+'" font-size="26" text-anchor="middle">'+fe+'</text></g>';
+  return s+'</svg>';
+}
+function pStart(m){P={m,n:1,stars:0,r:makeRound(m),wrong:[],stage:'ask',done:false};pRender()}
+function pRender(){
+  const box=$('pBox');if(!P){box.innerHTML='';return}
+  if(P.done){box.innerHTML='<div class="card win"><div class="big">'+(P.stars>=4?'Super thinking!':'You did all 5!')+'</div><p>'+'\u2B50'.repeat(P.stars)+'\u2606'.repeat(5-P.stars)+'<br>'+P.stars+' of 5 right first time.</p>'+factHTML()+'<div class="fbar"><button type="button" id="pAgain">Play again</button><button class="ghost" type="button" id="pOther">Another game</button></div></div>';
+    $('pAgain').onclick=()=>pStart(P.m);$('pOther').onclick=()=>{const b=$('fModes');if(b)b.scrollIntoView({behavior:'smooth',block:'center'})};return}
+  const r=P.r,solved=P.stage==='solved';
+  let h='<div class="pmeta"><span>Puzzle '+P.n+' of 5 \u00b7 Level '+lv()+'</span><span class="stars">'+'\u2B50'.repeat(P.stars)+'</span></div>';
+  h+='<div class="stage">'+pStage(r,{hint:P.wrong.length>0&&!solved,reveal:solved&&r.q>=0,badAt:(r.spot!=null&&(P.stage==='fix'||solved))?r.spot:-1})+'</div>';
+  let ask=r.ask,choices=r.choices;
+  if(r.spot!=null&&P.stage==='ask'){choices=null}
+  if(r.spot!=null&&P.stage==='fix')ask=r.shown+' is wrong. What should it be?';
+  if(solved){h+='<div class="card found" role="status"><b>'+(P.wrong.length?'Yes, that\u2019s it!':'Right first time!')+'</b>'+(r.rule?'<p>The secret: each step '+r.rule+'.</p>':'')+'</div><div class="fbar"><button type="button" id="pNext">'+(P.n<5?'Next puzzle':'See my stars')+'</button></div>'}
+  else{
+    h+='<div class="prompt">'+ask+'<small>'+(P.wrong.length&&r.tip?r.tip.join(' ')+' = ?':(r.spot!=null&&P.stage==='ask'?'Check each step: is it the two before it added together?':(r.rule||r.m==='myst'?'Look at how the steps change.':'Each step is the two before it added together.')))+'</small></div>';
+    if(P.wrong.length&&r.tip&&r.tip[1]==='+')h+='<div class="piles"><div class="pile a"><b class="n">'+r.tip[0]+'</b>'+blocks(r.tip[0])+'</div><span class="plus">+</span><div class="pile b"><b class="n">'+r.tip[2]+'</b>'+blocks(r.tip[2])+'</div></div>';
+    if(choices)h+='<div class="choices pchoices" role="group" aria-label="Pick a number">'+choices.map(x=>'<button type="button" data-pa="'+x+'"'+(P.wrong.includes(x)?' disabled':'')+'>'+x+'</button>').join('')+'</div>';
+    else h+='<div class="choices pchoices" role="group" aria-label="Pick the wrong step">'+r.show.map((x,i)=>i<2?'':'<button type="button" data-ps="'+i+'"'+(P.wrong.includes('s'+i)?' disabled':'')+'>'+x+'</button>').join('')+'</div>';
+  }
+  box.innerHTML=h;
+  R2().querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>pAnswer(+b.dataset.pa));
+  R2().querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>pSpot(+b.dataset.ps));
+  if($('pNext'))$('pNext').onclick=()=>{if(P.n>=5){P.done=true;save();confetti();setTimeout(()=>sfx.tune(),300)}else{P.n++;P.r=makeRound(P.m);P.wrong=[];P.stage='ask'}pRender()};
+}
+function pShake(){const nb=R2().querySelector('#pBox .choices');if(nb&&!fRM()){nb.classList.remove('shake');void nb.offsetWidth;nb.classList.add('shake')}}
+function pSpot(i){if(i===P.r.spot){sfx.right(3);P.stage='fix';pRender()}else{sfx.wrong();P.wrong.push('s'+i);pRender();pShake()}}
+function pAnswer(x){const r=P.r;
+  if(x===r.ans){sfx.right(Math.min(8,P.n+2));if(!P.wrong.length){P.stars++;S.f.xp=(S.f.xp||0)+1}S.f.pz=S.f.pz||{};S.f.pz[P.m]=(S.f.pz[P.m]||0)+1;save();P.stage='solved';pRender();try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
+  else{sfx.wrong();P.wrong.push(x);pRender();pShake()}}
+function pHear(){if(!P||P.done){vplay(['x/well']);return}const r=P.r;let k;
+  if(r.spot!=null&&P.stage==='fix'){k=['x/fix']}else{k=['x/'+r.say]}
+  if(P.stage!=='solved')for(const v of r.show){if(v==null)k.push('x/blank');else if(vhasN(v))k.push('n/'+v)}
+  vplay(k)}
+// You be the teacher: he picks two numbers, the app builds the stairs, a grown-up answers
+let T=null;
+function tRender(){const box=$('pBox');if(!T)T={a:1,b:2,built:false,open:0};
+  if(!T.built){box.innerHTML='<div class="card"><b style="font-size:19px">Make stairs for a grown-up</b><p class="note">Pick the first two steps. Then ask a grown-up for the next ones, and tap ? to check them.</p>'+
+    ['a','b'].map((k,i)=>'<div class="tsteps"><span class="pstep">Step '+(i+1)+'</span><button type="button" class="ghost" data-tm="'+k+'">\u2212</button><span class="n">'+T[k]+'</span><button type="button" class="ghost" data-tp="'+k+'">+</button></div>').join('')+
+    '<div class="fbar"><button type="button" id="tBuild">Build my stairs</button></div></div>';
+    R2().querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{T[b.dataset.tm]=Math.max(1,T[b.dataset.tm]-1);sfx.tap();tRender()});
+    R2().querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{T[b.dataset.tp]=Math.min(9,T[b.dataset.tp]+1);sfx.tap();tRender()});
+    $('tBuild').onclick=()=>{T.built=true;T.open=0;T.q=fibFrom(T.a,T.b,6);tRender()};return}
+  const q=T.q,r={show:q.map((v,i)=>i<2+T.open?v:null),ans:q[2+T.open]||q[5],hl:[],q:-1};
+  box.innerHTML='<div class="stage">'+pStage(r,{})+'</div><div class="prompt">'+(T.open<4?'Ask a grown-up: what comes next?':'Your stairs: '+q.join(', '))+'<small>'+(T.open<4?'When they answer, tap the ? to check.':'You were the teacher!')+'</small></div><div class="trow">'+q.map((v,i)=>i<2+T.open?'<button type="button" class="ghost" disabled>'+v+'</button>':(i===2+T.open?'<button type="button" id="tOpen">?</button>':'')).join('')+'</div><div class="fbar"><button class="ghost" type="button" id="tRe">Make new stairs</button></div>';
+  if($('tOpen'))$('tOpen').onclick=()=>{T.open++;sfx.right(T.open+2);if(T.open===4){confetti();setTimeout(()=>sfx.tune(),300)}tRender()};
+  $('tRe').onclick=()=>{T.built=false;tRender()};
+}
+function setMode(m){PM=m;S.f.mode=m;save();vstop();
+  const classic=(m==='fib'||m==='new');['fStage','fAsk','fWin','fSpiral'].forEach(id=>{const e=$(id);if(e)e.hidden=!classic});
+  $('pBox').hidden=classic;$('fSub').textContent=SUBS[m];$('fRestart').hidden=!classic;$('fHear').hidden=(m==='make');
+  R2().querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fm===m));
+  if(classic){if(!G||G.mode!==m)newGame(m);else renderPlay()}else if(m==='make'){T=null;tRender()}else pStart(m)}
+$('fModes').innerHTML=MODES.map(([k,e,t])=>'<button type="button" data-fm="'+k+'" aria-pressed="false"><i>'+e+'</i>'+t+'</button>').join('');
+R2().querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{sfx.tap();setMode(b.dataset.fm)});
+function friendsBar(){$('fFriends').innerHTML='<span>Friend:</span>'+FRIENDS.map(([k,e,t])=>'<button type="button" data-fr="'+k+'" aria-label="'+t+'" aria-pressed="'+((S.f.th||'ball')===k)+'">'+(e||'\u{1F3BE}')+'</button>').join('');
+  R2().querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{S.f.th=b.dataset.fr;save();sfx.tap();friendsBar();if(PM==='fib'||PM==='new')renderPlay();else if(PM==='make')tRender();else pRender()})}
+friendsBar();
+window.__stairs={MYST,makeRound,fibFrom,startPair,lv,CAP,setMode,P:()=>P,G:()=>G,pAnswer,pSpot};
+/* STAIRS MODES END */
+newGame('fib');setMode(['fib','new','miss','down','spot','myst','make'].includes(S.f.mode)?S.f.mode:'fib');
 /* NUMBER STAIRS END */
 
 /* SCHOOL START */
@@ -1449,11 +1591,11 @@ function renderTiles(){
   wireBack();
   RT().querySelectorAll('[data-tlv]').forEach(b=>b.onclick=()=>newTile(+b.dataset.tlv));
   RT().querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{const t=TT.tiles.find(z=>z.i===+b.dataset.tile);const need=TT.parts[TT.got.length];
-    if(t.x===need){t.used=true;TT.got.push(t.x);sfx.right&&sfx.right(TT.got.length+1);if(TT.got.length===TT.parts.length){S.sc.tl[TT.lv]=(S.sc.tl[TT.lv]||0)+1;scSave();setTimeout(()=>sfx.tune&&sfx.tune(),250);setTimeout(()=>vword(TT.w),700)}renderTiles()}
+    if(t.x===need){t.used=true;TT.got.push(t.x);sfx.right&&sfx.right(TT.got.length+1);if(TT.got.length===TT.parts.length){S.sc.tl[TT.lv]=(S.sc.tl[TT.lv]||0)+1;scSave();setTimeout(()=>sfx.tune&&sfx.tune(),250);setTimeout(()=>vtile(TT.w),700)}renderTiles()}
     else{sfx.wrong&&sfx.wrong();TT.miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}});
   const nx=$('tlNext');if(nx)nx.onclick=()=>newTile(TT.lv);
   $('tlSkip').onclick=()=>newTile(TT.lv);
-  const sy=$('tlSay');if(sy)sy.onclick=()=>vword(TT.w);
+  const sy=$('tlSay');if(sy)sy.onclick=()=>vtile(TT.w);
 }
 
 /* ---------- robot coding ---------- */
