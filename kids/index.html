@@ -624,6 +624,7 @@ button.ghost{background:#fff}
   <div class="sc-pane" id="scHome">
     <h2>School</h2>
     <p class="sub" id="scWeekLine"></p>
+    <div class="rbar" style="justify-content:flex-start;margin:0 0 10px"><button type="button" class="ghost" id="scTest">&#128266; Test sound</button></div><p class="rnote" id="scTestNote" style="text-align:left"></p>
     <div class="card" id="scPlan"></div>
     <div class="sc-tiles">
       <button type="button" class="t1" data-sc="stories"><i>&#128214;</i>Story time</button>
@@ -634,7 +635,7 @@ button.ghost{background:#fff}
     </div>
     <details class="card"><summary style="cursor:pointer;font-weight:600;min-height:32px">For grown-ups</summary>
       <p class="note">The weekly plan follows his homeschool plan: morning reading, sounds to letters, maths with objects then pictures then numbers, the mistakes notebook, and coding on weekends. Maths and reading books are your own copies; the app says which skill to work on and doesn't copy from them.</p>
-      <p class="note">Stories and pictures here are written for the app. "Read to me" uses the phone's voice when it has one. If it doesn't, you can record yourself reading each page once, and the app plays your voice back. Recordings stay on this phone.</p>
+      <p class="note">Stories and pictures here are written for the app. "Read to me" plays a recorded voice that comes with the app, and words light up as it reads. You can also record yourself reading a page, and the app plays your voice instead. Recordings stay on this phone.</p>
     </details>
   </div>
   <div class="sc-pane" id="scStories" hidden></div>
@@ -648,7 +649,7 @@ button.ghost{background:#fff}
   <div class="stage" id="fStage"></div>
   <div id="fAsk"></div>
   <div id="fWin"></div>
-  <div class="fbar"><button class="ghost" type="button" id="fSnd" aria-pressed="true">Sound on</button><button class="ghost" type="button" id="fHear" hidden>Hear it</button><button class="ghost" type="button" id="fRestart">Start again</button></div>
+  <div class="fbar"><button class="ghost" type="button" id="fSnd" aria-pressed="true">Sound on</button><button class="ghost" type="button" id="fHear">Hear it</button><button class="ghost" type="button" id="fTest">Test sound</button><button class="ghost" type="button" id="fRestart">Start again</button></div><p class="rnote" id="fTestNote"></p>
   <div id="fSpiral"></div>
   <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:32px">For grown-ups</summary>
     <p class="note">The stairs are the Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Each one is the two before it added together. The game doesn't tell him the rule at first. Wrong answers bring hints: first the last two steps light up, then they show as blocks to count. Once he gets three right in a row without hints, the app names the rule. If he hasn't found it by 21, it shows him.</p>
@@ -1161,9 +1162,22 @@ const sfx={
   tap(){if(!sndOn())return;tone(1200,0,0.06,0.06,'sine')},
   tune(){if(!sndOn())return;[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.51].forEach((f,i)=>tone(f,i*0.12,i===6?0.7:0.25,0.24))}
 };
+/* VOICE CLIPS START */
+const VO={"p":{"cat-0":[1.46,0.03,0.4,0.78,1.07],"cat-1":[1.77,0.03,0.27,0.56,0.86,1.16,1.41],"cat-2":[1.86,0.03,0.29,0.61,0.95,1.19,1.47],"cat-3":[1.68,0.03,0.34,0.75,1.16],"cat-4":[2.02,0.03,0.35,0.61,0.85,1.14,1.4,1.65],"pig-0":[1.64,0.03,0.35,0.65,0.93,1.25],"pig-1":[1.31,0.03,0.43,0.84],"pig-2":[1.51,0.03,0.38,0.78,1.08],"pig-3":[1.7,0.03,0.36,0.73,1.03,1.3],"pig-4":[1.31,0.03,0.36,0.66,0.94],"fox-0":[1.55,0.03,0.41,0.74,1.05],"fox-1":[1.65,0.03,0.42,0.85,1.17],"fox-2":[1.76,0.03,0.45,0.89,1.29],"fox-3":[1.31,0.03,0.46,0.84],"fox-4":[1.76,0.03,0.37,0.75,1.08,1.35],"bug-0":[1.66,0.03,0.27,0.55,0.81,1.07,1.31],"bug-1":[1.45,0.03,0.31,0.66,0.98],"bug-2":[2.21,0.03,0.36,0.7,1.03,1.48,1.79],"bug-3":[1.26,0.03,0.29,0.63,0.92],"bug-4":[1.4,0.03,0.3,0.63,1.01],"hen-0":[1.74,0.03,0.38,0.75,1.04,1.34],"hen-1":[1.62,0.03,0.25,0.53,0.78,1.04,1.27],"hen-2":[1.55,0.03,0.32,0.68,1.09],"hen-3":[1.59,0.03,0.34,0.73,1.16],"hen-4":[2.06,0.03,0.38,0.75,1.02,1.36,1.69],"kite-0":[1.48,0.03,0.3,0.64,1.05],"kite-1":[2.14,0.03,0.53,0.97,1.3,1.65],"kite-2":[1.71,0.03,0.34,0.65,0.97,1.22],"kite-3":[1.54,0.03,0.32,0.71,1.04],"kite-4":[1.68,0.03,0.35,0.68,0.98,1.25]},"w":["a","and","ant","at","avyaan","bat","bed","ben","big","box","bug","bus","can","cap","cat","chick","crab","cup","day","dig","digs","dog","drum","duck","eggs","fan","fast","fish","fox","frog","fun","gets","goes","had","has","hat","hen","hit","hops","hot","in","is","it","kite","log","map","mug","nap","naps","on","pen","pig","pin","pip","pit","ran","rat","red","ring","runs","sam","sat","shell","ship","sits","sky","snug","sock","star","sun","tent","the","to","tom","top","up","van","web","wet","what","wind"],"n":[0,199]};
+let VAUD=null;
+function vstop(){if(VAUD){try{VAUD.pause()}catch(e){}VAUD=null}}
+function vslug(w){return String(w).toLowerCase().replace(/[^a-z]/g,'')}
+function vhasW(w){return VO.w.indexOf(vslug(w))>=0}
+function vhasN(n){return Number.isInteger(n)&&n>=VO.n[0]&&n<=VO.n[1]}
+function vplay(keys,onend){vstop();let i=0;const next=()=>{if(i>=keys.length){VAUD=null;onend&&onend();return}const a=new Audio('audio/'+keys[i++]+'.mp3');VAUD=a;a.onended=next;a.onerror=()=>{VAUD=null;onend&&onend(true)};const p=a.play();if(p&&p.catch)p.catch(()=>{VAUD=null;onend&&onend(true)})};next()}
+function vword(w){if(vhasW(w)){vplay(['w/'+vslug(w)]);return true}if(VOICE){say(w);return true}return false}
+function testSound(note){try{if(typeof ac==='function')ac();tone(523,0,.18,.25,'triangle');tone(784,.2,.25,.25,'triangle')}catch(e){}
+  if(note)note.textContent='Playing a beep, then a voice…';
+  setTimeout(()=>vplay(['x/hello'],err=>{if(note)note.textContent=err?'The beep may have played, but the voice could not. Turn up the media volume, or open the app in Chrome.':'Did you hear a beep and a voice? If not, turn up the phone’s media volume.'}),550)}
+/* VOICE CLIPS END */
 let VOICE=false;
 function checkVoice(){try{if(!('speechSynthesis' in window)){VOICE=false;return}const v=speechSynthesis.getVoices();VOICE=v&&v.length>0}catch(e){VOICE=false}
-  const b=$('fHear');if(b)b.hidden=!VOICE}
+  const b=$('fHear');if(b)b.hidden=false}
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function askText(){if(G.done)return '';const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1];
   return (G.mode!=='fib'||S.f.found||G.hints>=2)?a+' plus '+b+' makes how many?':'What comes after '+G.seq.join(', ')+'?'}
@@ -1214,11 +1228,14 @@ function answer(x,btn){
   if(party){confetti();setTimeout(()=>sfx.tune(),350)}
   renderToday();
 }
-$('fHear').onclick=()=>say(G&&!G.done?askText():'You built the stairs!');
+$('fHear').onclick=()=>{if(!G||G.done){vplay(['x/built']);return}const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1];const t=askText();
+  let k=null;if(/plus/.test(t)&&vhasN(a)&&vhasN(b))k=['n/'+a,'x/plus','n/'+b,'x/makes'];else if(G.seq.every(vhasN))k=['x/after',...G.seq.map(n=>'n/'+n)];
+  if(k)vplay(k,err=>{if(err&&VOICE)say(t)});else if(VOICE)say(t)};
 const sndBtn=()=>{const b=$('fSnd');b.textContent=sndOn()?'Sound on':'Sound off';b.setAttribute('aria-pressed',sndOn())};
 $('fSnd').onclick=()=>{S.f.snd=!sndOn();save();sndBtn();if(sndOn()){ac();sfx.right(4)}};sndBtn();
 checkVoice();try{speechSynthesis.addEventListener('voiceschanged',checkVoice)}catch(e){}
 $('fRestart').onclick=()=>newGame('fib');
+$('fTest').onclick=()=>testSound($('fTestNote'));
 newGame('fib');
 /* NUMBER STAIRS END */
 
@@ -1302,7 +1319,7 @@ async function startRec(){const st=await navigator.mediaDevices.getUserMedia({au
 function stopRec(){return new Promise(res=>{if(!REC)return res(null);const {mr,st,parts}=REC;mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());REC=null;res(new Blob(parts,{type:mr.mimeType||'audio/webm'}))};mr.stop()})}
 const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 let AUD=null;
-function stopAll(){try{speechSynthesis.cancel()}catch(e){}if(AUD){AUD.pause();AUD=null}clearTimeout(stopAll.t);clearInterval(stopAll.i)}
+function stopAll(){vstop();try{speechSynthesis.cancel()}catch(e){}if(AUD){AUD.pause();AUD=null}clearTimeout(stopAll.t);clearInterval(stopAll.i)}
 
 /* panes */
 function pane(id){['scHome','scStories','scTell','scTiles','scRobot'].forEach(p=>$(p).hidden=p!==id);stopAll();const v=$('v-school');if(v)v.scrollIntoView()}
@@ -1310,6 +1327,7 @@ const back='<button type="button" class="ghost sc-back" data-scback="1">&larr; S
 function wireBack(){RT().querySelectorAll('[data-scback]').forEach(b=>b.onclick=()=>{pane('scHome');renderHome()})}
 
 function renderHome(){
+  const tb=$('scTest');if(tb)tb.onclick=()=>testSound($('scTestNote'));
   const wi=weekInfo();
   if(wi.g){$('scWeekLine').textContent='Grade 1, '+wi.g[0];$('scPlan').innerHTML='<b style="font-size:19px">This month</b><div class="wkplan"><div><b>English</b><span>'+wi.g[1]+'</span></div><div><b>Maths</b><span>'+wi.g[2]+' (Singapore Math, his book)</span></div><div><b>Coding</b><span>robot levels and his class</span></div></div>';return}
   const w=wi.w||1,W=WEEKS[w-1];
@@ -1332,12 +1350,12 @@ async function renderPage(){
    '<p class="storytext" id="srText">'+words.map((w,i)=>'<span data-w="'+i+'">'+esc(w)+'</span>').join(' ')+'</p>'+
    '<div class="pager"><button type="button" class="ghost" id="srPrev"'+(SR.p?'':' disabled')+'>&larr; Back</button><span class="dots">'+st.pages.map((_,i)=>'<i class="'+(i===SR.p?'on':'')+'"></i>').join('')+'</span><button type="button" id="srNext">'+(SR.p<st.pages.length-1?'Next &rarr;':'The end')+'</button></div>'+
    '<div class="rbar"><button type="button" id="srRead">Read to me</button>'+(canRec()?'<button type="button" class="ghost" id="srRec">'+(has?'Record again':'Record my voice')+'</button>':'')+'</div>'+
-   (has?'<p class="mine">Plays your recorded voice for this page</p>':(VOICE?'':'<p class="mine" style="color:var(--soft)">No reading voice on this phone, so words light up for you to read together. A grown-up can record each page once.</p>'))+'<p class="rnote" id="srNote"></p>';
+   (has?'<p class="mine">Plays your recorded voice for this page</p>':(VO.p[st.id+'-'+SR.p]||VOICE?'':'<p class="mine" style="color:var(--soft)">Words light up for you to read together.</p>'))+'<p class="rnote" id="srNote"></p>';
   $('srBack').onclick=()=>{stopAll();renderStoryList()};
   $('srPrev').onclick=()=>{SR.p--;SR.auto=false;renderPage()};
   $('srNext').onclick=()=>{if(SR.p<st.pages.length-1){SR.p++;renderPage();if(SR.auto)setTimeout(()=>readPage(),500)}else{S.sc.st[st.id]=iso(today());scSave();sfx.tune&&sfx.tune();renderStoryList()}};
   $('srRead').onclick=()=>{SR.auto=true;readPage()};
-  RT().querySelectorAll('[data-w]').forEach(sp=>sp.onclick=()=>{lightAt(+sp.dataset.w);if(VOICE)say(sp.textContent.replace(/[^A-Za-z']/g,''))});
+  RT().querySelectorAll('[data-w]').forEach(sp=>sp.onclick=()=>{lightAt(+sp.dataset.w);vword(sp.textContent.replace(/[^A-Za-z']/g,''))});
   const rb=$('srRec');if(rb)rb.onclick=()=>recToggle(rb,key);
 }
 function lightAt(i){RT().querySelectorAll('#srText span').forEach((s,j)=>s.classList.toggle('lit',j===i))}
@@ -1347,10 +1365,16 @@ async function readPage(){
   const next=()=>{if(SR.auto&&SR.p<st.pages.length-1)stopAll.t=setTimeout(()=>{SR.p++;renderPage().then(()=>setTimeout(readPage,400))},900)};
   const blob=await clipGet(key);
   if(blob){AUD=new Audio(URL.createObjectURL(blob));AUD.onloadedmetadata=()=>{const d=isFinite(AUD.duration)&&AUD.duration>0?AUD.duration:n*0.6;litSequence(n,Math.max(250,d*1000/n),null)};AUD.onended=()=>{lightAt(-1);next()};AUD.play().catch(()=>{});return}
+  const vk=st.id+'-'+SR.p,vt=VO.p[vk];
+  if(vt){const times=vt.slice(1);let started=false;vplay(['p/'+vk],err=>{clearInterval(stopAll.i);lightAt(-1);if(err&&!started){if(VOICE)phoneRead();else litSequence(n,900,()=>next());return}next()});
+    const a=VAUD;if(a){a.onplaying=()=>{started=true};stopAll.i=setInterval(()=>{if(!a||a.paused&&a.ended)return;const t=a.currentTime;let i=-1;for(let j=0;j<times.length;j++)if(t>=times[j])i=j;if(i>=0)lightAt(i)},60)}return}
+  phoneRead();
+  function phoneRead(){
   if(VOICE){try{const u=new SpeechSynthesisUtterance(pg.t);u.lang='en-IN';u.rate=.8;let got=false;const starts=[];let c=0;pg.t.split(' ').forEach(w=>{starts.push(c);c+=w.length+1});
     u.onboundary=e=>{if(e.name&&e.name!=='word')return;got=true;let i=starts.length-1;while(i>0&&starts[i]>e.charIndex)i--;lightAt(i)};
     u.onstart=()=>{setTimeout(()=>{if(!got)litSequence(n,520,null)},450)};u.onend=()=>{lightAt(-1);clearInterval(stopAll.i);next()};speechSynthesis.cancel();speechSynthesis.speak(u);return}catch(e){}}
   litSequence(n,900,()=>next());
+  }
 }
 async function recToggle(btn,key){
   if(REC){const b=await stopRec();btn.textContent='Record again';btn.classList.remove('rec');if(b&&b.size){await clipPut(key,b);$('srNote').textContent='Saved on this phone.';setTimeout(renderPage,700)}return}
@@ -1399,15 +1423,15 @@ function renderTiles(){
    '<div class="tpic" aria-label="Picture of a '+TT.w+'">'+TT.pic+'</div><p class="sub" style="text-align:center">'+(done?'You made it! <b>'+TT.w+'</b>':'Say the word slowly. Tap the sounds in order.')+'</p>'+
    '<div class="slots">'+TT.parts.map((p,i)=>'<b class="'+(i<TT.got.length?'f':'')+'">'+(i<TT.got.length?TT.got[i]:'')+'</b>').join('')+'</div>'+
    (done?'<div class="rbar"><button type="button" id="tlNext">Next word</button></div>':'<div class="ltiles">'+TT.tiles.map(t=>'<button type="button" data-tile="'+t.i+'"'+(t.used?' disabled':'')+'>'+t.x+'</button>').join('')+'</div>')+
-   '<div class="rbar">'+(VOICE?'<button type="button" class="ghost" id="tlSay">Hear the word</button>':'')+'<button type="button" class="ghost" id="tlSkip">New word</button></div><p class="rnote">'+(S.sc.tl[TT.lv]?'Words made at this level: '+S.sc.tl[TT.lv]:'')+'</p>';
+   '<div class="rbar">'+(vhasW(TT.w)||VOICE?'<button type="button" class="ghost" id="tlSay">Hear the word</button>':'')+'<button type="button" class="ghost" id="tlSkip">New word</button></div><p class="rnote">'+(S.sc.tl[TT.lv]?'Words made at this level: '+S.sc.tl[TT.lv]:'')+'</p>';
   wireBack();
   RT().querySelectorAll('[data-tlv]').forEach(b=>b.onclick=()=>newTile(+b.dataset.tlv));
   RT().querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{const t=TT.tiles.find(z=>z.i===+b.dataset.tile);const need=TT.parts[TT.got.length];
-    if(t.x===need){t.used=true;TT.got.push(t.x);sfx.right&&sfx.right(TT.got.length+1);if(TT.got.length===TT.parts.length){S.sc.tl[TT.lv]=(S.sc.tl[TT.lv]||0)+1;scSave();setTimeout(()=>sfx.tune&&sfx.tune(),250);if(VOICE)setTimeout(()=>say(TT.w),700)}renderTiles()}
+    if(t.x===need){t.used=true;TT.got.push(t.x);sfx.right&&sfx.right(TT.got.length+1);if(TT.got.length===TT.parts.length){S.sc.tl[TT.lv]=(S.sc.tl[TT.lv]||0)+1;scSave();setTimeout(()=>sfx.tune&&sfx.tune(),250);setTimeout(()=>vword(TT.w),700)}renderTiles()}
     else{sfx.wrong&&sfx.wrong();TT.miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}});
   const nx=$('tlNext');if(nx)nx.onclick=()=>newTile(TT.lv);
   $('tlSkip').onclick=()=>newTile(TT.lv);
-  const sy=$('tlSay');if(sy)sy.onclick=()=>say(TT.w);
+  const sy=$('tlSay');if(sy)sy.onclick=()=>vword(TT.w);
 }
 
 /* ---------- robot coding ---------- */
