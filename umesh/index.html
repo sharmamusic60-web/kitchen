@@ -48,8 +48,8 @@ header .today{margin-left:auto;font:600 14px Mukta,sans-serif;opacity:.75;white-
 .nextwrap{max-width:720px;margin:-44px auto 0;position:relative;z-index:2;padding:0 max(18px,env(safe-area-inset-left,0px))}
 .next{background:var(--card);border-radius:var(--r);box-shadow:0 14px 34px -18px rgb(60 40 0/.45),0 0 0 1px var(--line);padding:16px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center}
 .ring{position:relative;width:88px;height:88px;display:grid;place-items:center;text-align:center}
-.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:9}
+.ring>svg:not(.thali){position:absolute;inset:0;transform:rotate(-90deg)}
+.ring:not(.tp) circle{fill:none;stroke-width:9}
 .ring .trk{stroke:var(--line)}
 .ring .val{stroke:var(--sun);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .9s var(--ease),stroke .4s}
 .next.all .ring .val{stroke:var(--done)}
@@ -1086,12 +1086,12 @@ for(const who of ['umesh','neha']){
   const camps=rows.map((r,i)=>{if(isNaN(r.kg))return '';const p=pt(f(r.kg));const cls=/done/.test(r.cls)?'on':/next/.test(r.cls)?'cur':'';return `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><g class="camp ${cls}"><circle class="pulse" r="7"/><circle class="dot" r="4.5"/></g></g>`}).join('');
   const name=who==='umesh'?'Umesh':'Neha';
   const wrap=document.createElement('div');wrap.className='skyline climbline';
-  wrap.innerHTML=`<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${name}'s climb from ${st} kg at the foot of the mountain to ${gl} kg at the summit, now at ${now} kg">
+  wrap.innerHTML=`<svg viewBox="0 0 400 196" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${name}'s climb from ${st} kg at the foot of the mountain to ${gl} kg at the summit, now at ${now} kg">
    <g class="stars">${stars}</g>
    <g transform="translate(${sunX.toFixed(1)} ${sunY.toFixed(1)})"><g class="sun"><circle class="halo" r="20"/><g class="rays">${Array.from({length:8},(_,i)=>`<rect x="-1.5" y="-19" width="3" height="6" rx="1.5" transform="rotate(${i*45})"/>`).join('')}</g><circle class="disc" r="10"/><circle class="crater" cx="3" cy="-3" r="2.2"/><circle class="crater" cx="-4" cy="3" r="1.5"/></g></g>
-   <path class="range" d="M0 120 L50 92 L95 108 L150 70 L205 98 L250 78 L330 40 L370 70 L400 58 V170 H0Z"/>
-   <path class="mount" d="M0 150 L60 122 L120 96 L180 74 L240 52 L292 30 L338 60 L400 96 V170 H0Z"/>
-   <path class="shade" d="M292 30 L338 60 L400 96 V170 H250Z"/>
+   <path class="range" d="M0 120 L50 92 L95 108 L150 70 L205 98 L250 78 L330 40 L370 70 L400 58 V196 H0Z"/>
+   <path class="mount" d="M0 150 L60 122 L120 96 L180 74 L240 52 L292 30 L338 60 L400 96 V196 H0Z"/>
+   <path class="shade" d="M292 30 L338 60 L400 96 V196 H250Z"/>
    <path class="snow" d="M272 42 L292 30 L313 44 L303 47 L293 41 L284 48Z"/>
    <path class="trail" d="${trailD}"/>
    <path class="walked" d="${walkD(f(now))}" pathLength="1"/>
@@ -1100,7 +1100,7 @@ for(const who of ['umesh','neha']){
    <g class="goaltag"><rect x="196" y="4" width="84" height="20" rx="10"/><text x="238" y="18">${gl} kg</text></g>
    <g class="me" transform="translate(${me[0].toFixed(1)} ${me[1].toFixed(1)})"><g class="bob"><circle class="ring" r="9"/><circle class="body" r="6.5"/></g></g>
    <g class="metag"><rect rx="10" height="20"/><text></text></g>
-   <path class="hill near" d="M0 158 C70 150 130 156 200 160 S330 152 400 158 V170 H0Z"/>
+   <path class="hill near" d="M0 158 C70 150 130 156 200 160 S330 152 400 158 V196 H0Z"/>
   </svg>`;
   (hero.querySelector('.stats')||hero.querySelector('.in')).after(wrap);
   const svg=wrap.querySelector('svg'),mt=svg.querySelector('.metag'),tx=mt.querySelector('text'),rc=mt.querySelector('rect');
