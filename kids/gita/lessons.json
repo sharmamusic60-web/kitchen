@@ -1,0 +1,457 @@
+{
+ "title": "My Gita Book",
+ "sub": "Bhagavad Gita stories for thinking",
+ "lessons": [
+  {
+   "id": "l1",
+   "n": 1,
+   "ch": 1,
+   "ref": "1.30",
+   "title": "The Wobbly Heart",
+   "idea": "It is all right to say, I am worried.",
+   "pages": [
+    {
+     "s": "stand",
+     "t": "Long ago there was a prince called Arjuna. He was brave, and very good with a bow."
+    },
+    {
+     "s": "field",
+     "t": "One morning, two big armies stood in a field. On the other side, Arjuna saw his own cousins and his teacher."
+    },
+    {
+     "s": "sit",
+     "t": "His hands shook. His bow slipped down. He sat down in his chariot. He felt very, very sad."
+    },
+    {
+     "s": "listen",
+     "t": "His friend Krishna was driving the chariot. Krishna listened to every word, right to the end."
+    },
+    {
+     "s": "piano",
+     "t": "Now meet Veer. Today he will play the piano for lots of people. His tummy feels jumpy."
+    },
+    {
+     "s": "papa",
+     "t": "Papa, my heart feels wobbly, says Veer. Thank you for telling me, says Papa. And they sit together for a bit."
+    }
+   ],
+   "verse": {
+    "dev": [
+     "न",
+     "च",
+     "शक्नोम्यवस्थातुं",
+     "भ्रमतीव",
+     "च",
+     "मे",
+     "मनः"
+    ],
+    "br": 3,
+    "iast": [
+     "na",
+     "ca",
+     "śaknomyavasthātuṁ",
+     "bhramatīva",
+     "ca",
+     "me",
+     "manaḥ"
+    ],
+    "say": "na cha shaknomy avasthaatum, bhramateeva cha me manah",
+    "en": "I cannot stand still, and my mind is spinning.",
+    "who": "Arjuna says",
+    "hi": "मैं ठीक से खड़ा नहीं रह पा रहा, और मेरा मन घूम रहा है।"
+   },
+   "think": {
+    "q": "When you are worried, where do you feel it?",
+    "opts": [
+     {
+      "i": "tummy",
+      "l": "In my tummy",
+      "r": "Lots of people feel it there, like butterflies. Veer does too."
+     },
+     {
+      "i": "hands",
+      "l": "In my hands",
+      "r": "Arjuna felt it there too. His bow slipped right out of his hand."
+     },
+     {
+      "i": "head",
+      "l": "In my head",
+      "r": "Arjuna said his mind was spinning. Is yours fast, or loud, or something else?"
+     }
+    ]
+   },
+   "try": {
+    "t": "This week, when you feel wobbly, tell someone. Say, my heart feels wobbly today.",
+    "btn": "I told someone"
+   },
+   "note": "Verse 1.30 is part of Arjuna's long speech about why he cannot fight his own family. The book says there are two armies and that he is sad, and stops there. If he asks about the fighting, you can say that it is a war inside one family, and that Arjuna does not want to hurt them."
+  },
+  {
+   "id": "l2",
+   "n": 2,
+   "ch": 2,
+   "ref": "2.7",
+   "title": "Please Teach Me",
+   "idea": "Asking for help is a brave thing to do.",
+   "pages": [
+    {
+     "s": "sit2",
+     "t": "Do you remember Arjuna? He was sitting in his chariot. He did not know what was right."
+    },
+    {
+     "s": "ask",
+     "t": "He could have guessed. He could have run away. He did a braver thing. He asked."
+    },
+    {
+     "s": "teach",
+     "t": "Krishna gave a little smile, and began to teach him. Their long talk is called the Bhagavad Gita."
+    },
+    {
+     "s": "robot",
+     "t": "Veer has made a robot. But it goes round and round. It will not go straight!"
+    },
+    {
+     "s": "mira",
+     "t": "He tries, and he tries again. Then he asks Mira, who is ten. Can you please teach me?"
+    },
+    {
+     "s": "wheels",
+     "t": "Look at the two wheels, says Mira. Are they the same? Veer looks. One wheel is slow! Now he can fix it."
+    }
+   ],
+   "verse": {
+    "dev": [
+     "शिष्यस्तेऽहं",
+     "शाधि",
+     "मां",
+     "त्वां",
+     "प्रपन्नम्"
+    ],
+    "br": 3,
+    "iast": [
+     "śiṣyaste'haṁ",
+     "śādhi",
+     "māṁ",
+     "tvāṁ",
+     "prapannam"
+    ],
+    "say": "shishyas te 'ham shaadhi maam, tvaam prapannam",
+    "en": "I am your student, and I have come to you. Please teach me.",
+    "who": "Arjuna says",
+    "hi": "मैं आपका शिष्य हूँ और आपके पास आया हूँ। मुझे सिखाइए।"
+   },
+   "think": {
+    "q": "What would you like someone to teach you?",
+    "opts": [
+     {
+      "i": "make",
+      "l": "How to make something",
+      "r": "Good one. What is the very first thing you need to know?"
+     },
+     {
+      "i": "why",
+      "l": "Why something happens",
+      "r": "Why is a big question. What do you think the answer could be?"
+     },
+     {
+      "i": "feel",
+      "l": "What to do when I am sad",
+      "r": "That is just what Arjuna asked. Who will you ask?"
+     }
+    ]
+   },
+   "try": {
+    "t": "Every day this week, ask one real question. You can start with, please teach me.",
+    "btn": "I asked a question"
+   },
+   "note": "In the whole verse, Arjuna says he is confused about his duty and asks to be told what is truly good. Just before it, in 2.3, Krishna tells him sharply not to give in to weakness. The book leaves that out, so you may want to tell him when he is older."
+  },
+  {
+   "id": "l3",
+   "n": 3,
+   "ch": 2,
+   "ref": "2.14",
+   "title": "It Comes, It Goes",
+   "idea": "Feelings are like weather. They change.",
+   "pages": [
+    {
+     "s": "seasons",
+     "t": "Arjuna had asked, so Krishna began. Cold days come, he said, and cold days go. Hot days come, and hot days go."
+    },
+    {
+     "s": "feelings",
+     "t": "Happy feelings come and go. Sad feelings come and go too. They do not stay for ever, so be patient with them."
+    },
+    {
+     "s": "rain",
+     "t": "Oh no, it is raining! No tennis today. Veer is as cross as a thundercloud."
+    },
+    {
+     "s": "window",
+     "t": "He sits by the window, and he watches. Drip. Drip. Drop."
+    },
+    {
+     "s": "sunout",
+     "t": "After a while, the rain gets small. And look, the cross feeling is getting small too."
+    },
+    {
+     "s": "puddle",
+     "t": "Veer finds the biggest puddle in the park. One, two, three, splash!"
+    }
+   ],
+   "verse": {
+    "fs": 6.6,
+    "dev": [
+     "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व",
+     "भारत"
+    ],
+    "br": 1,
+    "iast": [
+     "āgamāpāyino'nityāstāṁstitikṣasva",
+     "bhārata"
+    ],
+    "say": "aagamaapaayino 'nityaas, taams titikshasva bhaarata",
+    "en": "They come and they go. They do not last. Be patient with them, Arjuna.",
+    "who": "Krishna says",
+    "hi": "ये आते हैं और चले जाते हैं, सदा नहीं रहते। अर्जुन, इन्हें धीरज से सहो।"
+   },
+   "think": {
+    "q": "What is the weather inside you right now?",
+    "opts": [
+     {
+      "i": "sun",
+      "l": "It is sunny",
+      "r": "Enjoy your sunshine! Who could you share a little with?"
+     },
+     {
+      "i": "cloud",
+      "l": "It is cloudy",
+      "r": "Clouds are fine. They float along. What do you think made this one?"
+     },
+     {
+      "i": "storm",
+      "l": "It is stormy",
+      "r": "That is a big feeling. It will not stay for ever. Would you like to sit with someone?"
+     }
+    ]
+   },
+   "try": {
+    "t": "Each evening this week, tell your family the weather inside you. Ask them about theirs too.",
+    "btn": "I told my weather"
+   },
+   "note": "The whole verse is about what our senses bring: cold and heat, pleasure and pain. Krishna asks Arjuna to bear them. The book says be patient with feelings. It does not say that being sad is wrong."
+  },
+  {
+   "id": "l4",
+   "n": 4,
+   "ch": 2,
+   "ref": "2.47",
+   "title": "Watch the Ball",
+   "idea": "Do your part well. Let the prize go.",
+   "pages": [
+    {
+     "s": "work",
+     "t": "Arjuna wanted to know more. Krishna said, doing your work is your part. The prize at the end is not your part."
+    },
+    {
+     "s": "garden",
+     "t": "Think of a gardener. She digs, she plants, and she gives water. But she cannot pull the flower up to make it grow!"
+    },
+    {
+     "s": "match",
+     "t": "Veer has a tennis match. I must win, I must win, he thinks. His arm goes stiff, and he misses."
+    },
+    {
+     "s": "coach",
+     "t": "Coach bends down and says, forget the cup. Just watch the ball."
+    },
+    {
+     "s": "hit",
+     "t": "So Veer watches the ball. Bounce, hit! Bounce, hit! He is not thinking about the cup now. He is just playing."
+    },
+    {
+     "s": "end",
+     "t": "Did Veer win the cup? This book will not tell you. But look at his face. What do you think?"
+    }
+   ],
+   "verse": {
+    "dev": [
+     "कर्मण्येवाधिकारस्ते",
+     "मा",
+     "फलेषु",
+     "कदाचन"
+    ],
+    "br": 1,
+    "iast": [
+     "karmaṇyevādhikāraste",
+     "mā",
+     "phaleṣu",
+     "kadācana"
+    ],
+    "say": "karmany evaadhikaaras te, maa phaleshu kadaachana",
+    "en": "Your part is to do the work. The prize it brings is never yours to hold.",
+    "who": "Krishna says",
+    "hi": "तुम्हारा अधिकार काम करने में है, उसके फल पर कभी नहीं।"
+   },
+   "think": {
+    "q": "In a match, which one can you do all by yourself?",
+    "opts": [
+     {
+      "i": "ball",
+      "l": "Watch the ball",
+      "r": "Yes, that is your part. Nobody else can do it for you."
+     },
+     {
+      "i": "cup",
+      "l": "Win the cup",
+      "r": "Hmm. The other player wants it too. What else could change who wins?"
+     },
+     {
+      "i": "clap",
+      "l": "Make people clap",
+      "r": "They choose that, not you. So what is left for you to do?"
+     }
+    ]
+   },
+   "try": {
+    "t": "This week, pick one job and do it with all your care. Then say, I did my part.",
+    "btn": "I did my part"
+   },
+   "note": "The second half adds two things: do not let the reward be your reason, and do not use that as an excuse to do nothing. Teachers differ on how to let go. Some stress offering the work to God, others knowledge or steady practice. The book keeps to the plain line."
+  }
+ ],
+ "later": [
+  [
+   5,
+   "The Clever Tortoise",
+   2,
+   "2.58"
+  ],
+  [
+   6,
+   "The Same You",
+   2,
+   "2.13"
+  ],
+  [
+   7,
+   "Looking back",
+   0,
+   ""
+  ],
+  [
+   8,
+   "Somebody Is Copying You",
+   3,
+   "3.21"
+  ],
+  [
+   9,
+   "When Good Grows Small",
+   4,
+   "4.7"
+  ],
+  [
+   10,
+   "The Lamp of Knowing",
+   4,
+   "4.38"
+  ],
+  [
+   11,
+   "The Lotus Leaf",
+   5,
+   "5.10"
+  ],
+  [
+   12,
+   "The Jumpy Mind",
+   6,
+   "6.35"
+  ],
+  [
+   13,
+   "Looking back",
+   0,
+   ""
+  ],
+  [
+   14,
+   "The Taste in Water",
+   7,
+   "7.8"
+  ],
+  [
+   15,
+   "Remember Me",
+   8,
+   "8.7"
+  ],
+  [
+   16,
+   "A Leaf, a Flower",
+   9,
+   "9.26"
+  ],
+  [
+   17,
+   "Spot the Wonder",
+   10,
+   "10.35"
+  ],
+  [
+   18,
+   "A Thousand Suns",
+   11,
+   "11.12"
+  ],
+  [
+   19,
+   "A Friend to All",
+   12,
+   "12.13"
+  ],
+  [
+   20,
+   "Looking back",
+   0,
+   ""
+  ],
+  [
+   21,
+   "The Same Light",
+   13,
+   "13.28"
+  ],
+  [
+   22,
+   "Three Moods",
+   14,
+   "14.5"
+  ],
+  [
+   23,
+   "The Upside-Down Tree",
+   15,
+   "15.1"
+  ],
+  [
+   24,
+   "Brave and True",
+   16,
+   "16.1"
+  ],
+  [
+   25,
+   "Kind and True Words",
+   17,
+   "17.15"
+  ],
+  [
+   26,
+   "Now You Choose",
+   18,
+   "18.63"
+  ]
+ ]
+}
