@@ -106,6 +106,33 @@ button.clear{margin-top:12px;padding:0 16px;background:transparent;color:var(--i
 .recipes li small{display:block;color:var(--soft);font-size:15px}
 footer{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
+@media(prefers-reduced-motion:no-preference){
+header h1,header p{animation:mRise .5s cubic-bezier(.2,.7,.3,1) both}header p{animation-delay:.08s}
+header svg{animation:mPlate .8s cubic-bezier(.2,.8,.3,1.2) both;transform-origin:50% 60%}
+section.view.on>.wrap{animation:mView .28s ease-out both}
+.rv{opacity:.001;transform:translateY(16px);transition:opacity .45s ease-out,transform .45s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.menu article.today{animation:mGlow 1.6s ease-out .3s 1}
+.recipes details[open]>ol,.alarms[open]>:not(summary){animation:mDrop .3s ease-out both}
+.recipes summary,.alarms summary{transition:color .15s}
+.miles i::before{animation:mGrow 1s cubic-bezier(.2,.7,.3,1) .2s both}
+button{transition:transform .12s,filter .12s}button:active{transform:scale(.95);filter:brightness(.95)}
+.pop{animation:mPop .3s cubic-bezier(.3,1.6,.5,1)}
+ol.day li{transition:background-color .3s,opacity .3s}
+.nextup{animation:mRise .45s cubic-bezier(.2,.7,.3,1) both}
+.nextup.go .go{animation:mRing 1.4s ease-out 3}
+.alarms summary{display:list-item}.alarms:not([open]) summary .bell{display:inline-block;animation:mBell 1s ease-in-out 1.2s 2;transform-origin:50% 10%}
+}
+@keyframes mRise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mPlate{from{opacity:.001;transform:rotate(-14deg) scale(.86)}to{opacity:1;transform:none}}
+@keyframes mView{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@keyframes mDrop{from{opacity:.001;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes mGrow{from{transform:scaleX(0)}to{transform:none}}
+.miles i::before{transform-origin:0 50%}
+@keyframes mPop{0%{transform:scale(1)}45%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes mRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hiInk) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@keyframes mBell{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
 </style>
 </head>
 <body>
@@ -480,6 +507,21 @@ document.getElementById('groc-clear').addEventListener('click',()=>{T={};put();b
 document.getElementById('prep').innerHTML=P.map(x=>`<li><b>${x[0]}:</b> ${x[2]}<small>${x[1]}: ${x[3]}</small></li>`).join('');
 addEventListener('claude:export',e=>e.detail.setRows('#groc',G.flatMap((g,i)=>g[2].map((x,j)=>({Group:g[0],Item:x[0],Hindi:x[1],Have:T['g-'+i+'-'+j]?'yes':'no'})))));
 }
+// MOTION START
+try{
+const ok=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches);
+if(ok&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+ const mark=()=>{const H=innerHeight;document.querySelectorAll('section.view.on .menu article:not(.today),section.view.on .recipes:not([hidden]) details,section.view.on .groc fieldset,section.view.on .por>div,section.view.on .wk,section.view.on .wkall>div,section.view.on .miles>div,section.view.on .rules li').forEach(el=>{if(el.classList.contains('rv'))return;const r=el.getBoundingClientRect();if(r.top>H*0.92){el.classList.add('rv');io.observe(el)}})};
+ mark();addEventListener('hashchange',()=>setTimeout(mark,30));
+}
+if(ok){
+ document.addEventListener('change',e=>{const t=e.target;if(t.type==='checkbox'){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});
+ document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;setTimeout(()=>{const n=document.querySelector(`button[data-k="${k}"]`);const v=n&&n.closest('div').querySelector('b');if(v){v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop')}},0)});
+ document.addEventListener('animationend',e=>{if(e.animationName==='mPop')e.target.classList.remove('pop')});
+}
+}catch(e){}
+// MOTION END
 // GROC END
 }
 </script>
