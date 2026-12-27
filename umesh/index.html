@@ -667,7 +667,7 @@ for(const who of ['umesh','neha']){
   ol.addEventListener('change',e=>{const id=e.target.id.slice(2);store.tick[id]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);save()});
 }
 
-const counters={umesh:[['water','Glasses of water',12],['walk','Hourly desk walks',6]],neha:[['water','Glasses of water',12]]};
+const counters={umesh:[['water','Glasses of water',12],['walk',(now.getDay()%6===0?'Hourly walks':'Hourly desk walks'),6]],neha:[['water','Glasses of water',12]]};
 for(const who in counters){
   const box=document.getElementById('c-'+who);
   const draw=()=>{box.innerHTML=counters[who].map(([k,l,goal])=>{const v=store.cnt[who+k]||0;return `<div><span>${l}<br><b>${v}</b> / ${goal}</span><button data-k="${who+k}" data-d="-1" aria-label="One less">−</button><button data-k="${who+k}" data-d="1" aria-label="One more">+</button></div>`}).join('')};
@@ -770,6 +770,7 @@ set('d-umesh',2,bU(T)[0]);
 set('d-umesh',4,lunch(T,T[8])[0]);
 set('d-umesh',6,`${T[4][0]} soup, a big bowl`);
 set('d-umesh',7,`${T[6][0]} (${T[12][0]}), ${T[10][0]}`);
+if(NOW.getDay()===0||NOW.getDay()===6){document.querySelectorAll('#d-umesh li .w').forEach(w=>{if(w.textContent==='Mid-market')w.textContent='Mid-morning';else if(w.textContent==='After the close')w.textContent='Afternoon'})} // weekends: no market
 }
 // GROC START
 {
@@ -1049,6 +1050,8 @@ if(!RM2&&'IntersectionObserver' in window){
 const menu=document.getElementById('menu');
 if(menu&&'IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('vis',e.intersectionRatio>.55)},{root:menu,threshold:[0,.55,1]});menu.querySelectorAll('article').forEach(a=>io2.observe(a))}
 }
+{const qd=location.search.match(/[?&]date=(\d{4})-(\d{2})-(\d{2})/),n=new Date();if(qd)n.setFullYear(+qd[1],+qd[2]-1,+qd[3]);
+if(n.getDay()===0||n.getDay()===6){document.querySelectorAll('#v-umesh .sec>summary').forEach(s=>{if(/^At the desk$/.test(s.textContent.trim()))s.textContent='At the desk, on trading days'})}}
 
 /* header as a climb: the sky follows the time of day, and the mountain is the weight goal, with the summit as the goal weight */
 {
