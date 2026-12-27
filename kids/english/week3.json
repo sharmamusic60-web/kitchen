@@ -1,0 +1,731 @@
+{
+ "week": 3,
+ "title": "The Fox and the Box",
+ "sound": "short o",
+ "ready": [
+  "A pencil, a rubber and a notebook with lines",
+  "For Saturday: two sheets of paper, colour pencils and a stapler you hold"
+ ],
+ "days": [
+  {
+   "id": "w3d1",
+   "day": "Mon",
+   "name": "I like mangoes",
+   "letters": [
+    "o",
+    "x"
+   ],
+   "steps": [
+    {
+     "k": "tell",
+     "id": "food",
+     "s": "food",
+     "t": "Tell me about a food you love.",
+     "hint": [
+      "What is it?",
+      "What does it taste like?",
+      "Who makes it for you?"
+     ]
+    },
+    {
+     "k": "learn",
+     "s": "mangoes",
+     "c": "say",
+     "t": "I like mangoes. Do you?"
+    },
+    {
+     "k": "chat",
+     "s": "mangoes",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "What do you like to eat?"
+      },
+      {
+       "c": "say",
+       "t": "I like mangoes. Do you?"
+      },
+      {
+       "g": "c1",
+       "t": "Yes, I love them! What else do you like?"
+      },
+      {
+       "c": "y0",
+       "t": "I also like ...",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "That is yummy too."
+      },
+      {
+       "c": "y1",
+       "t": "Would you like some?"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "mystery",
+     "m": "A mystery is something we want to find out.",
+     "q": "Which one is a mystery?",
+     "s": [
+      "w32b",
+      "w41a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w31a",
+     "c": "p0",
+     "t": "A fox sat on a log."
+    },
+    {
+     "k": "read",
+     "s": "w31b",
+     "c": "p1",
+     "t": "The fox has a big box."
+    },
+    {
+     "k": "ask",
+     "s": "w31b",
+     "q": "What does the fox have?",
+     "a": "The fox has a big box.",
+     "f": "The fox has ..."
+    },
+    {
+     "k": "trace",
+     "l": "o",
+     "w": "fox"
+    },
+    {
+     "k": "trace",
+     "l": "x",
+     "w": "fox"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "o",
+      "x"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "fox",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "log"
+    },
+    {
+     "k": "build",
+     "t": "The fox has a big box.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "While he draws",
+    "ask": "Tell me about your picture. What is happening in it?",
+    "one": "He says: \"A house.\"",
+    "back": "You drew a big house! Who lives in it?",
+    "then": "What will you add next? Why?",
+    "word": "mystery",
+    "mean": "A mystery is something we want to find out."
+   }
+  },
+  {
+   "id": "w3d2",
+   "day": "Tue",
+   "name": "I don't like it",
+   "letters": [
+    "d",
+    "b"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "chilli",
+     "c": "say",
+     "t": "No, thank you. I don't like it."
+    },
+    {
+     "k": "chat",
+     "s": "chilli",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Try my hot green chilli!"
+      },
+      {
+       "c": "say",
+       "t": "No, thank you. I don't like it."
+      },
+      {
+       "g": "c1",
+       "t": "That is okay. Why not?"
+      },
+      {
+       "c": "y0",
+       "t": "It is too hot for me."
+      },
+      {
+       "g": "c2",
+       "t": "I see. What would you like?"
+      },
+      {
+       "c": "y1",
+       "t": "I would like ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "Good choice!"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "steam",
+     "m": "Steam is the hot cloud that comes from hot food.",
+     "q": "Which one has steam?",
+     "s": [
+      "w34a",
+      "w31a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w32a",
+     "c": "p0",
+     "t": "Nat can hop on the log."
+    },
+    {
+     "k": "read",
+     "s": "w32b",
+     "c": "p1",
+     "t": "The box is hot, hot, hot!"
+    },
+    {
+     "k": "ask",
+     "s": "w32b",
+     "q": "Is the box hot or not?",
+     "a": "Yes, the box is hot.",
+     "f": "Yes, the box ..."
+    },
+    {
+     "k": "trace",
+     "l": "d",
+     "w": "dog"
+    },
+    {
+     "k": "trace",
+     "l": "b",
+     "w": "box"
+    },
+    {
+     "k": "write",
+     "w": "box",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "dog"
+    },
+    {
+     "k": "game",
+     "q": "Tap the words that tell us what it is like.",
+     "x": "Some words tell us what a thing is like. A hot pot. A big box.",
+     "w": [
+      "hot",
+      "log",
+      "big",
+      "sad",
+      "mop"
+     ],
+     "ok": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "k": "build",
+     "t": "Nat can hop on the log."
+    }
+   ],
+   "talk": {
+    "where": "On the way to the park",
+    "ask": "Do you like the swing or the slide more? Why?",
+    "one": "He says: \"Slide.\"",
+    "back": "You like the slide more because it is fast! What else do you like?",
+    "then": "Now ask me one like that.",
+    "word": "steam",
+    "mean": "Steam is the hot cloud that comes from hot food."
+   }
+  },
+  {
+   "id": "w3d3",
+   "day": "Wed",
+   "name": "Which one do you like?",
+   "letters": [
+    "p",
+    "N"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "kites",
+     "c": "say",
+     "t": "Which one do you like?"
+    },
+    {
+     "k": "chat",
+     "s": "kites",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Look! A red kite and a blue kite."
+      },
+      {
+       "c": "say",
+       "t": "Which one do you like?"
+      },
+      {
+       "g": "c1",
+       "t": "I like the red one. And you?"
+      },
+      {
+       "c": "y0",
+       "t": "I like the ... one.",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "Why do you like it?"
+      },
+      {
+       "c": "y1",
+       "t": "I like it because ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "Me too. Let us fly them!"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "discover",
+     "m": "Discover means to find something for the first time.",
+     "q": "Who will discover something?",
+     "s": [
+      "w33a",
+      "w45a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w33a",
+     "c": "p0",
+     "t": "Nat got the lid off."
+    },
+    {
+     "k": "read",
+     "s": "w33b",
+     "c": "p1",
+     "t": "A pot is in the box!"
+    },
+    {
+     "k": "ask",
+     "s": "w33b",
+     "q": "What is in the box?",
+     "a": "A pot is in the box.",
+     "f": "... is in the box."
+    },
+    {
+     "k": "trace",
+     "l": "p",
+     "w": "mop"
+    },
+    {
+     "k": "trace",
+     "l": "N",
+     "w": "Nat"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "d",
+      "b",
+      "p",
+      "N"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "mop",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "hop"
+    },
+    {
+     "k": "build",
+     "t": "A pot is in the box.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "At bedtime",
+    "ask": "If you had a kite, what would it look like?",
+    "one": "He says: \"Red.\"",
+    "back": "A red kite! Is it big or small? Does it have a long tail?",
+    "then": "Where would you fly it? Who would hold the string?",
+    "word": "discover",
+    "mean": "Discover means to find something for the first time."
+   }
+  },
+  {
+   "id": "w3d4",
+   "day": "Thu",
+   "name": "I like it because ...",
+   "letters": [
+    "j",
+    "c"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "dance",
+     "c": "say",
+     "t": "I like it because it is fun."
+    },
+    {
+     "k": "chat",
+     "s": "dance",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Do you like to dance?"
+      },
+      {
+       "c": "say",
+       "t": "I like it because it is fun."
+      },
+      {
+       "g": "c1",
+       "t": "What is hard about it?"
+      },
+      {
+       "c": "y0",
+       "t": "It is hard to spin around."
+      },
+      {
+       "g": "c2",
+       "t": "Keep trying! What else do you like?"
+      },
+      {
+       "c": "y1",
+       "t": "I like ... because ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "You told me why. Well done!"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "generous",
+     "m": "Generous means happy to give to others.",
+     "q": "Who was the fox generous to?",
+     "s": [
+      "w35a",
+      "w45b"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w34a",
+     "c": "p0",
+     "t": "The pot has a lot of yam."
+    },
+    {
+     "k": "read",
+     "s": "w34b",
+     "c": "p1",
+     "t": "The ram can hop, hop, hop!"
+    },
+    {
+     "k": "ask",
+     "s": "w34b",
+     "q": "What does the ram like?",
+     "a": "The ram likes yam.",
+     "f": "The ram likes ..."
+    },
+    {
+     "k": "trace",
+     "l": "j",
+     "w": "jam"
+    },
+    {
+     "k": "trace",
+     "l": "c",
+     "w": "cap"
+    },
+    {
+     "k": "write",
+     "w": "jam",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "top"
+    },
+    {
+     "k": "game",
+     "q": "Two of them. Which word is right?",
+     "x": "One dog. Two dogs. We hear an extra sound at the end.",
+     "w": [
+      "dog",
+      "dogs",
+      "dot"
+     ],
+     "ok": [
+      1
+     ]
+    },
+    {
+     "k": "build",
+     "t": "The pot has a lot of yam."
+    }
+   ],
+   "talk": {
+    "where": "Show and tell, standing up",
+    "ask": "Tell us about a day with kites.",
+    "one": "Help him with these starts:",
+    "back": "On kite day we ... I saw ... I liked it because ...",
+    "then": "Everyone asks him one question. He answers in a whole sentence.",
+    "lab": 1,
+    "word": "generous",
+    "mean": "Generous means happy to give to others."
+   }
+  },
+  {
+   "id": "w3d5",
+   "day": "Fri",
+   "name": "My favourite story",
+   "letters": [
+    "h",
+    "t"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "story",
+     "c": "say",
+     "t": "What is your favourite story?"
+    },
+    {
+     "k": "chat",
+     "s": "story",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "I love stories!"
+      },
+      {
+       "c": "say",
+       "t": "What is your favourite story?"
+      },
+      {
+       "g": "c1",
+       "t": "I like the one about the fox. And you?"
+      },
+      {
+       "c": "y0",
+       "t": "My favourite story is ...",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "Why do you like it?"
+      },
+      {
+       "c": "y1",
+       "t": "I like it because ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "Will you tell it to me one day?"
+      },
+      {
+       "c": "y2",
+       "t": "Yes, I will!"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "proud",
+     "m": "Proud means happy about something you did.",
+     "q": "Who is proud?",
+     "s": [
+      "w35b",
+      "w24a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w35a",
+     "c": "p0",
+     "t": "Dad and Nat sat on the log."
+    },
+    {
+     "k": "read",
+     "s": "w35b",
+     "c": "p1",
+     "t": "The fox got a top hat!"
+    },
+    {
+     "k": "ask",
+     "s": "w35b",
+     "q": "Do you like the fox? Why?",
+     "a": "I like the fox because he gave them all some yam.",
+     "f": "I like the fox because ..."
+    },
+    {
+     "k": "trace",
+     "l": "h",
+     "w": "hat"
+    },
+    {
+     "k": "trace",
+     "l": "t",
+     "w": "hot"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "j",
+      "c",
+      "h",
+      "t"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "hat",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "log"
+    },
+    {
+     "k": "build",
+     "t": "The fox got a top hat.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "In the kitchen",
+    "ask": "I am the cook. Tell me what you want, and why.",
+    "one": "He says: \"Dosa.\"",
+    "back": "You want a dosa. What shall I put inside it?",
+    "then": "Now swap. He is the cook and you ask.",
+    "word": "proud",
+    "mean": "Proud means happy about something you did."
+   }
+  },
+  {
+   "id": "w3d6",
+   "day": "Sat",
+   "name": "Look back",
+   "letters": [],
+   "steps": [
+    {
+     "k": "retell",
+     "id": "fox",
+     "s": [
+      "w31b",
+      "w33b",
+      "w35b"
+     ],
+     "y": [
+      150,
+      110,
+      90
+     ],
+     "t": "Tell me the story of the fox and the box."
+    },
+    {
+     "k": "write",
+     "w": "fox"
+    },
+    {
+     "k": "write",
+     "w": "box"
+    },
+    {
+     "k": "write",
+     "w": "pig"
+    },
+    {
+     "k": "tell",
+     "id": "food",
+     "s": "food",
+     "t": "Tell me about a food you love.",
+     "hint": [
+      "What is it?",
+      "What does it taste like?",
+      "Who makes it for you?"
+     ]
+    },
+    {
+     "k": "make",
+     "n": "A little book",
+     "st": [
+      {
+       "t": "Fold two sheets of paper in half, one inside the other.",
+       "s": "m3a"
+      },
+      {
+       "t": "Staple them at the fold with Mama or Papa.",
+       "s": "m3b"
+      },
+      {
+       "t": "Write My Holiday Book on the front, and your name too.",
+       "s": "m3c"
+      },
+      {
+       "t": "Draw the park. Write under it: I ran in the park.",
+       "s": "m3d"
+      },
+      {
+       "t": "Draw your dance class. Write under it: I can hop.",
+       "s": "m3e"
+      },
+      {
+       "t": "Fill the other pages your own way. Then read your book out loud.",
+       "s": "story"
+      }
+     ]
+    }
+   ],
+   "talk": {
+    "where": "On a call, or on the sofa",
+    "ask": "Tell me the story of the fox and the box.",
+    "one": "He stops after one line.",
+    "back": "Nat got the lid off! And what was in the box?",
+    "then": "What would you put in a box for the fox? Why?"
+   }
+  }
+ ]
+}

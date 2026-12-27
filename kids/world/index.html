@@ -87,6 +87,27 @@ body.app .skyp h1{top:56px}
 .ords em{position:absolute;left:10px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:800 26px "Baloo 2",sans-serif}
 @media(max-height:690px){.do{min-height:4.400em;font-size:19px;margin:8px 4px}.do.s{min-height:0}.go,.alt{min-height:54px}.two button{min-height:62px}}
 @media(max-height:480px) and (orientation:landscape){.sc{flex-direction:row;width:100vw;border-radius:0;height:100%}.bot{width:50%;flex:none;justify-content:center;padding:60px 14px 10px}.hint{margin-top:0}.hint i{width:52px;height:56px}.do{min-height:0;margin:8px 4px}.top{right:0}}
+/* tablets: the lesson fills the screen, with bigger words and buttons */
+@media(min-width:700px) and (min-height:560px){
+body{font-size:20px}.hw{max-width:760px}
+.back{top:20px;left:20px;font-size:19px;padding:12px 24px}
+.start{width:calc(100% - 48px);padding:20px 26px;gap:22px}.start i{width:78px;height:78px}.start b{font-size:36px}
+.gro{padding:44px 24px 48px}.gro h2{font-size:40px}.chips button{min-height:56px;font-size:21px}
+.paper{padding:28px 30px 32px}.paper .q{font-size:32px}.keep label{font-size:21px;min-height:52px}.keep input{width:32px;height:32px}
+.sc{width:100vw;height:100%;max-height:none;border-radius:0}
+.top{padding:18px 22px;gap:18px}.top button{height:60px;min-width:60px;font-size:20px;padding:0 18px}.dots i{height:10px}
+.bot{padding:0 32px 26px}.bot>*{width:100%;max-width:680px;margin-inline:auto}
+.hint{margin-top:-68px;gap:12px}.hint i{width:112px;height:118px}.hint span{font-size:27px;padding:14px 24px}
+.do{font-size:35px}.adult{font-size:22px;padding:4px 20px}
+.go{min-height:84px;font-size:32px}.alt{min-height:78px;font-size:22px;padding:0 30px}
+.skyp h1{font-size:64px}.skyp{max-height:58vh;overflow:visible;clip-path:inset(0 -100vw)}.shelf{padding:44px 24px 6px}.shelf h2{font-size:40px}.tiles{grid-template-columns:repeat(3,1fr);gap:18px}.tiles b{font-size:23px;padding:14px 16px 4px}.tiles small{font-size:18px;padding:0 16px 16px}.paper h3{font-size:24px}.safe{font-size:20px}
+.fit{inset:96px 40px 74px}.two{gap:18px}.two button{min-height:104px;font-size:30px}.bigi{width:min(60%,380px)}.ords em{width:64px;height:64px;font-size:36px}
+}
+@media(min-width:900px) and (min-height:560px) and (orientation:landscape){
+.sc{flex-direction:row}.pic{flex:1 1 0}.bot{width:46%;flex:none;justify-content:center;padding:92px 30px 22px}
+.hint{margin-top:0}.do{font-size:31px;min-height:0;margin:18px 4px 22px}
+.fit{inset:92px 26px 40px!important}.go{min-height:74px;font-size:28px}.alt{min-height:70px}.two button{min-height:92px;font-size:26px}.hint span{font-size:23px}.hint i{width:92px;height:98px}
+}
 @media(prefers-reduced-motion:no-preference){
 .gilu .tail{transform-box:fill-box;transform-origin:20% 100%;animation:tl 2.400s ease-in-out infinite alternate}
 .lan{animation:lf 5s ease-in-out infinite alternate}.lan:nth-child(even){animation-delay:-2.500s}

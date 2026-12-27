@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Maths</title>
-<meta name="claude:search" content="A daily maths practice app for a child of about six. Each day starts with making something real from paper, beans or coins, then the same idea in pictures, then in numbers, a short quick round, one puzzle and a line to write in a notebook. A drawn squirrel guides the child by voice, and ten paper chains of ten grow into one hundred. Grown-ups see what to keep ready, a game for the park, and which questions come back.">
+<meta name="claude:search" content="A daily maths practice app for a child of about six. Each day starts with making something real from paper, beans or coins, then the same idea in pictures, then in numbers, a short quick round, one puzzle and a line to write in a notebook. A drawn squirrel guides the child by voice, and each finished day adds a paper chain or a kite. Weeks 1 to 4 cover tens and ones, parts of numbers up to nine, number stories and taking away. Grown-ups see what to keep ready, a game for the park, and which questions come back.">
 <style>
 @font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Andika;font-weight:700;src:url(fonts/andika-latin-700-normal.woff2);font-display:swap}
@@ -119,6 +119,32 @@ body.app .wall h1{top:56px}
 .endc{position:absolute;inset:64px 0 30px}
 .endc svg{width:100%;height:100%}
 @media(max-height:690px){.pad button{min-height:44px;font-size:24px}.big{min-height:62px;font-size:40px}.do{min-height:3em;font-size:20px;margin:6px 4px 8px}.go,.alt{min-height:54px}.bank button{min-height:70px}.pad{gap:6px}.row2{margin-top:8px}.fit{inset:58px 10px 36px}}
+/* tablets: the lesson fills the screen, with bigger words and buttons */
+@media(min-width:700px) and (min-height:560px){
+body{font-size:20px}.hw{max-width:760px}
+.back{top:20px;left:20px;font-size:19px;padding:12px 24px}
+.start{width:calc(100% - 48px);padding:20px 26px;gap:22px}.start i{width:78px;height:78px}.start b{font-size:36px}
+.gro{padding:44px 24px 48px}.gro h2{font-size:40px}.chips button{min-height:56px;font-size:21px}
+.paper{padding:28px 30px 32px}.paper .q{font-size:32px}.keep label{font-size:21px;min-height:52px}.keep input{width:32px;height:32px}
+.sc{width:100vw;height:100%;max-height:none;border-radius:0}
+.top{padding:18px 22px;gap:18px}.top button{height:60px;min-width:60px;font-size:20px;padding:0 18px}.dots i{height:10px}
+.bot{padding:0 32px 26px}.bot>*{width:100%;max-width:680px;margin-inline:auto}
+.hint{margin-top:-68px;gap:12px}.hint i{width:112px;height:118px}.hint span{font-size:27px;padding:14px 24px}
+.do{font-size:35px}.adult{font-size:22px;padding:4px 20px}
+.go{min-height:84px;font-size:32px}.alt{min-height:78px;font-size:22px;padding:0 30px}
+.wks button{min-height:56px;font-size:22px}.wall{width:min(100%,calc(62vh*.863));max-height:none;margin:auto;overflow:visible;clip-path:inset(0 -100vw)}.wall h1{font-size:64px}
+.paper dt{font-size:18px}.paper dd{font-size:22px}.pr h2{font-size:40px}.pr h3{font-size:27px}.pr p,.sk div,.mis li,.sig li{font-size:20px}.sk div{grid-template-columns:1fr 200px}
+.pic>.fit{inset:96px 40px 74px}.stepn{font-size:21px}
+.big{font-size:82px;min-height:112px}.pad{gap:12px}.pad button{min-height:76px;font-size:38px;border-radius:22px}
+.cards{max-width:600px;gap:18px}.cards button,.cards .sl{font-size:80px;border-radius:30px}.bank button{min-height:118px;font-size:23px}.bank svg{height:60px;width:215px}.drag{width:215px}
+.odd{max-width:600px;gap:20px}.odd svg{height:66px}.grid{width:min(100%,560px);gap:8px}.grid button{font-size:33px;border-radius:18px}
+.beads{gap:16px}.beads button{width:88px;height:88px}.found{max-width:600px}.found span{font-size:28px}.endc{inset:96px 0 40px}
+}
+@media(min-width:900px) and (min-height:560px) and (orientation:landscape){
+.sc{flex-direction:row}.pic{flex:1 1 0}.bot{width:46%;flex:none;justify-content:center;padding:92px 30px 22px}
+.hint{margin-top:0}.do{font-size:31px;min-height:0;margin:18px 4px 22px}
+.pic>.fit{inset:92px 26px 40px}.big{font-size:70px;min-height:92px}.pad button{min-height:66px;font-size:34px}.go{min-height:74px;font-size:28px}.alt{min-height:70px}.cards{max-width:480px}.cards button,.cards .sl{font-size:62px}.grid{width:min(100%,480px)}.bank button{min-height:100px}.bank svg{width:170px}.hint span{font-size:23px}.hint i{width:92px;height:98px}.beads button{width:70px;height:70px}
+}
 @media(prefers-reduced-motion:no-preference){
 .gilu .tail{transform-box:fill-box;transform-origin:20% 100%;animation:tl 2.400s ease-in-out infinite alternate}
 .shake{animation:sh .4s}.pop{animation:pop .5s cubic-bezier(.3,1.500,.5,1)}

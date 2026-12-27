@@ -1,0 +1,721 @@
+{
+ "week": 4,
+ "title": "The Pup and the Bug",
+ "sound": "short u",
+ "ready": [
+  "A pencil, a rubber and a notebook with lines",
+  "For Saturday: paper, colour pencils, glue, scissors and two ice cream sticks"
+ ],
+ "days": [
+  {
+   "id": "w4d1",
+   "day": "Mon",
+   "name": "I am playing",
+   "letters": [
+    "u",
+    "S"
+   ],
+   "steps": [
+    {
+     "k": "tell",
+     "id": "toy",
+     "s": "toys",
+     "t": "Tell me about a toy you love.",
+     "hint": [
+      "What is it?",
+      "What do you do with it?",
+      "Why do you love it?"
+     ]
+    },
+    {
+     "k": "learn",
+     "s": "phone",
+     "c": "say",
+     "t": "I am playing outside."
+    },
+    {
+     "k": "chat",
+     "s": "phone",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Hello! What are you doing?"
+      },
+      {
+       "c": "say",
+       "t": "I am playing outside."
+      },
+      {
+       "g": "c1",
+       "t": "What are you playing?"
+      },
+      {
+       "c": "y0",
+       "t": "I am playing ...",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "Can I come too?"
+      },
+      {
+       "c": "y1",
+       "t": "Yes, come now! We are waiting."
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "filthy",
+     "m": "Filthy means very, very dirty.",
+     "q": "Who is filthy?",
+     "s": [
+      "w41b",
+      "w45a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w41a",
+     "c": "p0",
+     "t": "The sun is up."
+    },
+    {
+     "k": "read",
+     "s": "w41b",
+     "c": "p1",
+     "t": "The pup is in the mud."
+    },
+    {
+     "k": "ask",
+     "s": "w41b",
+     "q": "Where is the pup?",
+     "a": "The pup is in the mud.",
+     "f": "The pup is ..."
+    },
+    {
+     "k": "trace",
+     "l": "u",
+     "w": "sun"
+    },
+    {
+     "k": "trace",
+     "l": "S",
+     "w": "Sun"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "u",
+      "S"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "sun",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "bus"
+    },
+    {
+     "k": "build",
+     "t": "The pup is in the mud.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "After school",
+    "ask": "School is open again! What did you do first today?",
+    "one": "He says: \"Play.\"",
+    "back": "You played first. What did you play, and who was with you?",
+    "then": "What was new? What made you laugh?",
+    "word": "filthy",
+    "mean": "Filthy means very, very dirty."
+   }
+  },
+  {
+   "id": "w4d2",
+   "day": "Tue",
+   "name": "What are you doing?",
+   "letters": [
+    "n",
+    "g"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "hide",
+     "c": "say",
+     "t": "What are you doing?"
+    },
+    {
+     "k": "chat",
+     "s": "hide",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Hush! Do not look at me."
+      },
+      {
+       "c": "say",
+       "t": "What are you doing?"
+      },
+      {
+       "g": "c1",
+       "t": "I am hiding from the pup."
+      },
+      {
+       "c": "y0",
+       "t": "He is looking for you!"
+      },
+      {
+       "g": "c2",
+       "t": "Oh no! What is he doing now?"
+      },
+      {
+       "c": "y1",
+       "t": "He is ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "Then I will hide some more."
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "insect",
+     "m": "An insect is a tiny animal with six legs.",
+     "q": "Which one is an insect?",
+     "s": [
+      "i:bug",
+      "i:cup"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w42a",
+     "c": "p0",
+     "t": "The pup can dig and dig."
+    },
+    {
+     "k": "read",
+     "s": "w42b",
+     "c": "p1",
+     "t": "The pup dug up a bug!"
+    },
+    {
+     "k": "ask",
+     "s": "w42b",
+     "q": "What did the pup dig up?",
+     "a": "The pup dug up a bug.",
+     "f": "The pup dug up ..."
+    },
+    {
+     "k": "trace",
+     "l": "n",
+     "w": "nut"
+    },
+    {
+     "k": "trace",
+     "l": "g",
+     "w": "bug"
+    },
+    {
+     "k": "write",
+     "w": "bug",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "nut"
+    },
+    {
+     "k": "game",
+     "q": "Tap the words you can do.",
+     "x": "A doing word tells us what someone does.",
+     "w": [
+      "run",
+      "mud",
+      "dig",
+      "hop",
+      "cup"
+     ],
+     "ok": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "k": "build",
+     "t": "The pup dug up a bug."
+    }
+   ],
+   "talk": {
+    "where": "In the car, or at the window",
+    "ask": "Find three people. What are they doing?",
+    "one": "He says: \"Walking.\"",
+    "back": "Yes, that man is walking. He is walking with his dog.",
+    "then": "I will act something. You say what I am doing. Then we swap.",
+    "word": "insect",
+    "mean": "An insect is a tiny animal with six legs."
+   }
+  },
+  {
+   "id": "w4d3",
+   "day": "Wed",
+   "name": "He is running",
+   "letters": [
+    "r",
+    "R"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "race",
+     "c": "say",
+     "t": "Look! He is running fast."
+    },
+    {
+     "k": "chat",
+     "s": "race",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "What is the pup doing?"
+      },
+      {
+       "c": "say",
+       "t": "Look! He is running fast."
+      },
+      {
+       "g": "c1",
+       "t": "And what is Nat doing?"
+      },
+      {
+       "c": "y0",
+       "t": "She is jumping."
+      },
+      {
+       "g": "c2",
+       "t": "You see so well! What are you doing now?"
+      },
+      {
+       "c": "y1",
+       "t": "I am ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "And I am talking to you!"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "speedy",
+     "m": "Speedy means very fast.",
+     "q": "Who is speedy?",
+     "s": [
+      "w43b",
+      "w45b"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w43a",
+     "c": "p0",
+     "t": "The bug ran up the pup."
+    },
+    {
+     "k": "read",
+     "s": "w43b",
+     "c": "p1",
+     "t": "Run, pup, run!"
+    },
+    {
+     "k": "ask",
+     "s": "w43b",
+     "q": "What is the pup doing?",
+     "a": "The pup is running.",
+     "f": "The pup is ..."
+    },
+    {
+     "k": "trace",
+     "l": "r",
+     "w": "run"
+    },
+    {
+     "k": "trace",
+     "l": "R",
+     "w": "Run"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "n",
+      "g",
+      "r",
+      "R"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "run",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "hut"
+    },
+    {
+     "k": "build",
+     "t": "The bug ran up the pup.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "At bedtime",
+    "ask": "Tell me about your tennis class. What do you do first?",
+    "one": "He says: \"Run.\"",
+    "back": "First you run. You run around the court to warm up! And then?",
+    "then": "What are you getting better at? What is still hard?",
+    "word": "speedy",
+    "mean": "Speedy means very fast."
+   }
+  },
+  {
+   "id": "w4d4",
+   "day": "Thu",
+   "name": "Wait, I am coming",
+   "letters": [
+    "t",
+    "j"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "shoes",
+     "c": "say",
+     "t": "Wait for me! I am coming."
+    },
+    {
+     "k": "chat",
+     "s": "shoes",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Hurry up! It is time for school."
+      },
+      {
+       "c": "say",
+       "t": "Wait for me! I am coming."
+      },
+      {
+       "g": "c1",
+       "t": "What are you doing?"
+      },
+      {
+       "c": "y0",
+       "t": "I am putting on my shoes."
+      },
+      {
+       "g": "c2",
+       "t": "What are you taking with you?"
+      },
+      {
+       "c": "y1",
+       "t": "I am taking my ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "Good. I am waiting at the door."
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "scrub",
+     "m": "Scrub means to rub hard until it is clean.",
+     "q": "Where does Nat scrub?",
+     "s": [
+      "w44b",
+      "w41a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w44a",
+     "c": "p0",
+     "t": "Nat has a big tub."
+    },
+    {
+     "k": "read",
+     "s": "w44b",
+     "c": "p1",
+     "t": "Rub, rub, rub! It is fun."
+    },
+    {
+     "k": "ask",
+     "s": "w44b",
+     "q": "What is Nat doing?",
+     "a": "Nat is washing the pup.",
+     "f": "Nat is ..."
+    },
+    {
+     "k": "trace",
+     "l": "t",
+     "w": "tub"
+    },
+    {
+     "k": "trace",
+     "l": "j",
+     "w": "jug"
+    },
+    {
+     "k": "write",
+     "w": "tub",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "jug"
+    },
+    {
+     "k": "game",
+     "q": "What goes at the end?  Where is the pup",
+     "x": "When we ask something, we put a question mark at the end.",
+     "w": [
+      ".",
+      "?"
+     ],
+     "ok": [
+      1
+     ]
+    },
+    {
+     "k": "build",
+     "t": "Nat has a big tub."
+    }
+   ],
+   "talk": {
+    "where": "Show and tell, standing up",
+    "ask": "Tell us about your tennis class.",
+    "one": "Help him with these starts:",
+    "back": "At tennis we ... First we ... Then the coach ... I am learning to ...",
+    "then": "Everyone asks him one question. He answers in a whole sentence.",
+    "lab": 1,
+    "word": "scrub",
+    "mean": "Scrub means to rub hard until it is clean."
+   }
+  },
+  {
+   "id": "w4d5",
+   "day": "Fri",
+   "name": "Can you help me?",
+   "letters": [
+    "c",
+    "p"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "tower",
+     "c": "say",
+     "t": "Can you help me, please?"
+    },
+    {
+     "k": "chat",
+     "s": "tower",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Hi! You look busy."
+      },
+      {
+       "c": "say",
+       "t": "Can you help me, please?"
+      },
+      {
+       "g": "c1",
+       "t": "Of course! What are you making?"
+      },
+      {
+       "c": "y0",
+       "t": "I am making a ...",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "It is so tall! What comes next?"
+      },
+      {
+       "c": "y1",
+       "t": "Next, I will ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "We did it together!"
+      },
+      {
+       "c": "y2",
+       "t": "Thank you for helping me."
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "cosy",
+     "m": "Cosy means warm and soft, like your bed.",
+     "q": "Who is cosy?",
+     "s": [
+      "w45a",
+      "w24a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w45a",
+     "c": "p0",
+     "t": "The pup had a nap on a rug."
+    },
+    {
+     "k": "read",
+     "s": "w45b",
+     "c": "p1",
+     "t": "The bug had a nap in a cup."
+    },
+    {
+     "k": "ask",
+     "s": "w45b",
+     "q": "What are they doing?",
+     "a": "They are sleeping.",
+     "f": "They are ..."
+    },
+    {
+     "k": "trace",
+     "l": "c",
+     "w": "cup"
+    },
+    {
+     "k": "trace",
+     "l": "p",
+     "w": "cup"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "t",
+      "j",
+      "c",
+      "p"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "cup",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "rug"
+    },
+    {
+     "k": "build",
+     "t": "The bug had a nap in a cup.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "In the kitchen",
+    "ask": "I am making something. Ask me what I am doing at every step.",
+    "one": "He says: \"What are you doing?\"",
+    "back": "I am washing the rice. Now what do you think I will do?",
+    "then": "Now you show me how to make something. Say each step.",
+    "word": "cosy",
+    "mean": "Cosy means warm and soft, like your bed."
+   }
+  },
+  {
+   "id": "w4d6",
+   "day": "Sat",
+   "name": "Look back",
+   "letters": [],
+   "steps": [
+    {
+     "k": "retell",
+     "id": "pup",
+     "s": [
+      "w41b",
+      "w42b",
+      "w44b"
+     ],
+     "y": [
+      170,
+      170,
+      130
+     ],
+     "t": "Tell me the story of the pup and the bug."
+    },
+    {
+     "k": "write",
+     "w": "bug"
+    },
+    {
+     "k": "write",
+     "w": "cup"
+    },
+    {
+     "k": "write",
+     "w": "fox"
+    },
+    {
+     "k": "tell",
+     "id": "toy",
+     "s": "toys",
+     "t": "Tell me about a toy you love.",
+     "hint": [
+      "What is it?",
+      "What do you do with it?",
+      "Why do you love it?"
+     ]
+    },
+    {
+     "k": "make",
+     "n": "Stick puppets",
+     "st": [
+      {
+       "t": "Draw a pup and a bug. Colour them in.",
+       "s": "m4a"
+      },
+      {
+       "t": "Cut around them.",
+       "s": "m4b"
+      },
+      {
+       "t": "Stick each one on an ice cream stick.",
+       "s": "m4c"
+      },
+      {
+       "t": "Make them run, dig and sleep. Say what they are doing.",
+       "s": "m4d"
+      }
+     ]
+    }
+   ],
+   "talk": {
+    "where": "On a call, or on the sofa",
+    "ask": "Tell me the story of the pup and the bug.",
+    "one": "He stops after one line.",
+    "back": "The pup dug up a bug! And what did the bug do?",
+    "then": "Why did the pup need a bath?"
+   }
+  }
+ ]
+}

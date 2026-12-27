@@ -1,0 +1,705 @@
+{
+ "week": 2,
+ "title": "The Big Pig",
+ "sound": "short i",
+ "ready": [
+  "A pencil, a rubber and a notebook with lines",
+  "For Saturday: a sheet of card or an old box, and scissors"
+ ],
+ "days": [
+  {
+   "id": "w2d1",
+   "day": "Mon",
+   "name": "What is your name?",
+   "letters": [
+    "i",
+    "g"
+   ],
+   "steps": [
+    {
+     "k": "tell",
+     "id": "fam",
+     "s": "family",
+     "t": "Tell me about your family.",
+     "hint": [
+      "Who is in your family?",
+      "What do you do together?",
+      "Who makes you laugh?"
+     ]
+    },
+    {
+     "k": "learn",
+     "s": "meet",
+     "c": "say",
+     "t": "Hi! What is your name?"
+    },
+    {
+     "k": "chat",
+     "s": "meet",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Hello there!"
+      },
+      {
+       "c": "say",
+       "t": "Hi! What is your name?"
+      },
+      {
+       "g": "c1",
+       "t": "My name is Mithu. What is your name?"
+      },
+      {
+       "c": "y0",
+       "t": "My name is ...",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "What a lovely name!"
+      },
+      {
+       "c": "y1",
+       "t": "Thank you! Nice to meet you."
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "enormous",
+     "m": "Enormous means very, very big.",
+     "q": "Which one is enormous?",
+     "s": [
+      "i:bus",
+      "i:pin"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w21a",
+     "c": "p0",
+     "t": "It is a big pig."
+    },
+    {
+     "k": "read",
+     "s": "w21b",
+     "c": "p1",
+     "t": "The pig has a wig."
+    },
+    {
+     "k": "ask",
+     "s": "w21b",
+     "q": "What does the pig have?",
+     "a": "The pig has a wig.",
+     "f": "The pig has ..."
+    },
+    {
+     "k": "trace",
+     "l": "i",
+     "w": "pig"
+    },
+    {
+     "k": "trace",
+     "l": "g",
+     "w": "pig"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "i",
+      "g"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "pig",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "pin"
+    },
+    {
+     "k": "build",
+     "t": "It is a big pig.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "After the park",
+    "ask": "Who did you play with at the park?",
+    "one": "He says: \"Friend.\"",
+    "back": "You played with your friend! What did you two play?",
+    "then": "What do you like about your friend?",
+    "word": "enormous",
+    "mean": "Enormous means very, very big."
+   }
+  },
+  {
+   "id": "w2d2",
+   "day": "Tue",
+   "name": "How old are you?",
+   "letters": [
+    "b",
+    "l"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "cake",
+     "c": "say",
+     "t": "How old are you?"
+    },
+    {
+     "k": "chat",
+     "s": "cake",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Today is my birthday!"
+      },
+      {
+       "c": "say",
+       "t": "How old are you?"
+      },
+      {
+       "g": "c1",
+       "t": "I am four today. How old are you?"
+      },
+      {
+       "c": "y0",
+       "t": "I am ... years old.",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "Wow, you are growing fast!"
+      },
+      {
+       "c": "y1",
+       "t": "Happy birthday, Mithu!"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "celebrate",
+     "m": "We celebrate when we do something happy on a special day.",
+     "q": "Where do they celebrate?",
+     "s": [
+      "cake",
+      "w24a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w22a",
+     "c": "p0",
+     "t": "The pig hid in a bin."
+    },
+    {
+     "k": "read",
+     "s": "w22b",
+     "c": "p1",
+     "t": "Nat ran to the bin."
+    },
+    {
+     "k": "ask",
+     "s": "w22a",
+     "q": "Where did the pig hide?",
+     "a": "The pig hid in a bin.",
+     "f": "The pig hid ..."
+    },
+    {
+     "k": "trace",
+     "l": "b",
+     "w": "big"
+    },
+    {
+     "k": "trace",
+     "l": "l",
+     "w": "lid"
+    },
+    {
+     "k": "write",
+     "w": "lid",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "dig"
+    },
+    {
+     "k": "game",
+     "q": "Tap the words that name things.",
+     "x": "A naming word is the name of a person, a place, an animal or a thing.",
+     "w": [
+      "pig",
+      "sat",
+      "van",
+      "ran",
+      "Nat"
+     ],
+     "ok": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "k": "build",
+     "t": "The pig hid in a bin."
+    }
+   ],
+   "talk": {
+    "where": "In the car, or at the window",
+    "ask": "I am thinking of an animal. Ask me questions to find it.",
+    "one": "He says: \"Dog?\"",
+    "back": "Is it a dog? No, it is bigger than a dog. Ask me what it eats.",
+    "then": "Now you think of an animal, and I will ask you.",
+    "word": "celebrate",
+    "mean": "We celebrate when we do something happy on a special day."
+   }
+  },
+  {
+   "id": "w2d3",
+   "day": "Wed",
+   "name": "What do you like to play?",
+   "letters": [
+    "w",
+    "z"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "games",
+     "c": "say",
+     "t": "What do you like to play?"
+    },
+    {
+     "k": "chat",
+     "s": "games",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "I have so many games here."
+      },
+      {
+       "c": "say",
+       "t": "What do you like to play?"
+      },
+      {
+       "g": "c1",
+       "t": "I like to play with my kite. And you?"
+      },
+      {
+       "c": "y0",
+       "t": "I like to play ...",
+       "o": 1
+      },
+      {
+       "g": "c2",
+       "t": "That sounds like fun!"
+      },
+      {
+       "c": "y1",
+       "t": "Let us play it together."
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "tumble",
+     "m": "Tumble means to fall and roll over.",
+     "q": "What did tumble over?",
+     "s": [
+      "w23a",
+      "w31a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w23a",
+     "c": "p0",
+     "t": "Tip! Tip! The bin did tip."
+    },
+    {
+     "k": "read",
+     "s": "w23b",
+     "c": "p1",
+     "t": "The ram has the wig!"
+    },
+    {
+     "k": "ask",
+     "s": "w23b",
+     "q": "Who has the wig?",
+     "a": "The ram has the wig.",
+     "f": "The ... has ..."
+    },
+    {
+     "k": "trace",
+     "l": "w",
+     "w": "wig"
+    },
+    {
+     "k": "trace",
+     "l": "z",
+     "w": "zip"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "b",
+      "l",
+      "w",
+      "z"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "wig",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "zip"
+    },
+    {
+     "k": "build",
+     "t": "The ram has the wig.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "After dance or art class",
+    "ask": "Show me something from class. How do I do it?",
+    "one": "He says: \"Like this.\"",
+    "back": "You put your hand up, like this. What do I do next?",
+    "then": "Now teach me the whole thing, one step at a time.",
+    "word": "tumble",
+    "mean": "Tumble means to fall and roll over."
+   }
+  },
+  {
+   "id": "w2d4",
+   "day": "Thu",
+   "name": "This is my friend",
+   "letters": [
+    "f",
+    "t"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "friend",
+     "c": "say",
+     "t": "This is my friend, Nat."
+    },
+    {
+     "k": "chat",
+     "s": "friend",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "Hello! Who is this?"
+      },
+      {
+       "c": "say",
+       "t": "This is my friend, Nat."
+      },
+      {
+       "g": "c1",
+       "t": "Hello, Nat! Do you like mangoes?"
+      },
+      {
+       "c": "y0",
+       "t": "Yes, she loves mangoes."
+      },
+      {
+       "g": "c2",
+       "t": "So do I! What does your friend like?"
+      },
+      {
+       "c": "y1",
+       "t": "My friend likes ...",
+       "o": 1
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "gloomy",
+     "m": "Gloomy means dark and a little sad.",
+     "q": "Which day is gloomy?",
+     "s": [
+      "w24a",
+      "w41a"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w24a",
+     "c": "p0",
+     "t": "The pig is sad."
+    },
+    {
+     "k": "read",
+     "s": "w24b",
+     "c": "p1",
+     "t": "Nat has a big fig."
+    },
+    {
+     "k": "ask",
+     "s": "w24a",
+     "q": "Why is the pig sad?",
+     "a": "The pig is sad because the ram has the wig.",
+     "f": "The pig is sad because ..."
+    },
+    {
+     "k": "trace",
+     "l": "f",
+     "w": "fig"
+    },
+    {
+     "k": "trace",
+     "l": "t",
+     "w": "sit"
+    },
+    {
+     "k": "write",
+     "w": "fig",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "sit"
+    },
+    {
+     "k": "game",
+     "q": "Which name is right?",
+     "x": "A name starts with a big letter. Dad, Nat, and your name too.",
+     "w": [
+      "nat",
+      "Nat",
+      "naT"
+     ],
+     "ok": [
+      1
+     ]
+    },
+    {
+     "k": "build",
+     "t": "Nat has a big fig."
+    }
+   ],
+   "talk": {
+    "where": "Show and tell, standing up",
+    "ask": "Tell us about a day at the park.",
+    "one": "Help him with these starts:",
+    "back": "One day we went to the park. First we ... Then we ... I felt ...",
+    "then": "Everyone asks him one question. He answers in a whole sentence.",
+    "lab": 1,
+    "word": "gloomy",
+    "mean": "Gloomy means dark and a little sad."
+   }
+  },
+  {
+   "id": "w2d5",
+   "day": "Fri",
+   "name": "See you tomorrow",
+   "letters": [
+    "h",
+    "k"
+   ],
+   "steps": [
+    {
+     "k": "learn",
+     "s": "bye",
+     "c": "say",
+     "t": "I have to go now. See you tomorrow!"
+    },
+    {
+     "k": "chat",
+     "s": "bye",
+     "turns": [
+      {
+       "g": "c0",
+       "t": "It is getting late."
+      },
+      {
+       "c": "say",
+       "t": "I have to go now. See you tomorrow!"
+      },
+      {
+       "g": "c1",
+       "t": "It was fun to play with you."
+      },
+      {
+       "c": "y0",
+       "t": "I had fun too."
+      },
+      {
+       "g": "c2",
+       "t": "What will you do at home?"
+      },
+      {
+       "c": "y1",
+       "t": "I will ...",
+       "o": 1
+      },
+      {
+       "g": "c3",
+       "t": "Good idea. Bye bye!"
+      }
+     ]
+    },
+    {
+     "k": "vocab",
+     "w": "delicious",
+     "m": "Delicious means it tastes very, very good.",
+     "q": "Which one is delicious?",
+     "s": [
+      "i:fig",
+      "i:mop"
+     ]
+    },
+    {
+     "k": "read",
+     "s": "w25a",
+     "c": "p0",
+     "t": "The pig bit the fig."
+    },
+    {
+     "k": "read",
+     "s": "w25b",
+     "c": "p1",
+     "t": "The pig and the ram sit in the van."
+    },
+    {
+     "k": "ask",
+     "s": "w25a",
+     "q": "Why is the pig happy?",
+     "a": "The pig is happy because it has a fig.",
+     "f": "The pig is happy because ..."
+    },
+    {
+     "k": "trace",
+     "l": "h",
+     "w": "hat"
+    },
+    {
+     "k": "trace",
+     "l": "k",
+     "w": "kid"
+    },
+    {
+     "k": "pen",
+     "l": [
+      "f",
+      "t",
+      "h",
+      "k"
+     ]
+    },
+    {
+     "k": "write",
+     "w": "kid",
+     "g": 1
+    },
+    {
+     "k": "write",
+     "w": "lip"
+    },
+    {
+     "k": "build",
+     "t": "The pig bit the fig.",
+     "np": 1
+    }
+   ],
+   "talk": {
+    "where": "In the kitchen",
+    "ask": "I am a new neighbour. Say hello to me and ask me two things.",
+    "one": "He says: \"Hello.\"",
+    "back": "Hello! I am new here. What would you like to know about me?",
+    "then": "Now swap. You are new, and I ask you.",
+    "word": "delicious",
+    "mean": "Delicious means it tastes very, very good."
+   }
+  },
+  {
+   "id": "w2d6",
+   "day": "Sat",
+   "name": "Look back",
+   "letters": [],
+   "steps": [
+    {
+     "k": "retell",
+     "id": "pig",
+     "s": [
+      "w21b",
+      "w23b",
+      "w25a"
+     ],
+     "y": [
+      150,
+      130,
+      185
+     ],
+     "t": "Tell me the story of the big pig."
+    },
+    {
+     "k": "write",
+     "w": "pig"
+    },
+    {
+     "k": "write",
+     "w": "wig"
+    },
+    {
+     "k": "write",
+     "w": "map"
+    },
+    {
+     "k": "tell",
+     "id": "fam",
+     "s": "family",
+     "t": "Tell me about your family.",
+     "hint": [
+      "Who is in your family?",
+      "What do you do together?",
+      "Who makes you laugh?"
+     ]
+    },
+    {
+     "k": "make",
+     "n": "Letter tiles",
+     "st": [
+      {
+       "t": "Cut twelve small squares from card.",
+       "s": "m2a"
+      },
+      {
+       "t": "Write one letter on each square.",
+       "s": "m2b"
+      },
+      {
+       "t": "Now make the word pig. Read it out loud.",
+       "s": "m2c"
+      },
+      {
+       "t": "Change one letter to make big. Then change one more to make bin.",
+       "s": "m2d"
+      }
+     ]
+    }
+   ],
+   "talk": {
+    "where": "On a call, or on the sofa",
+    "ask": "Tell me the story of the big pig.",
+    "one": "He stops after one line.",
+    "back": "The pig has a wig! And who took the wig?",
+    "then": "What would you give the pig? Why?"
+   }
+  }
+ ]
+}

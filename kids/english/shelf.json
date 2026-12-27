@@ -1,0 +1,90 @@
+{
+ "books": [
+  {
+   "id": "b1",
+   "name": "Pat the Cat",
+   "week": 1,
+   "pages": [
+    "Nat has a cat.",
+    "Pat sat on the mat.",
+    "Pat sat on the map!",
+    "Pat sat in the van.",
+    "Pat sat in the pan!",
+    "Pat had a nap on Dad."
+   ]
+  },
+  {
+   "id": "b2",
+   "name": "Dig, Pig, Dig!",
+   "week": 2,
+   "pages": [
+    "The pig has a map.",
+    "Dig, pig, dig!",
+    "The pig hit a tin.",
+    "Is it a fig? Is it a pin?",
+    "The pig did tip the tin.",
+    "It is a wig! It fits the pig."
+   ]
+  },
+  {
+   "id": "b3",
+   "name": "Dot the Dog",
+   "week": 3,
+   "pages": [
+    "Dot is a dog.",
+    "Dot is not on the log.",
+    "Dot is not in the pot.",
+    "Dot is not on the cot.",
+    "Is Dot in the box?",
+    "Dot is in the box. Hop in, Nat!"
+   ]
+  },
+  {
+   "id": "b4",
+   "name": "Fun on the Bus",
+   "week": 4,
+   "pages": [
+    "The bus is big. Hop on, Nat!",
+    "A pup got on the bus.",
+    "A bug sat on the pup.",
+    "The bus is in the mud!",
+    "The pig and the fox dug and dug.",
+    "The bus can run. It is fun in the sun!"
+   ]
+  }
+ ],
+ "pen": {
+  "i": "Come straight down, and lift. Then put a dot on top.",
+  "g": "Go round like a ball. Then down, below the line, and curl.",
+  "b": "Start at the top. Come down, go back up, and round.",
+  "l": "Start at the top. One long line down.",
+  "w": "Down, up, down, up. Sharp corners.",
+  "z": "Go across, slide down, and go across again.",
+  "f": "Curl over at the top, and come down. Then a line across.",
+  "t": "Come down, and curl a little. Then a line across.",
+  "h": "Start at the top. Come down, go back up, over, and down.",
+  "k": "A long line down. Then in, and out.",
+  "o": "Go all the way round, and close it.",
+  "x": "Slide down one way. Then slide down the other way.",
+  "d": "Go round first. Then all the way up, and all the way down.",
+  "p": "Come down below the line. Go back up, and round.",
+  "j": "Come down below the line, and curl. Then put a dot on top.",
+  "c": "Start near the top, and go round. Leave the door open.",
+  "u": "Down, round, and up. Then straight down.",
+  "n": "Down, back up, over, and down.",
+  "r": "Down, back up, and a little curl.",
+  "N": "A big letter. Line down, slide down, then a line up.",
+  "S": "A big letter. Curl one way, then curl the other way.",
+  "R": "A big letter. Line down, round at the top, and kick out a leg."
+ },
+ "more": {
+  "own": "Finish it your own way.",
+  "newword": "Here is a new word.",
+  "pen": "Now take your pencil and paper.",
+  "four": "Write four of each. Go slowly.",
+  "ring": "Draw a ring around your best one.",
+  "make": "Let us make something!",
+  "book": "You read a whole book! Now read it to someone you love.",
+  "play": "Let us play with words."
+ }
+}
