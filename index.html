@@ -134,6 +134,27 @@ ol.day li{transition:background-color .3s,opacity .3s}
 @keyframes mPop{0%{transform:scale(1)}45%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes mRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hiInk) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 @keyframes mBell{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:no-preference){
+nav.pill{position:sticky}nav.pill a{position:relative;z-index:1;transition:color .25s}nav.pill a[aria-current=page]{background:transparent}
+.navpill{position:absolute;left:0;top:8px;height:calc(100% - 16px);border-radius:12px;background:var(--hi);transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1);will-change:transform;pointer-events:none}
+section.view.on ol.day li{animation:mSlide .45s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+section.view.on .targets>div{animation:mPopIn .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+ol.day li.now .t::after{display:inline-block;animation:mBlink 1.8s ease-in-out infinite}
+ol.day li.done{animation:mDone .5s ease-out}
+.rip{position:relative;overflow:hidden}.rip>.rp{position:absolute;border-radius:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:currentColor;opacity:.28;pointer-events:none;animation:mRip .6s ease-out forwards}
+.scrollbar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:9;pointer-events:none}
+@supports (animation-timeline:scroll()){.scrollbar{animation:mGrow linear both;animation-timeline:scroll(root)}}
+.nextup .bar{display:block;height:6px;border-radius:3px;margin-top:10px;background:color-mix(in srgb,var(--hiInk) 18%,transparent);overflow:hidden}
+.nextup .bar i{display:block;height:100%;background:var(--hiInk);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.groc input:checked+span{transition:opacity .3s}
+html.mt .pop,html.mt .rp{animation-duration:3s!important}
+}
+@keyframes mSlide{from{transform:translateX(-14px)}to{transform:none}}
+@keyframes mPopIn{from{transform:scale(.9)}to{transform:none}}
+@keyframes mBlink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes mDone{0%{transform:scale(1)}40%{transform:scale(.98)}100%{transform:none}}
+@keyframes mRip{to{transform:scale(28);opacity:0}}
+@media(prefers-reduced-motion:reduce){.scrollbar,.nextup .bar{display:none}}
 .nextup{background:var(--hi);color:var(--hiInk);border-radius:16px;padding:14px 16px;margin:0 0 14px}
 .nextup b{display:block;font:800 20px/1.3 "Baloo 2",sans-serif}
 .nextup .go{display:inline-block;margin-top:8px;background:var(--hiInk);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
@@ -376,6 +397,24 @@ if(ok){
 }catch(e){}
 try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches)&&new Date().getDate()%2)document.querySelector('header.band.photo').classList.add('alt')}catch(e){}
 // MOTION END
+// MOTION2 START
+try{
+const ok=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches);
+if(ok){
+ if(/[?&]motiontest=1/.test(location.search))document.documentElement.classList.add('mt');
+ document.querySelectorAll('ol.day').forEach(o=>[...o.children].forEach((li,i)=>li.style.setProperty('--i',i)));
+ document.querySelectorAll('.targets').forEach(o=>[...o.children].forEach((d,i)=>d.style.setProperty('--i',i)));
+ if(!document.querySelector('.scrollbar')){const b=document.createElement('div');b.className='scrollbar';b.setAttribute('aria-hidden','true');document.body.prepend(b);
+  if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))){let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const m=document.documentElement.scrollHeight-innerHeight;b.style.transform=`scaleX(${m>0?scrollY/m:0})`})},{passive:true})}}
+ const nav=document.querySelector('nav');
+ if(nav){nav.classList.add('pill');const pill=document.createElement('span');pill.className='navpill';pill.setAttribute('aria-hidden','true');nav.prepend(pill);
+  const place=()=>{const a=nav.querySelector('a[aria-current=page]');if(!a)return;pill.style.width=a.offsetWidth+'px';pill.style.transform=`translateX(${a.offsetLeft}px)`};
+  place();addEventListener('hashchange',()=>requestAnimationFrame(place));addEventListener('resize',place)}
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,nav a,.recipes summary,.alarms summary');if(!b)return;b.classList.add('rip');const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rp';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);d.addEventListener('animationend',()=>d.remove())});
+}
+}catch(e){}
+// MOTION2 END
+
 // GROC END
 // ALERTS START
 {
@@ -394,7 +433,7 @@ if(i<0){d=dayMenu(addDays(NOW,1));S=slots(d);i=0;tom=true}
 const s=S[i],go=!tom&&mins>=s[0];let ex='';
 if(!tom&&i===2&&soya(d[3])&&mins<720)ex+='<small lang="ne">Soak the soya now · सोया अहिले भिजाउनुहोस्</small>';
 if(!tom&&(i===3||i===4)){if(S[5][0]<1140)ex+=`<small lang="ne"><b>Tonight, start dinner at ${hm(S[5][0])} · आज बेलुकाको खाना ${hm(S[5][0])} बजे सुरु गर्नुहोस्</b></small>`;if(soya(d[6]))ex+='<small lang="ne">Soak the soya at 5 PM · बेलुका 5 बजे सोया भिजाउनुहोस्</small>'}
-box.innerHTML=`<small lang="ne">${tom?'Tomorrow · भोलि':'Next · अर्को'}</small><b>${s[3]} at ${s[2]} · ${s[4]}, ${s[2]} बजे</b>${s[5][0]}<small lang="ne">${s[5][1]}</small><span class="go">${go?'Start now · अहिले सुरु गर्नुहोस्':`Start at ${hm(s[0])} · ${hm(s[0])} बजे सुरु गर्नुहोस्`}</span>${ex}`;box.classList.toggle('go',go)}
+box.innerHTML=`<small lang="ne">${tom?'Tomorrow · भोलि':'Next · अर्को'}</small><b>${s[3]} at ${s[2]} · ${s[4]}, ${s[2]} बजे</b>${s[5][0]}<small lang="ne">${s[5][1]}</small><span class="go">${go?'Start now · अहिले सुरु गर्नुहोस्':`Start at ${hm(s[0])} · ${hm(s[0])} बजे सुरु गर्नुहोस्`}</span>${!tom&&s[0]-mins<=90?`<span class="bar" aria-hidden="true"><i style="transform:scaleX(${go?1:Math.max(.04,1-(s[0]-mins)/90).toFixed(3)})"></i></span>`:''}${ex}`;box.classList.toggle('go',go)}
 show();setInterval(show,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)show()});
 }
 // ALERTS END

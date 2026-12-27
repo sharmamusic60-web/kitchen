@@ -133,6 +133,46 @@ ol.day li{transition:background-color .3s,opacity .3s}
 @keyframes mPop{0%{transform:scale(1)}45%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes mRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hiInk) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 @keyframes mBell{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:no-preference){
+nav.pill{position:sticky}nav.pill a{position:relative;z-index:1;transition:color .25s}nav.pill a[aria-current=page]{background:transparent}
+.navpill{position:absolute;left:0;top:8px;height:calc(100% - 16px);border-radius:12px;background:var(--hi);transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1);will-change:transform;pointer-events:none}
+section.view.on ol.day li{animation:mSlide .45s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+section.view.on .targets>div{animation:mPopIn .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+ol.day li.now .t::after{display:inline-block;animation:mBlink 1.8s ease-in-out infinite}
+ol.day li.done{animation:mDone .5s ease-out}
+.rip{position:relative;overflow:hidden}.rip>.rp{position:absolute;border-radius:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:currentColor;opacity:.28;pointer-events:none;animation:mRip .6s ease-out forwards}
+.scrollbar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:9;pointer-events:none}
+@supports (animation-timeline:scroll()){.scrollbar{animation:mGrow linear both;animation-timeline:scroll(root)}}
+.nextup .bar{display:block;height:6px;border-radius:3px;margin-top:10px;background:color-mix(in srgb,var(--hiInk) 18%,transparent);overflow:hidden}
+.nextup .bar i{display:block;height:100%;background:var(--hiInk);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.groc input:checked+span{transition:opacity .3s}
+html.mt .pop,html.mt .rp{animation-duration:3s!important}
+}
+@keyframes mSlide{from{transform:translateX(-14px)}to{transform:none}}
+@keyframes mPopIn{from{transform:scale(.9)}to{transform:none}}
+@keyframes mBlink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes mDone{0%{transform:scale(1)}40%{transform:scale(.98)}100%{transform:none}}
+@keyframes mRip{to{transform:scale(28);opacity:0}}
+@media(prefers-reduced-motion:reduce){.scrollbar,.nextup .bar{display:none}}
+header .hero{position:relative;margin:0;justify-self:center;width:min(100%,420px)}
+header .hero img{display:block;width:100%;height:auto;aspect-ratio:900/602;object-fit:cover;border-radius:22px;box-shadow:0 10px 30px color-mix(in srgb,var(--hiInk) 22%,transparent)}
+header .hero svg{position:absolute;width:38%;left:-6%;bottom:-12%;max-height:none;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--hiInk) 25%,transparent))}
+.qwrap{padding-top:18px;padding-bottom:0}
+.quote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;position:relative;overflow:hidden}
+.quote::before{content:"\201C";position:absolute;right:10px;top:-14px;font:800 84px/1 "Baloo 2",serif;color:color-mix(in srgb,var(--grn) 18%,transparent)}
+.quote small{display:block;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.quote blockquote{margin:0;font:700 19px/1.4 "Baloo 2",Mukta,sans-serif}
+.quote figcaption{margin-top:6px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+header .hero img{animation:mKen 22s ease-in-out infinite alternate}
+header .hero{animation:mRise .7s cubic-bezier(.2,.7,.3,1) .1s both}
+header .hero svg{animation:mPlate .9s cubic-bezier(.2,.8,.3,1.2) .35s both,mBob 6s ease-in-out 1.3s infinite}
+.quote .w{display:inline-block;animation:mWord .5s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i) * 45ms + .3s)}
+.quote figcaption{animation:mRise .5s ease-out both;animation-delay:calc(var(--n,10) * 45ms + .45s)}
+}
+@keyframes mKen{from{transform:scale(1)}to{transform:scale(1.06) translateY(-1%)}}
+@keyframes mBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mWord{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -141,7 +181,7 @@ ol.day li{transition:background-color .3s,opacity .3s}
     <h1>Our healthy kitchen</h1>
     <p>Neha's and Umesh's plans, and this week's menu. Pick a tab below.</p>
   </div>
-  <svg viewBox="0 0 320 240" role="img" aria-label="A steel thali with dal, curd, paneer sabzi, rotis and salad">
+  <figure class="hero"><img src="../family2.jpg" alt="Family photo" width="900" height="602" decoding="async"><svg viewBox="0 0 320 240" role="img" class="plate" aria-label="A steel thali with dal, curd, paneer sabzi, rotis and salad">
     <ellipse cx="160" cy="214" rx="132" ry="18" fill="#000" opacity=".12"/>
     <circle cx="160" cy="120" r="112" fill="#c9ccd1"/>
     <circle cx="160" cy="120" r="100" fill="#e3e5e8"/>
@@ -151,7 +191,7 @@ ol.day li{transition:background-color .3s,opacity .3s}
     <g><circle cx="226" cy="136" r="30" fill="#aeb2b8"/><circle cx="226" cy="136" r="25" fill="#4f8a3a"/><rect x="214" y="126" width="9" height="9" rx="2" fill="#fbf5e6"/><rect x="228" y="138" width="9" height="9" rx="2" fill="#fbf5e6"/><rect x="216" y="142" width="8" height="8" rx="2" fill="#fbf5e6"/></g>
     <g><ellipse cx="128" cy="160" rx="46" ry="30" fill="#d9a35c"/><ellipse cx="122" cy="152" rx="44" ry="28" fill="#e8bd78"/><circle cx="108" cy="146" r="3" fill="#a8702e"/><circle cx="134" cy="158" r="3" fill="#a8702e"/><circle cx="124" cy="142" r="2.5" fill="#a8702e"/></g>
     <g><circle cx="180" cy="186" r="9" fill="#d7263d"/><circle cx="196" cy="180" r="9" fill="#e9eef0"/><circle cx="196" cy="180" r="5" fill="#9cc57a"/><rect x="160" y="172" width="22" height="7" rx="3" fill="#f2a541" transform="rotate(-20 171 175)"/></g>
-  </svg>
+  </svg></figure>
 </div></header>
 
 <nav aria-label="Whose page">
@@ -159,6 +199,8 @@ ol.day li{transition:background-color .3s,opacity .3s}
   <a href="#umesh" id="t-umesh">Umesh</a>
   <a href="#cook" id="t-cook">Menu · खाना</a>
 </nav>
+<div class="band qwrap"><figure class="quote" id="dq" aria-live="off"><small>Today's discipline</small><blockquote></blockquote><figcaption></figcaption></figure></div>
+
 
 <main>
 <section class="view band" id="v-umesh"><div class="wrap">
@@ -522,8 +564,61 @@ if(ok){
 }
 }catch(e){}
 // MOTION END
+// MOTION2 START
+try{
+const ok=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches);
+if(ok){
+ if(/[?&]motiontest=1/.test(location.search))document.documentElement.classList.add('mt');
+ document.querySelectorAll('ol.day').forEach(o=>[...o.children].forEach((li,i)=>li.style.setProperty('--i',i)));
+ document.querySelectorAll('.targets').forEach(o=>[...o.children].forEach((d,i)=>d.style.setProperty('--i',i)));
+ if(!document.querySelector('.scrollbar')){const b=document.createElement('div');b.className='scrollbar';b.setAttribute('aria-hidden','true');document.body.prepend(b);
+  if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))){let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const m=document.documentElement.scrollHeight-innerHeight;b.style.transform=`scaleX(${m>0?scrollY/m:0})`})},{passive:true})}}
+ const nav=document.querySelector('nav');
+ if(nav){nav.classList.add('pill');const pill=document.createElement('span');pill.className='navpill';pill.setAttribute('aria-hidden','true');nav.prepend(pill);
+  const place=()=>{const a=nav.querySelector('a[aria-current=page]');if(!a)return;pill.style.width=a.offsetWidth+'px';pill.style.transform=`translateX(${a.offsetLeft}px)`};
+  place();addEventListener('hashchange',()=>requestAnimationFrame(place));addEventListener('resize',place)}
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,nav a,.recipes summary,.alarms summary');if(!b)return;b.classList.add('rip');const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rp';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);d.addEventListener('animationend',()=>d.remove())});
+}
+}catch(e){}
+// MOTION2 END
+
 // GROC END
 }
+</script>
+<script>
+const DQ=[
+["We are what we repeatedly do. Excellence, then, is not an act, but a habit.","Will Durant, The Story of Philosophy (1926), summing up Aristotle"],
+["You do not rise to the level of your goals. You fall to the level of your systems.","James Clear, Atomic Habits (2018)"],
+["Every action you take is a vote for the type of person you wish to become.","James Clear, Atomic Habits (2018)"],
+["Habits are the compound interest of self-improvement.","James Clear, Atomic Habits (2018)"],
+["Professionals stick to the schedule; amateurs let life get in the way.","James Clear, Atomic Habits (2018)"],
+["I am not a product of my circumstances. I am a product of my decisions.","Stephen R. Covey, The 7 Habits of Highly Effective People (1989)"],
+["Begin with the end in mind.","Stephen R. Covey, The 7 Habits of Highly Effective People (1989)"],
+["Put first things first.","Stephen R. Covey, The 7 Habits of Highly Effective People (1989)"],
+["Stop talking about what the good man is like, and just be one.","Marcus Aurelius, Meditations 10.16 (tr. Gregory Hays)"],
+["The impediment to action advances action. What stands in the way becomes the way.","Marcus Aurelius, Meditations 5.20 (tr. Gregory Hays)"],
+["First say to yourself what you would be; and then do what you have to do.","Epictetus, Discourses 3.23 (tr. George Long)"],
+["While we are postponing, life speeds by.","Seneca, Letters to Lucilius 1 (tr. Richard Gummere)"],
+["We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.","Aristotle, Nicomachean Ethics II.1 (tr. W. D. Ross)"],
+["A journey of a thousand miles begins with a single step.","Laozi, Tao Te Ching, ch. 64 (common translation)"],
+["Arise, awake, and stop not till the goal is reached.","Swami Vivekananda, after the Katha Upanishad"],
+["Take up one idea. Make that one idea your life.","Swami Vivekananda, Raja Yoga (1896)"],
+["You have a right to your work, but never to its fruits.","Bhagavad Gita 2.47 (common translation)"],
+["Strength does not come from physical capacity. It comes from an indomitable will.","Mahatma Gandhi, Young India, 11 August 1920"],
+["Lost time is never found again.","Benjamin Franklin, Poor Richard's Almanack (1748)"],
+["Well done is better than well said.","Benjamin Franklin, Poor Richard's Almanack (1737)"],
+["Early to bed and early to rise, makes a man healthy, wealthy and wise.","Benjamin Franklin, Poor Richard's Almanack (1735)"],
+["A man who dares to waste one hour of time has not discovered the value of life.","Charles Darwin, letter to his sister Susan (1836)"],
+["Do what you can, with what you've got, where you are.","Squire Bill Widener, quoted by Theodore Roosevelt in his Autobiography (1913)"],
+["Discipline equals freedom.","Jocko Willink, Discipline Equals Freedom (2017)"],
+["If it is not right, do not do it; if it is not true, do not say it.","Marcus Aurelius, Meditations 12.17 (tr. George Long)"],
+["Success is the product of daily habits, not once-in-a-lifetime transformations.","James Clear, Atomic Habits (2018)"]
+];
+{const m=location.search.match(/[?&]date=(\d{4})-(\d{2})-(\d{2})/),n=new Date(),y=m?+m[1]:n.getFullYear(),mo=m?+m[2]-1:n.getMonth(),d=m?+m[3]:n.getDate();
+const day=Math.floor(Date.UTC(y,mo,d)/864e5),q=DQ[((day*11)%DQ.length+DQ.length)%DQ.length];
+const bq=document.querySelector('#dq blockquote'),fc=document.querySelector('#dq figcaption');
+const ws=q[0].split(' ');bq.innerHTML=ws.map((w,i)=>`<span class="w" style="--i:${i}">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ');
+fc.textContent=q[1];fc.style.setProperty('--n',ws.length)}
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
