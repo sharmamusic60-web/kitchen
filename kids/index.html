@@ -17,6 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;background:light-dark(#fff,#111)}
 .kids{background:var(--top);color:var(--topInk);padding:10px max(3vw,10px) 12px}
+
 .kids h1{font:800 15px "Baloo 2",sans-serif;margin:0 0 6px;opacity:.85;letter-spacing:.02em}
 .kids .sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .kids button{font:inherit;min-height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer;text-align:start;padding:6px 12px}
@@ -30,6 +31,7 @@ body{margin:0;font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;backgrou
 .kids .sw[data-k=avyaan]::before{transform:translateX(calc(100% + 8px))}
 .kids .sw button{position:relative;z-index:1}
 .kids button[aria-pressed=true]{background:transparent;color:#2b2240;border-color:transparent}
+
 .line{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1)}
 .line small{display:block;font-size:12px;opacity:.8;margin-bottom:2px}
 .line p{margin:0;font:600 18px/1.3 "Baloo 2",Mukta,sans-serif}
@@ -308,6 +310,50 @@ details.grp .in{padding:0 16px 12px}
 textarea{width:100%;min-height:90px;font:14px monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
 footer{color:var(--soft);font-size:14px}
 
+
+/* NUMBER STAIRS */
+.stage{background:linear-gradient(180deg,light-dark(#d9ecff,#142640),light-dark(#f5f9ff,#0f131a));border-radius:22px;padding:10px 8px 2px;border:1px solid var(--line)}
+.stage svg{width:100%;height:auto;display:block}
+.stage .lbl{font:800 15px "Baloo 2",sans-serif;fill:var(--ink)}.stage .lbl.in{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.18);stroke-width:2px}
+.stage .q{font:800 22px "Baloo 2",sans-serif;fill:var(--red)}
+.prompt{font:800 clamp(30px,9vw,44px)/1.1 "Baloo 2",sans-serif;text-align:center;margin:14px 0 2px}
+.prompt small{display:block;font:600 17px/1.4 Mukta,sans-serif;color:var(--soft);margin-top:6px}
+.piles{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;margin-top:10px}
+.pile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;text-align:center}
+.pile b.n{display:block;font:800 30px "Baloo 2",sans-serif}
+.pile.a b.n{color:light-dark(#a86a00,#ffc04d)}.pile.b b.n{color:var(--acc)}
+.piles .plus{font:800 30px "Baloo 2",sans-serif;color:var(--soft)}
+.blocks{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:flex-end;margin-top:4px}
+.tf{display:grid;grid-template-columns:repeat(5,11px);gap:2px;padding:3px;border:1px solid var(--line);border-radius:5px}
+.tf i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.rod{display:grid;gap:1px;padding:2px;border:1px solid var(--line);border-radius:4px}
+.rod i{width:11px;height:5px;border-radius:1px}
+.pile.a .tf i.on,.pile.a .rod i{background:#ffb627}.pile.b .tf i.on,.pile.b .rod i{background:var(--acc)}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.choices button{min-height:76px;font:800 34px "Baloo 2",sans-serif;border-radius:20px;background:var(--hi);color:var(--hiInk);box-shadow:0 5px 0 light-dark(#c98600,#8a5c00)}
+.choices button:disabled{opacity:.28;box-shadow:none}
+.fbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.found{background:light-dark(#fff4d6,#3a3115);border:2px solid var(--hi);text-align:center}
+.found b{display:block;font:800 24px "Baloo 2",sans-serif}
+.found p{margin:6px 0 0}
+.win{text-align:center}
+.win .big{font-size:36px;line-height:1.1;margin-top:4px}
+.spiral svg{width:100%;height:auto;display:block;max-height:320px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.confetti i{position:absolute;left:50%;top:35%;width:10px;height:14px;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){
+.stage .grow{transform-box:fill-box;transform-origin:50% 100%;animation:fGrow .55s cubic-bezier(.3,1.4,.5,1) both}
+.stage .hop{animation:fHop .6s cubic-bezier(.3,.7,.4,1) .15s both}
+.stage .bob{transform-box:fill-box;transform-origin:50% 100%;animation:fBob 2.4s ease-in-out 1s infinite}
+.shake{animation:fShake .4s}
+.choices button{transition:transform .1s,box-shadow .1s}.choices button:active{transform:translateY(4px);box-shadow:0 1px 0 light-dark(#c98600,#8a5c00)}
+.found,.win{animation:mRise .5s cubic-bezier(.2,.7,.3,1) both}
+}
+@keyframes fGrow{0%{transform:scaleY(0)}70%{transform:scaleY(1.08)}100%{transform:scaleY(1)}}
+@keyframes fHop{0%{transform:translate(var(--dx),var(--dy))}50%{transform:translate(calc(var(--dx) / 2),calc(var(--up) - 34px))}100%{transform:translate(0,0)}}
+@keyframes fBob{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.03,.97)}}
+@keyframes fShake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+/* NUMBER STAIRS END */
 /* MOTION START */
 @media(prefers-reduced-motion:no-preference){
 nav a{transition:background .2s,color .2s}
@@ -360,6 +406,7 @@ button{transition:transform .12s,filter .12s}button:active{transform:scale(.95);
   <a href="#today" data-v="today" aria-current="page">Today</a>
   <a href="#learn" data-v="learn">Learning</a>
   <a href="#week" data-v="week">Week</a>
+  <a href="#play" data-v="play">Play</a>
 </nav>
 <main>
 <section class="view on band" id="v-today"><div class="wrap" id="todayBody"></div></section>
@@ -383,6 +430,20 @@ button{transition:transform .12s,filter .12s}button:active{transform:scale(.95);
   <p style="margin-top:14px"><button class="ghost" id="editBtn" type="button">Edit week</button></p>
   <div class="card edit" id="editBox" hidden></div>
 </div></section>
+<section class="view band" id="v-play"><div class="wrap">
+  <h2>Number stairs</h2>
+  <p class="sub">The stairs grow by a secret rule. Can you work out the next step?</p>
+  <div class="stage" id="fStage"></div>
+  <div id="fAsk"></div>
+  <div id="fWin"></div>
+  <div class="fbar"><button class="ghost" type="button" id="fSnd" aria-pressed="true">Sound on</button><button class="ghost" type="button" id="fHear" hidden>Hear it</button><button class="ghost" type="button" id="fRestart">Start again</button></div>
+  <div id="fSpiral"></div>
+  <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:32px">For grown-ups</summary>
+    <p class="note">The stairs are the Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Each one is the two before it added together. The game doesn't tell him the rule at first. Wrong answers bring hints: first the last two steps light up, then they show as blocks to count. Once he gets three right in a row without hints, the app names the rule. If he hasn't found it by 21, it shows him.</p>
+    <p class="note">After 89 there are "new stairs" that start from other numbers, so he uses the same rule rather than remembering a list. Sunflowers and pinecones often show Fibonacci numbers in their spirals, which is fun to look for together.</p>
+    <p class="note" id="fBest"></p>
+  </details>
+</div></section>
 </main>
 
 <footer class="band"><div class="wrap">
@@ -395,6 +456,7 @@ button{transition:transform .12s,filter .12s}button:active{transform:scale(.95);
   </details>
   <p>Sources: year goals from the NIPUN Bharat learning targets (Ministry of Education, India) for Balvatika and Class 1; book goals and practice ticks come from his homeschool plan; the writing ladder is a practice sequence, not an official list.</p>
 </div></footer></div></template>
+<script src="anime.lite.min.js"></script>
 <script>
 {
 const MOUNT={};
@@ -602,7 +664,7 @@ MOUNT['avyaan']=function(R){
 {
 const KEY='avyaan-app';
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
-const fix=()=>{S.g=S.g||{};S.l=S.l||{};S.p=S.p||{};S.a=S.a||{}};fix();
+const fix=()=>{S.g=S.g||{};S.l=S.l||{};S.p=S.p||{};S.a=S.a||{};S.f=S.f||{found:false,best:0,wins:0}};fix();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>R.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -674,12 +736,14 @@ function renderToday(){
   // writing rung
   const rung=LADDER.findIndex((_,i)=>!S.l[i]);
   h+='<div class="card"><div class="note">Writing ladder</div>'+(rung<0?'<b>All 8 rungs done.</b>':'<b style="font-size:19px">Rung '+(rung+1)+' of 8: '+LADDER[rung][0]+'</b><div class="note">'+LADDER[rung][1]+'</div>')+'<div class="bar"><i style="width:'+(LADDER.filter((_,i)=>S.l[i]).length/8*100)+'%"></i></div></div>';
+  h+='<div class="card"><div class="row"><div><b style="font-size:19px">Number stairs</b><div class="note">'+(S.f.best?'A number puzzle. Best so far: '+S.f.best+'.':'A number puzzle with a secret rule.')+'</div></div><button class="ghost" data-play="1">Play</button></div></div>';
   // goals progress
   GOALS.forEach((g,gi)=>{const ids=goalIds(g),n=ids.filter(i=>S.g[i]).length;
     h+='<div class="card"><div class="row"><div><b style="font-size:19px">'+g[1]+'</b>'+(gi===stage()?' <span class="tag now">now</span>':'')+'<div class="bar"><i style="width:'+(n/ids.length*100)+'%"></i></div><div class="note">'+n+' of '+ids.length+' goals ticked</div></div><button class="ghost" data-go="'+g[0]+'">Open</button></div></div>'});
   $('todayBody').innerHTML=h;
   R.querySelectorAll('[data-a]').forEach(c=>c.onchange=()=>{if(c.checked)S.a[c.dataset.a]=1;else delete S.a[c.dataset.a];save();renderWeek()});
   R.querySelectorAll('[data-p]').forEach(c=>c.onchange=()=>{if(c.checked)S.p[c.dataset.p]=1;else delete S.p[c.dataset.p];save();renderWeek()});
+  R.querySelectorAll('[data-play]').forEach(x=>x.onclick=()=>{show('play')});
   R.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{show('learn');const el=$('gg-'+x.dataset.go);if(el){el.open=true;el.scrollIntoView()}});
 }
 
@@ -721,8 +785,167 @@ twoStep($('bkLoad'),'Tap again to replace this phone\'s data',()=>{try{const o=J
 
 function renderAll(){renderToday();renderLearn();renderWeek()}
 renderAll();
-const h0='';if(['learn','week'].includes(h0))show(h0);
+const h0='';if(['learn','week','play'].includes(h0))show(h0);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
+/* NUMBER STAIRS */
+const SEEDS=[[2,2],[1,3],[2,1],[3,3],[1,2],[2,3]];
+let G=null;
+const fRM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function newGame(mode){
+  let seq;
+  if(mode==='new')seq=SEEDS[Math.floor(Math.random()*SEEDS.length)].slice();
+  else seq=S.f.found?[1,1]:[1,1,2,3];
+  G={mode,seq,hints:0,streak:0,wrong:[],choices:[],done:false,msg:'',grew:false};
+  makeChoices();renderPlay();
+}
+const goalLen=()=>G.mode==='fib'?11:8;
+function makeChoices(){
+  const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1],c=a+b;
+  const uniq=(arr)=>arr.filter((x,i)=>x>0&&x!==c&&arr.indexOf(x)===i);
+  const pat=uniq([b+1,2*b-a]),near=shuffle(uniq([c+1,c-1,c+2,c-2,b+2]).filter(x=>!pat.includes(x)));
+  const pick=[];if(pat.length)pick.push(pat[Math.floor(Math.random()*pat.length)]);
+  for(const x of near){if(pick.length>=2)break;if(!pick.includes(x))pick.push(x)}
+  G.choices=shuffle([c,...pick]);
+}
+function blocks(n){
+  let h='';
+  if(n<=20){for(let f=0;f<Math.ceil(n/10);f++){let cells='';for(let i=0;i<10;i++)cells+='<i class="'+(f*10+i<n?'on':'')+'"></i>';h+='<span class="tf">'+cells+'</span>'}}
+  else{for(let t=0;t<Math.floor(n/10);t++)h+='<span class="rod">'+'<i></i>'.repeat(10)+'</span>';const o=n%10;if(o){let cells='';for(let i=0;i<10;i++)cells+='<i class="'+(i<o?'on':'')+'"></i>';h+='<span class="tf">'+cells+'</span>'}}
+  return '<div class="blocks" aria-hidden="true">'+h+'</div>';
+}
+function stageSVG(){
+  const seq=G.seq,showQ=!G.done,cols=seq.length+(showQ?1:0);
+  const W=360,H=210,base=H-16,top=56,gap=4,cw=(W-8-gap*(cols-1))/cols;
+  const mx=Math.max(...seq),lin=mx<=21,avail=base-top;
+  const ht=n=>Math.max(8,lin?avail*n/mx:avail*Math.sqrt(n/mx));
+  const x=i=>4+i*(cw+gap);
+  const lit=(G.mode!=='fib'||S.f.found||G.hints>0)&&!G.done;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Stairs: '+seq.join(', ')+(showQ?', then a question mark':'')+'">';
+  s+='<rect x="0" y="'+base+'" width="'+W+'" height="'+(H-base)+'" fill="light-dark(#7cc36b,#2f6b3a)" rx="4"/>';
+  seq.forEach((n,i)=>{
+    const h=ht(n),y=base-h,last2=lit&&i>=seq.length-2;
+    const fill=last2?(i===seq.length-2?'#ffb627':'var(--acc)'):'light-dark(#9fc3ea,#3d5f86)';
+    const isNew=G.grew&&i===seq.length-1;
+    s+='<g'+(isNew?' class="grow"':'')+'><rect x="'+x(i)+'" y="'+y+'" width="'+cw+'" height="'+h+'" rx="5" fill="'+fill+'"/>';
+    if(lin&&avail/mx>=7)for(let k=1;k<n;k++)s+='<line x1="'+x(i)+'" x2="'+(x(i)+cw)+'" y1="'+(base-avail*k/mx)+'" y2="'+(base-avail*k/mx)+'" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>';
+    const inside=h>=26;s+='</g><text class="lbl'+(inside?' in':'')+'" x="'+(x(i)+cw/2)+'" y="'+(inside?base-8:y-6)+'" text-anchor="middle">'+n+'</text>';
+  });
+  if(showQ){const i=seq.length,h=ht(seq[seq.length-1]);s+='<rect x="'+x(i)+'" y="'+(base-h)+'" width="'+cw+'" height="'+h+'" rx="5" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"/><text class="q" x="'+(x(i)+cw/2)+'" y="'+(base-h/2+8)+'" text-anchor="middle">?</text>'}
+  // the tennis ball friend sits on the newest step
+  const li=seq.length-1,bx=x(li)+cw/2,by=base-ht(seq[li])-13;
+  let hop='';if(G.grew&&li>0){const pdx=(x(li-1)+cw/2)-bx,pdy=(base-ht(seq[li-1])-13)-by;hop=' class="hop" style="--dx:'+pdx.toFixed(1)+'px;--dy:'+pdy.toFixed(1)+'px;--up:'+Math.min(pdy,0).toFixed(1)+'px"'}
+  s+='<g'+hop+'><g class="bob"><circle cx="'+bx+'" cy="'+by+'" r="13" fill="#d7f04a" stroke="#9fb52a" stroke-width="1.5"/><path d="M'+(bx-12)+' '+(by-5)+'q12 7 24 0" stroke="#fff" stroke-width="2" fill="none"/><circle cx="'+(bx-4.5)+'" cy="'+(by+1)+'" r="2" fill="#1a1205"/><circle cx="'+(bx+4.5)+'" cy="'+(by+1)+'" r="2" fill="#1a1205"/><path d="M'+(bx-4)+' '+(by+6)+'q4 3 8 0" stroke="#1a1205" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g>';
+  return s+'</svg>';
+}
+function spiralSVG(seq){
+  // squares placed right, down, left, up around the first one, with a quarter arc in each
+  const sq=[{x:0,y:0,s:seq[0],d:'up'}];let x0=0,y0=0,x1=seq[0],y1=seq[0];const dirs=['right','down','left','up'];
+  for(let i=1;i<seq.length;i++){const s=seq[i],d=dirs[(i-1)%4];let x,y;
+    if(d==='right'){x=x1;y=y0}else if(d==='down'){x=x0;y=y1}else if(d==='left'){x=x0-s;y=y0}else{x=x0;y=y0-s}
+    sq.push({x,y,s,d});x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+s);y1=Math.max(y1,y+s)}
+  const cols=['#ffb627','#7cc36b','#8cc2ff','#ff9a6b','#c9a7ff','#ffd56b','#6fd3c7','#ffb3c4','#b7e36b','#9fc3ea','#ffcf8a'];
+  const pad=(x1-x0)*0.02;let p='';
+  let h='<svg viewBox="'+(x0-pad)+' '+(y0-pad)+' '+(x1-x0+2*pad)+' '+(y1-y0+2*pad)+'" role="img" aria-label="Fibonacci squares and spiral">';
+  sq.forEach((q,i)=>{const {x,y,s,d}=q;h+='<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" fill="'+cols[i%cols.length]+'" fill-opacity=".55" stroke="var(--ink)" stroke-width="'+((x1-x0)/220)+'"/>';
+    if(s>=(x1-x0)/14)h+='<text x="'+(x+s/2)+'" y="'+(y+s/2)+'" text-anchor="middle" dominant-baseline="central" font-family="Baloo 2,sans-serif" font-weight="800" font-size="'+(s*0.38)+'" fill="var(--ink)">'+s+'</text>';
+    const P={right:[[x,y],[x+s,y+s]],down:[[x+s,y],[x,y+s]],left:[[x+s,y+s],[x,y]],up:[[x,y+s],[x+s,y]]}[d];
+    p+=(i?'':'M'+P[0][0]+' '+P[0][1])+' A'+s+' '+s+' 0 0 1 '+P[1][0]+' '+P[1][1]});
+  // the path must run inner to outer: square 0 starts it, every arc ends where the next begins
+  h+='<path d="'+p+'" fill="none" stroke="var(--red)" stroke-width="'+((x1-x0)/90)+'" stroke-linecap="round"/>';
+  return h+'</svg>';
+}
+function confetti(){
+  if(fRM()||!window.anime)return;
+  const box=document.createElement('div');box.className='confetti';box.setAttribute('aria-hidden','true');
+  const cs=['#ffb627','#14508c','#7cc36b','#ff9a6b','#c9a7ff','#d7f04a'];
+  box.innerHTML=Array.from({length:36},(_,i)=>'<i style="background:'+cs[i%cs.length]+'"></i>').join('');
+  (MRoot()).appendChild(box);
+  const els=[...box.children];
+  els.forEach(el=>{const a=Math.random()*Math.PI*2,r=120+Math.random()*160;
+    window.anime.animate(el,{translateX:[0,Math.cos(a)*r],translateY:[0,Math.sin(a)*r+160],rotate:[0,(Math.random()*720-360)],opacity:[1,0],duration:1300+Math.random()*500,ease:'outCubic'})});
+  setTimeout(()=>box.remove(),2000);
+}
+const MRoot=()=>{const m=$('fStage');return m?(m.getRootNode().host?m.getRootNode():document.body):document.body};
+
+/* sound: Web Audio notes, no files or speech needed */
+let AC=null;
+const sndOn=()=>S.f.snd!==false;
+function ac(){try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=new K()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(freq,at,dur,vol,type){const c=ac();if(!c)return;const t=c.currentTime+(at||0);
+  const o=c.createOscillator(),g=c.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.35));
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+(dur||0.35)+0.05);
+  // a soft octave on top makes it sound like a xylophone
+  const o2=c.createOscillator(),g2=c.createGain();o2.type='sine';o2.frequency.setValueAtTime(freq*2,t);g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime((vol||0.25)*0.35,t+0.01);g2.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.35)*0.6);o2.connect(g2);g2.connect(c.destination);o2.start(t);o2.stop(t+(dur||0.35));}
+const SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093];
+const sfx={
+  right(step){if(!sndOn())return;const f=SCALE[Math.min(step,SCALE.length-1)];tone(f,0,0.32,0.28);tone(f*1.5,0.09,0.3,0.16)},
+  wrong(){if(!sndOn())return;tone(330,0,0.22,0.16,'sine');tone(262,0.13,0.3,0.14,'sine')},
+  tap(){if(!sndOn())return;tone(1200,0,0.06,0.06,'sine')},
+  tune(){if(!sndOn())return;[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.51].forEach((f,i)=>tone(f,i*0.12,i===6?0.7:0.25,0.24))}
+};
+let VOICE=false;
+function checkVoice(){try{if(!('speechSynthesis' in window)){VOICE=false;return}const v=speechSynthesis.getVoices();VOICE=v&&v.length>0}catch(e){VOICE=false}
+  const b=$('fHear');if(b)b.hidden=!VOICE}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function askText(){if(G.done)return '';const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1];
+  return (G.mode!=='fib'||S.f.found||G.hints>=2)?a+' plus '+b+' makes how many?':'What comes after '+G.seq.join(', ')+'?'}
+function renderPlay(){
+  if(!G)return;
+  const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1];
+  $('fStage').innerHTML=stageSVG();
+  let h='';
+  if(G.msg)h+='<div class="card found" role="status">'+G.msg+'</div>';
+  if(!G.done){
+    const rule=G.mode!=='fib'||S.f.found;
+    if(rule)h+='<div class="prompt">'+a+' + '+b+' = ?<small>'+(G.mode==='new'?'New stairs, same secret rule.':'Add the last two steps.')+'</small></div>';
+    else if(G.hints===0)h+='<div class="prompt">What comes next?<small>Look at how the stairs grow.</small></div>';
+    else if(G.hints===1)h+='<div class="prompt">Not yet. Try again!<small>Look at the last two steps. What could you do with them?</small></div>';
+    else h+='<div class="prompt">'+a+' and '+b+'<small>Put them together. How many blocks?</small></div>';
+    if(rule||G.hints>=2)h+='<div class="piles"><div class="pile a"><b class="n">'+a+'</b>'+blocks(a)+'</div><span class="plus">+</span><div class="pile b"><b class="n">'+b+'</b>'+blocks(b)+'</div></div>';
+    h+='<div class="choices" role="group" aria-label="Pick the next number">'+G.choices.map(x=>'<button type="button" data-ans="'+x+'"'+(G.wrong.includes(x)?' disabled':'')+'>'+x+'</button>').join('')+'</div>';
+  }
+  $('fAsk').innerHTML=h;
+  $('fWin').innerHTML=G.done?'<div class="card win"><div class="big">'+(G.mode==='fib'?'You built the stairs to 89!':'You did it!')+'</div><p>'+(G.mode==='fib'?'1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Every step was the last two added together.':'Same secret, new start: '+G.seq.join(', ')+'.')+'</p><div class="fbar">'+'<button type="button" id="fNew">Try new stairs</button><button class="ghost" type="button" id="fAgain">Play again</button></div></div>':'';
+  $('fSpiral').innerHTML=(S.f.found&&G.mode==='fib'&&G.seq.length>=4)?'<div class="card spiral"><b style="font-size:19px">Squares of the stairs</b><p class="note" style="margin:2px 0 8px">Each number makes a square, and the squares fit together into a spiral.</p>'+spiralSVG(G.seq)+'</div>':'';
+  $('fBest').textContent=S.f.best?'Best so far: reached '+S.f.best+(S.f.wins?', finished '+S.f.wins+(S.f.wins===1?' time':' times'):'')+'.':'';
+  R2().querySelectorAll('[data-ans]').forEach(btn=>btn.onclick=()=>answer(+btn.dataset.ans,btn));
+  if($('fNew'))$('fNew').onclick=()=>newGame('new');
+  if($('fAgain'))$('fAgain').onclick=()=>newGame('fib');
+  G.grew=false;
+}
+const R2=()=>{const m=$('fStage');return m?m.getRootNode():document};
+function answer(x,btn){
+  if(!G||G.done)return;
+  const a=G.seq[G.seq.length-2],b=G.seq[G.seq.length-1],c=a+b;
+  if(x!==c){sfx.wrong();G.wrong.push(x);G.streak=0;if(G.mode==='fib'&&!S.f.found)G.hints=Math.min(2,G.hints+1);G.msg='';renderPlay();
+    const nb=R2().querySelector('.choices');if(nb&&!fRM()){nb.classList.remove('shake');void nb.offsetWidth;nb.classList.add('shake')}return}
+  const hinted=G.hints>0||G.wrong.length>0;
+  sfx.right(G.seq.length-2);
+  G.seq.push(c);G.grew=true;G.msg='';
+  let party=false;
+  if(G.mode==='fib'&&!S.f.found){
+    G.streak=hinted?0:G.streak+1;
+    if(G.streak>=3){S.f.found=true;party=true;G.msg='<b>You found the secret!</b><p>Each step is the last two steps added together. Grown-ups call these Fibonacci numbers.</p>'}
+    else if(c>=21){S.f.found=true;G.msg='<b>Here is the secret</b><p>Each step is the last two steps added together. Grown-ups call these Fibonacci numbers.</p>'}
+  }
+  if(G.mode==='fib'&&c>S.f.best)S.f.best=c;
+  G.hints=0;G.wrong=[];
+  if(G.seq.length>=goalLen()){G.done=true;S.f.wins=(S.f.wins||0)+1;party=true}
+  save();if(!G.done)makeChoices();renderPlay();
+  try{navigator.vibrate&&navigator.vibrate(party?[30,40,30]:20)}catch(e){}
+  if(party){confetti();setTimeout(()=>sfx.tune(),350)}
+  renderToday();
+}
+$('fHear').onclick=()=>say(G&&!G.done?askText():'You built the stairs!');
+const sndBtn=()=>{const b=$('fSnd');b.textContent=sndOn()?'Sound on':'Sound off';b.setAttribute('aria-pressed',sndOn())};
+$('fSnd').onclick=()=>{S.f.snd=!sndOn();save();sndBtn();if(sndOn()){ac();sfx.right(4)}};sndBtn();
+checkVoice();try{speechSynthesis.addEventListener('voiceschanged',checkVoice)}catch(e){}
+$('fRestart').onclick=()=>newGame('fib');
+newGame('fib');
+/* NUMBER STAIRS END */
+
 // MOTION START
 try{
 const MR=(typeof R!=='undefined'&&R)||document;
@@ -760,7 +983,7 @@ function showLine(){let d=new Date();const q=new URLSearchParams(location.search
   el.replaceChildren(...lineFor(d).split(' ').flatMap((w,i)=>{const s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i);return i?[document.createTextNode(' '),s]:[s]}))}
 showLine();document.addEventListener('visibilitychange',()=>{if(!document.hidden)showLine()});setInterval(showLine,60000);
 function pick(k){
-  document.querySelector('.sw').dataset.k=k;
+  document.querySelector('.sw').dataset.k=k;document.querySelector('.kids').dataset.k=k;
   document.querySelectorAll('.kid').forEach(d=>{d.hidden=d.id!=='kid-'+k;d.classList.toggle('show',d.id==='kid-'+k)});
   document.querySelectorAll('[data-kid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kid===k));
   if(!done[k]){const host=document.getElementById('kid-'+k),R=host.attachShadow({mode:'open'});
