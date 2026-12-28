@@ -44,6 +44,7 @@ async function readOn() { // reads this page, turns, and carries on until the qu
   wait = setTimeout(() => { if (auto) turn(1) }, 700) }
 
 /* ---------- pages ---------- */
+const side = () => `<div class="pic side" aria-hidden="true">${ART.scene('t' + L.n, '', 1)}</div>`; // the lesson's picture beside the question and the lamps: shown on a tablet only
 const words = (t, c) => `<span data-c="${c}">${t.split(' ').map(w => `<span class="w">${esc(w)}</span>`).join(' ')}</span>`;
 function draw(i) {
   const p = pages[i], v = L.verse, d = document.createElement('article'); d.className = 'pg'; d.dataset.k = p.k;
@@ -52,12 +53,12 @@ function draw(i) {
   if (p.k === 'recall') { d.className += ' rc'; d.innerHTML = `<div class="pic">${ART.scene(p.s, '', 1)}</div><div class="txt"><p>${words(p.q, 'c' + p.i)}</p></div><div class="ans"><button type="button" class="show">Show me</button><div class="rep" hidden>${words(p.a, 'a' + p.i)}</div></div>` }
   if (p.k === 'verse') { d.className += ' vs'; d.style.setProperty('--c', COL[(L.n - 1) % 6]);
     d.innerHTML = `<div class="deco">${ART.svg(ART.halo(195, 128, 128, '#fff') + ART.lotus(195, 428, 2.2, '#ffffff', '#ffffffaa'))}</div><div class="vin"><small>${esc(v.who)}</small>
-      <button type="button" class="vl sa dev" data-say="vs" lang="sa"${v.fs ? ` style="font-size:clamp(20px,${v.fs}vw,33px)"` : ''}><span data-c="vs">${v.dev.map((w, j) => `<span class="w">${w}</span>` + (j === v.br - 1 ? '<br>' : ' ')).join('')}</span><span class="say" lang="en">${esc(v.say)}</span></button>
-      <button type="button" class="vl en" data-say="ve">${words(v.en, 've')}</button>
-      <button type="button" class="vl hi dev" data-say="vh" lang="hi">${words(v.hi, 'vh')}</button><small>Bhagavad Gita ${L.ref}</small></div>` }
-  if (p.k === 'think') { d.className += ' th';
-    d.innerHTML = `<div class="q">${words(L.think.q, 'q')}</div><div class="ops${L.review ? ' six' : ''}">${L.think.opts.map((o, j) => `<button type="button" data-o="${j}" aria-pressed="false">${o.s ? ART.scene(o.s) : ART.icon(o.i)}<b style="font-weight:400">${words(o.l, 'o' + j)}</b></button>`).join('')}</div><div class="rep no" id="rep" aria-live="polite">Tap the one you think. There is no wrong answer.</div>` }
-  if (p.k === 'try') { d.className += ' tr'; d.innerHTML = `<h2>Try it this week</h2><p class="say1">${words(L.try.t, 't')}</p><div class="lamps"></div><button type="button" class="big"></button><button type="button" class="undo">Undo today</button>`; lamps(d) }
+      <button type="button" class="vl sa dev" data-say="vs" lang="sa"${v.fs ? ` data-long style="font-size:clamp(20px,${v.fs}vw,33px)"` : ''}><span data-c="vs">${v.dev.map((w, j) => `<span class="w">${w}</span>` + (j === v.br - 1 ? '<br>' : ' ')).join('')}</span><span class="say" lang="en">${esc(v.say)}</span></button>
+      <div class="vr"><button type="button" class="vl en" data-say="ve">${words(v.en, 've')}</button>
+      <button type="button" class="vl hi dev" data-say="vh" lang="hi">${words(v.hi, 'vh')}</button></div><small>Bhagavad Gita ${L.ref}</small></div>` }
+  if (p.k === 'think') { d.className += L.review ? ' th rv' : ' th';
+    d.innerHTML = side() + `<div class="q">${words(L.think.q, 'q')}</div><div class="ops${L.review ? ' six' : ''}">${L.think.opts.map((o, j) => `<button type="button" data-o="${j}" aria-pressed="false">${o.s ? ART.scene(o.s) : ART.icon(o.i)}<b style="font-weight:400">${words(o.l, 'o' + j)}</b></button>`).join('')}</div><div class="rep no" id="rep" aria-live="polite">Tap the one you think. There is no wrong answer.</div>` }
+  if (p.k === 'try') { d.className += ' tr'; d.innerHTML = side() + `<h2>Try it this week</h2><p class="say1">${words(L.try.t, 't')}</p><div class="lamps"></div><button type="button" class="big"></button><button type="button" class="undo">Undo today</button>`; lamps(d) }
   return d }
 function lamps(d, pop) { const m = mine(L.id), n = m.lamps.length, lit = m.lamps.includes(today());
   d.querySelector('.lamps').innerHTML = Array.from({ length: 7 }, (_, i) => `<span>${ART.lamp(i < n)}</span>`).join('');
