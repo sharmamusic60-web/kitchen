@@ -83,7 +83,7 @@ body.app .tree h1{top:58px}
 .books span{font-size:15px;color:var(--soft);padding:0 12px}
 
 /* lesson */
-#les{position:fixed;inset:0;display:grid;place-items:center;background:var(--deep)}
+button{touch-action:manipulation}#les{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0;display:grid;place-items:center;background:var(--deep)}
 .sc{position:relative;width:min(100vw,480px);height:100%;max-height:920px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:520px){.sc{border-radius:28px;height:96%}}
 .sc.sp{--k:#d6333f;--kd:#971f2a}.sc.rd{--k:#1f5fbd;--kd:#123f82}.sc.wr{--k:#5b3aa6;--kd:#3a2272}
@@ -139,7 +139,7 @@ body.app .tree h1{top:58px}
 .key{color:#fff;margin:0;font-size:17px;display:flex;align-items:center;gap:8px}.key i{width:15px;height:15px;border-radius:50%;background:#46bd66;border:2px solid #fff}
 
 /* writing */
-.pad{position:absolute;inset:62px 14px 44px;display:grid;place-items:center}
+.pad{position:absolute;inset:62px 14px 44px;display:grid;grid-template:100%/100%;place-items:center}
 .pad .one{height:100%;max-width:100%;aspect-ratio:.72;background:#fff;border-radius:30px;touch-action:none}
 .pad .one svg,.bx svg{width:100%;height:100%;touch-action:none;user-select:none}
 .wt{position:absolute;inset:60px 14px 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
@@ -160,7 +160,44 @@ body.app .tree h1{top:58px}
 .three svg{width:100%;height:100%}
 .three b{position:absolute;left:10px;top:10px;background:#fff;border-radius:99px;padding:3px 13px;font:800 18px/1.3 "Baloo 2",sans-serif}
 .asks{list-style:none;margin:0;padding:0;font-size:19px;line-height:1.45;text-align:center}
-@media(max-height:660px){.tx{min-height:60px;margin-top:8px}.ctl{min-height:92px}.go{height:78px;min-width:78px}.alt i{width:46px;height:46px}.asks{font-size:17px;line-height:1.35}}
+@media(max-height:660px){.pad{bottom:62px}.tx{min-height:60px;margin-top:8px}.ctl{min-height:92px}.go{height:78px;min-width:78px}.alt i{width:46px;height:46px}.asks{font-size:17px;line-height:1.35}}
+/* tablets: the lesson fills the screen, upright or sideways, with bigger words, buttons and letters */
+@media(min-width:700px) and (min-height:560px){
+body{font-size:20px}.hw{max-width:800px}
+.tree{max-height:none;width:min(100%,calc(62vh*.907));margin:auto;overflow:visible;clip-path:inset(0 -100vw)}#home{overflow-x:clip}.tree h1{font-size:72px;top:16px}.tree button b{font-size:23px;padding:9px 16px 7px}
+.back{top:20px;left:20px;font-size:19px;padding:12px 24px}body.app .tree h1{top:16px}
+.start{width:calc(100% - 48px);padding:20px 26px;gap:22px;margin-top:-44px}.start i{width:78px;height:78px}.start b{font-size:36px}
+.weeks{margin:28px 24px 0;gap:12px}.weeks button{min-height:60px;font-size:22px}
+.gro{padding:44px 24px 48px}.gro h2{font-size:40px}.gro h3{font-size:28px}.books{grid-template-columns:repeat(4,1fr);gap:16px}
+.chips{gap:10px}.chips button{min-height:56px;font-size:21px}
+.talk{padding:28px 30px 32px}.talk small,.talk dt{font-size:18px}.talk .q{font-size:32px}.talk dd{font-size:22px}.rate p{font-size:19px}.rate button{font-size:19px;min-height:64px}
+.how li{font-size:20px;padding-inline-start:36px}
+.pr .hw{padding:0 24px}.pr h2{font-size:40px}.pr h3{font-size:27px}.pr p{font-size:20px}.nums b{font-size:56px}.nums span{font-size:19px}.pill{font-size:20px;min-height:64px}.wk{font-size:18px}.del{font-size:19px}
+.sc{width:100vw;height:100%;max-height:none;border-radius:0}
+.top{padding:18px 22px;gap:18px}.top button{height:60px;min-width:60px;font-size:20px;padding:0 18px}.dots{gap:6px;padding:7px 8px}.dots i{height:10px}
+.bot{padding:0 32px 26px}.bot>*{width:100%;max-width:700px;margin-inline:auto}
+.hint{margin-top:-66px;gap:12px}.hint i{width:104px;height:132px}.hint i svg{width:104px;height:170px}.hint span{font-size:26px;padding:14px 24px;border-radius:28px 28px 28px 7px}
+.tx{font-size:46px;min-height:136px;margin-top:16px}.tx small{font-size:27px;margin-top:8px}.tx small.big,.tx .big{font-size:31px}.nw{font-size:66px}.sc.wr .tx{min-height:84px;margin-top:10px}.sc.wr .ctl{min-height:136px}.asks{font-size:29px}.nomic{font-size:20px}
+.ctl{min-height:150px;gap:22px}.go{min-width:124px;height:124px;font-size:32px;padding:0 42px}.go.txt{height:92px}.go>svg{scale:1.3}.go.txt{gap:18px}
+.alt{font-size:20px;max-width:150px;gap:7px}.alt i{width:80px;height:80px}.alt i svg{scale:1.35}
+.chat{inset:100px 0 78px;padding:8px 34px;gap:16px}.chat p{font-size:30px;padding:17px 26px;border-radius:30px;max-width:76%}
+.pad{inset:98px 30px 82px}.pad .one{border-radius:44px}
+.wt{inset:98px 30px 84px;gap:26px}.wt .ic{height:34%;max-height:260px}.bxs{grid-auto-columns:minmax(0,220px);gap:18px}.bx{border-radius:30px}
+.pn .bxs{grid-auto-columns:minmax(0,300px)}.pn .bxs:has(.bx:nth-child(4)){height:calc(100% - 60px);max-height:none;gap:20px}.key{font-size:23px}.key i{width:20px;height:20px}
+.bld{inset:100px 30px 84px;gap:38px;max-width:860px;margin:auto}.ln{font-size:44px;min-height:112px;border-radius:30px;padding:16px 24px;gap:14px}.cds{gap:20px;min-height:200px}.cds button{font-size:42px;min-height:88px;padding:12px 30px;border-radius:26px}.cds .sg{min-width:124px;font-size:60px}.gx{font-size:32px}.gap{min-width:58px;min-height:62px}
+.three{inset:98px 24px 78px;gap:14px}.three div{border-radius:30px;aspect-ratio:390/156;height:100%;max-width:100%;margin:auto}.three b{font-size:27px;padding:5px 20px}
+.two{inset:98px 30px 80px;gap:20px;grid-template:auto/1fr 1fr;align-content:center}.two button{border-radius:38px;aspect-ratio:.93}.two.one1{grid-template:1fr/1fr;align-content:stretch}.two.one1 button{height:100%;max-width:100%;margin:auto}.two .ii{padding:20px}.two .ii svg{max-width:none}
+.bt{inset:104px 24px auto;font-size:60px}.bt span{padding:10px 34px 6px}
+}
+/* sideways: picture or letter on the left, words and buttons on the right */
+@media(min-width:900px) and (min-height:560px) and (orientation:landscape){
+.sc{flex-direction:row}.bot{width:42%;flex:none;justify-content:center;padding:96px 26px 30px}.sc.wr .bot{width:36%}
+.hint{margin-top:0}.hint i{width:92px;height:118px}.hint i svg{width:92px;height:150px}.hint span{font-size:24px}
+.tx{font-size:42px;min-height:0;margin:30px 0 34px}.sc.wr .tx{font-size:36px}.nw{font-size:58px}
+.ctl{gap:14px}.sc.wr .ctl{grid-template-columns:1fr 1fr;row-gap:22px}.sc.wr .ctl .g{grid-column:1/-1;grid-row:1;justify-self:center}.sc.wr .ctl .a:empty+.g+.b,.sc.wr .ctl .a:has(+.g+.b:empty){grid-column:1/-1;justify-self:center}
+.chat{inset:100px 0 30px}.pad{inset:98px 26px 28px}.wt{inset:98px 26px 28px}.bld{inset:98px 26px 28px}.three{inset:98px 24px 26px}.two{inset:98px 26px 28px;grid-template:1fr 1fr/auto;align-content:stretch}.two button{height:100%;margin:auto}
+.books{grid-template-columns:repeat(4,1fr)}
+}
 @media(prefers-reduced-motion:no-preference){
 .tree button.now{animation:bob 2.600s ease-in-out infinite}
 .shake{animation:sh .4s}
@@ -187,7 +224,7 @@ body.app .tree h1{top:58px}
     </section>
     <section class="gro">
       <h2>Talk together</h2>
-      <p>For Mama and Papa. Five minutes, no phone needed.</p>
+      <p>For Mama and Papa. Five minutes, no screen needed.</p>
       <div class="chips" id="chips"></div>
       <div class="talk" id="talk"></div>
       <ul class="how">
@@ -210,7 +247,7 @@ body.app .tree h1{top:58px}
     <h3>Words from memory</h3>
     <p id="wl"></p>
     <h3>Recordings</h3>
-    <p>They stay on this phone. Nothing is sent anywhere.</p>
+    <p>They stay on this phone or iPad. Nothing is sent anywhere.</p>
     <button type="button" class="del" id="del">Delete all recordings</button>
   </div></section>
 </main>
