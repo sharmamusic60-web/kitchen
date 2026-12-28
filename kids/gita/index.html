@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Gita Book</title>
-<meta name="claude:search" content="A picture book for a young child with one small Bhagavad Gita lesson a week. Pages turn like paper, a recorded voice reads and each word lights up. Each lesson has a story of Krishna and Arjuna, a story from a child's day, one verse in Sanskrit with English and Hindi meanings, a question to think about and seven lamps to light. Warm sunrise colours. Also called a Gita flip book or storybook.">
+<meta name="claude:search" content="A picture book for a young child with one small Bhagavad Gita lesson a week and a looking-back week after every few lessons. Pages turn like paper, a recorded voice reads and each word lights up. Each lesson has a story of Krishna and Arjuna, a story from a child's day, one verse in Sanskrit with English and Hindi meanings, a question to think about and seven lamps to light. Warm sunrise colours. Also called a Gita flip book or storybook.">
 <style>
 @font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Andika;font-weight:700;src:url(fonts/andika-latin-700-normal.woff2);font-display:swap}
@@ -46,6 +46,9 @@ summary{font:400 24px/1.2 "Yatra One",Andika,sans-serif;padding:14px 0;cursor:po
 details h3{font-size:21px;color:var(--gold);margin:18px 0 4px}details p{margin:0 0 10px}
 .back{position:absolute;top:12px;left:12px;background:#fffd;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;z-index:2}
 
+/* inside Our kids: the title moves below the Back to School button */
+.app .hero{height:calc(min(108vw,58vh,560px) + 46px)}.app .hero h1{top:62px}
+
 /* the book */
 #read{position:fixed;inset:0;display:grid;place-items:center;background:var(--deep)}
 .book{position:relative;width:min(100vw,480px);height:100%;max-height:900px;overflow:hidden;background:var(--paper);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
@@ -55,7 +58,7 @@ details h3{font-size:21px;color:var(--gold);margin:18px 0 4px}details p{margin:0
 .pic svg{position:absolute;inset:0;width:100%;height:100%}
 .pic::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:15px;background:radial-gradient(circle at 15px 15px,var(--p) 14.500px,#0000 15px) 0 0/30px 15px repeat-x}
 .txt{padding:14px 22px 12px;font-size:clamp(20px,5.9vw,26px);line-height:1.5;min-height:154px;display:grid;align-content:center}
-.txt p{margin:0;text-wrap:pretty}.sa .w{white-space:nowrap}
+.txt p{margin:0;text-wrap:pretty}.sa .w,.hi .w{white-space:nowrap}.say1,.q,.vl.en,.vl.hi{text-wrap:balance}
 .w{border-radius:9px;padding:1px 3px;margin:0 -3px;transition:background .12s;cursor:pointer}
 .w.on{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .ttl .txt{text-align:center;min-height:170px}
@@ -80,6 +83,10 @@ details h3{font-size:21px;color:var(--gold);margin:18px 0 4px}details p{margin:0
 .rep{margin:4px 18px 8px;padding:14px 18px;border-radius:22px;background:var(--teal);color:#fff;font-size:clamp(18px,5vw,22px);line-height:1.42;min-height:92px;display:grid;align-content:center}
 .rep.no{background:none;color:#6d5a80;text-align:center;font-size:18px}
 .rep .w.on{color:var(--ink)}
+.rc .txt{min-height:112px;padding-bottom:4px}.ans{min-height:112px;padding:4px 18px 8px;display:grid;align-content:center;justify-items:center}
+.ans .rep{margin:0;width:100%;min-height:0}.show{min-height:62px;padding:12px 34px;border-radius:99px;background:var(--teal);color:#fff;font-size:22px;box-shadow:0 5px 0 #084a54}
+.ops.six{grid-template-columns:1fr 1fr;gap:10px}.ops.six button{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:20px;min-height:0;font-size:16px;line-height:1.2}
+.ops.six svg{width:100%;height:clamp(58px,10.5vh,96px)}.ops.six b{padding:6px 8px 8px;text-align:center;display:grid;align-content:center;min-height:50px}
 /* try */
 .tr{background:#ffe2a3;--p:#ffe2a3}
 .tr h2{padding:70px 20px 4px;font-size:36px;text-align:center}
@@ -102,6 +109,7 @@ details h3{font-size:21px;color:var(--gold);margin:18px 0 4px}details p{margin:0
 .nv:active,.rd:active,.big:active{transform:translateY(3px)}
 .note{position:absolute;left:16px;right:16px;bottom:98px;background:var(--ink);color:#fff;border-radius:18px;padding:12px 16px;font-size:17px;z-index:7;text-align:center}
 #fold{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
+@media(max-height:720px){.ops.six{grid-template-columns:repeat(3,1fr);gap:8px;padding-inline:12px}.ops.six button{font-size:14px}.ops.six svg{height:64px}.ops.six b{padding:5px 4px 7px}}
 @media(max-height:640px){.txt{min-height:0;font-size:19px;line-height:1.4;padding-block:8px}.ops button{min-height:64px}.ops svg{width:48px;height:48px}.rep{min-height:0;font-size:17px}.th .q,.tr h2,.vin{padding-top:62px}.lamps{grid-template-columns:repeat(7,minmax(0,48px))}.vin{gap:7px}}
 </style>
 </head>

@@ -318,63 +318,724 @@
     "btn": "I did my part"
    },
    "note": "The second half adds two things: do not let the reward be your reason, and do not use that as an excuse to do nothing. Teachers differ on how to let go. Some stress offering the work to God, others knowledge or steady practice. The book keeps to the plain line."
+  },
+  {
+   "id": "l5",
+   "n": 5,
+   "ch": 2,
+   "ref": "2.58",
+   "title": "The Clever Tortoise",
+   "idea": "I can call my eyes and hands back home.",
+   "pages": [
+    {
+     "s": "tortA",
+     "t": "Krishna said, look at the tortoise, Arjuna. He walks along slowly, step by step by step."
+    },
+    {
+     "s": "tortB",
+     "t": "When he wants to, he pulls in his legs and his head. Tuck, tuck, tuck! Now he is quiet inside."
+    },
+    {
+     "s": "home5",
+     "t": "We can do that too. Our eyes and ears love to run about. We can call them back home."
+    },
+    {
+     "s": "tower",
+     "t": "Veer is building a big tower. Ping! goes the tablet. Ping! Come and look at me!"
+    },
+    {
+     "s": "crash",
+     "t": "His eyes go to the tablet. His hands go too. And oh dear, down comes the tower. Crash!"
+    },
+    {
+     "s": "tall",
+     "t": "Be a tortoise, thinks Veer. Eyes in, hands in, one slow breath. Then he builds it again, even taller."
+    }
+   ],
+   "verse": {
+    "dev": [
+     "यदा",
+     "संहरते",
+     "चायं",
+     "कूर्मोऽङ्गानीव",
+     "सर्वशः"
+    ],
+    "br": 3,
+    "iast": [
+     "yadā",
+     "saṁharate",
+     "cāyaṁ",
+     "kūrmo'ṅgānīva",
+     "sarvaśaḥ"
+    ],
+    "say": "yadaa samharate chaayam, koormo 'ngaaneeva sarvashah",
+    "en": "When you call yourself in, like a tortoise pulling in its legs, your mind grows steady.",
+    "who": "Krishna says",
+    "hi": "जैसे कछुआ अपने अंग समेट लेता है, वैसे ही जो खुद को समेट ले, उसका मन स्थिर रहता है।"
+   },
+   "think": {
+    "q": "What pulls your eyes and hands away the most?",
+    "opts": [
+     {
+      "i": "screen",
+      "l": "A screen",
+      "r": "Screens are very good at calling. What could you do when one says ping?"
+     },
+     {
+      "i": "noise",
+      "l": "A loud noise",
+      "r": "Ears are always open. Where is the quietest place in your home?"
+     },
+     {
+      "i": "food",
+      "l": "Something yummy",
+      "r": "Mmm! Can you smell it, and still finish your work? Try it and see."
+     }
+    ]
+   },
+   "try": {
+    "t": "Once a day, play tortoise. Eyes closed, hands in, five slow breaths.",
+    "btn": "I played tortoise"
+   },
+   "note": "The English and Hindi lines give the sense of the whole verse, which ends by saying that such a person's understanding is steady. Krishna is answering a question Arjuna asks in 2.54: what is a steady person like? The tortoise is about gathering your attention, not about hiding your feelings."
+  },
+  {
+   "id": "l6",
+   "n": 6,
+   "ch": 2,
+   "ref": "2.13",
+   "title": "The Same You",
+   "idea": "My body changes, and I am still me.",
+   "pages": [
+    {
+     "s": "wonder",
+     "t": "Krishna gave Arjuna something to wonder about. Our bodies keep changing, he said."
+    },
+    {
+     "s": "ages",
+     "t": "First you are little. Then you are grown up. Then you are old. But the one who lives inside is still you."
+    },
+    {
+     "s": "photo",
+     "t": "Veer finds an old photo. Who is this tiny baby with no hair? he asks."
+    },
+    {
+     "s": "dadi",
+     "t": "That is you! says Dadi, his grandma. Veer laughs. I was so small. I could not even walk!"
+    },
+    {
+     "s": "swing",
+     "t": "Then Dadi shows him a girl on a swing. That one is me, she says. And I still love swings."
+    },
+    {
+     "s": "smile",
+     "t": "Veer looks at Dadi. She has grey hair and soft hands, and the very same smile."
+    }
+   ],
+   "verse": {
+    "dev": [
+     "देहिनोऽस्मिन्यथा",
+     "देहे",
+     "कौमारं",
+     "यौवनं",
+     "जरा"
+    ],
+    "br": 2,
+    "iast": [
+     "dehino'sminyathā",
+     "dehe",
+     "kaumāraṁ",
+     "yauvanaṁ",
+     "jarā"
+    ],
+    "say": "dehino 'smin yathaa dehe, kaumaaram yauvanam jaraa",
+    "en": "The one who lives in this body is a child, then grown up, then old.",
+    "who": "Krishna says",
+    "hi": "इस शरीर में रहने वाला पहले बच्चा होता है, फिर जवान, फिर बूढ़ा।"
+   },
+   "think": {
+    "q": "You were a baby once. What is still the same?",
+    "opts": [
+     {
+      "i": "name",
+      "l": "My name",
+      "r": "Yes, your name came along with you. Who gave it to you?"
+     },
+     {
+      "i": "love",
+      "l": "Things I love",
+      "r": "What did you love when you were very little? Ask someone who knew you then."
+     },
+     {
+      "i": "lamp",
+      "l": "The me inside",
+      "r": "That is just what Krishna was talking about. What do you think it is like?"
+     }
+    ]
+   },
+   "try": {
+    "t": "Ask someone older, what is still the same about you? Try a new person each day.",
+    "btn": "I asked someone"
+   },
+   "note": "The second half of the verse says that in the same way, the one who lives in the body goes on to another body, and that a wise person is not troubled by this. That is about death, so the story leaves it for your family to tell in your own way and at your own time."
+  },
+  {
+   "id": "l7",
+   "n": 7,
+   "ch": 0,
+   "ref": "",
+   "title": "Looking Back",
+   "idea": "Six weeks, six stories. Which one is mine?",
+   "review": 1,
+   "recall": [
+    {
+     "s": "sit",
+     "q": "Arjuna sat down in his chariot. How did his heart feel?",
+     "a": "It felt wobbly. And his friend Krishna listened to it all."
+    },
+    {
+     "s": "robot",
+     "q": "The robot went round and round. What did Veer do?",
+     "a": "He asked Mira, please teach me. Then he found the slow wheel."
+    },
+    {
+     "s": "rain",
+     "q": "Rain came on tennis day. What did the cross feeling do?",
+     "a": "It came, and then it went, just like the weather."
+    },
+    {
+     "s": "coach",
+     "q": "What did Coach tell Veer to watch?",
+     "a": "The ball! Not the cup. Watching the ball was his part to do."
+    },
+    {
+     "s": "tortA",
+     "q": "What does the tortoise do when he wants to be quiet?",
+     "a": "Tuck, tuck, tuck! He pulls his legs and his head inside."
+    },
+    {
+     "s": "swing",
+     "q": "Dadi was once a girl on a swing. What is still the same?",
+     "a": "Her smile. And the one who lives inside, who is still Dadi."
+    }
+   ],
+   "think": {
+    "q": "Which story is the most like you?",
+    "opts": [
+     {
+      "s": "t1",
+      "l": "The Wobbly Heart",
+      "r": "When did your heart feel wobbly? Tell someone that story."
+     },
+     {
+      "s": "t2",
+      "l": "Please Teach Me",
+      "r": "Who taught you something good? Tell someone about it.",
+      "say": "Lesson 2. Please Teach Me."
+     },
+     {
+      "s": "t3",
+      "l": "It Comes, It Goes",
+      "r": "Which feeling came and went today? Tell someone."
+     },
+     {
+      "s": "t4",
+      "l": "Watch the Ball",
+      "r": "When did you do your very best? Tell someone about it."
+     },
+     {
+      "s": "t5",
+      "l": "The Clever Tortoise",
+      "r": "When were you quiet like a tortoise? Show someone how."
+     },
+     {
+      "s": "t6",
+      "l": "The Same You",
+      "r": "What is still the same about you? Ask someone at home."
+     }
+    ]
+   },
+   "try": {
+    "t": "Each day this week, tell one of these stories to somebody, in your own words.",
+    "btn": "I told a story"
+   },
+   "note": "This week has no new verse. Let him answer before he taps Show me. If he remembers it in a different way, ask him to tell you more. Telling it in his own words is how you will know that he has understood."
+  },
+  {
+   "id": "l8",
+   "n": 8,
+   "ch": 3,
+   "ref": "3.21",
+   "title": "Somebody Is Copying You",
+   "idea": "Little ones do what I do.",
+   "pages": [
+    {
+     "s": "watch",
+     "t": "Krishna said, people are watching you, Arjuna. When someone great does a thing, others do it too."
+    },
+    {
+     "s": "works",
+     "t": "So I keep working too, said Krishna. If I stopped, everybody might stop!"
+    },
+    {
+     "s": "clap",
+     "t": "Veer has a little sister called Mini. Veer claps. Clap, clap! Mini claps too."
+    },
+    {
+     "s": "frog",
+     "t": "Veer jumps like a frog. Mini jumps like a frog. Veer says moo. Mini says moo!"
+    },
+    {
+     "s": "sock",
+     "t": "Then Veer throws his sock on the floor. And what does Mini do? She throws her sock too!"
+    },
+    {
+     "s": "basket",
+     "t": "Oh! says Veer. He picks up his sock, and puts it in the basket. Guess what Mini does next?"
+    }
+   ],
+   "verse": {
+    "dev": [
+     "यद्यदाचरति",
+     "श्रेष्ठस्तत्तदेवेतरो",
+     "जनः"
+    ],
+    "br": 1,
+    "iast": [
+     "yadyadācarati",
+     "śreṣṭhastattadevetaro",
+     "janaḥ"
+    ],
+    "say": "yad yad aacharati shreshthas, tat tad evetaro janah",
+    "en": "Whatever a great person does, other people do it too.",
+    "who": "Krishna says",
+    "hi": "श्रेष्ठ मनुष्य जो करता है, दूसरे लोग भी वही करते हैं।"
+   },
+   "think": {
+    "q": "Who copies you?",
+    "opts": [
+     {
+      "i": "small",
+      "l": "Someone little",
+      "r": "Little eyes see everything. What would you like them to learn from you?"
+     },
+     {
+      "i": "friends",
+      "l": "My friends",
+      "r": "Friends catch good ideas from each other. Which one could you start?"
+     },
+     {
+      "i": "nobody",
+      "l": "Nobody I know",
+      "r": "Watch for one whole day. You may be surprised!"
+     }
+    ]
+   },
+   "try": {
+    "t": "Do one good thing each day that you would love someone to copy.",
+    "btn": "I did a good thing"
+   },
+   "note": "The next verses, 3.22 to 3.24, are where Krishna says that he has nothing left to gain and still works, because people would follow his path. The book says this in one short page."
+  },
+  {
+   "id": "l9",
+   "n": 9,
+   "ch": 4,
+   "ref": "4.7",
+   "title": "When Good Grows Small",
+   "idea": "When good things grow weak, help comes.",
+   "pages": [
+    {
+     "s": "flame",
+     "t": "Krishna made a promise. Sometimes goodness grows small, he said, like a little flame in the wind."
+    },
+    {
+     "s": "comes",
+     "t": "Whenever that happens, I come. I come to help good people, and to make things right again."
+    },
+    {
+     "s": "newgirl",
+     "t": "At the park there is a new girl called Tara. Nobody is playing with her. Somebody even laughs."
+    },
+    {
+     "s": "feet",
+     "t": "Veer feels a little flame inside him. He could look away. But his feet begin to walk."
+    },
+    {
+     "s": "play",
+     "t": "Do you want to play? asks Veer. Tara nods. First there is one smile, and then there are two."
+    },
+    {
+     "s": "group",
+     "t": "Soon the others come as well. One, two, three, four! The good is growing big again."
+    }
+   ],
+   "verse": {
+    "dev": [
+     "यदा",
+     "यदा",
+     "हि",
+     "धर्मस्य",
+     "ग्लानिर्भवति",
+     "भारत"
+    ],
+    "br": 4,
+    "iast": [
+     "yadā",
+     "yadā",
+     "hi",
+     "dharmasya",
+     "glānirbhavati",
+     "bhārata"
+    ],
+    "say": "yadaa yadaa hi dharmasya, glaanir bhavati bhaarata",
+    "en": "Whenever goodness grows weak, Arjuna, I come.",
+    "who": "Krishna says",
+    "hi": "जब-जब धर्म कमज़ोर पड़ता है, हे अर्जुन, तब-तब मैं आता हूँ।"
+   },
+   "think": {
+    "q": "When something is not fair, what could you do?",
+    "opts": [
+     {
+      "i": "stand",
+      "l": "Go and stand close",
+      "r": "Just standing next to someone can help a lot. Have you ever felt that?"
+     },
+     {
+      "i": "stop",
+      "l": "Say stop, kindly",
+      "r": "That takes courage. Which words would you use?"
+     },
+     {
+      "i": "grown",
+      "l": "Get a grown-up",
+      "r": "That is a strong choice too. Who would you go to?"
+     }
+    ]
+   },
+   "try": {
+    "t": "This week, look for someone who needs a friend. Then go and be one.",
+    "btn": "I was a friend"
+   },
+   "note": "The verse ends with Krishna saying, I send myself forth. The next one, 4.8, gives the reasons: to protect the good, to destroy those who do wrong, and to set dharma firm again. The book says to help good people and make things right, and leaves out the destroying. Many families tell the stories of the avatars here. Veer is a helper, not an avatar."
+  },
+  {
+   "id": "l10",
+   "n": 10,
+   "ch": 4,
+   "ref": "4.38",
+   "title": "The Lamp of Knowing",
+   "idea": "Nothing cleans like knowing.",
+   "pages": [
+    {
+     "s": "lampK",
+     "t": "Krishna said, nothing in this world cleans like knowing. It makes everything clear."
+    },
+    {
+     "s": "dark",
+     "t": "Think of a room that has been dark for a hundred years. Light one little lamp, and the dark is gone!"
+    },
+    {
+     "s": "monster",
+     "t": "It is night. Veer sees a tall, thin monster behind the door. It does not move. It is waiting!"
+    },
+    {
+     "s": "hide",
+     "t": "His heart goes thump, thump, thump. He wants to hide. But he also wants to know."
+    },
+    {
+     "s": "torch",
+     "t": "So he turns on his torch. Click! The monster is only a long coat, with a hat on top."
+    },
+    {
+     "s": "coat",
+     "t": "Hello, coat, says Veer. And he laughs so loudly that Papa wakes up."
+    }
+   ],
+   "verse": {
+    "dev": [
+     "न",
+     "हि",
+     "ज्ञानेन",
+     "सदृशं",
+     "पवित्रमिह",
+     "विद्यते"
+    ],
+    "br": 4,
+    "iast": [
+     "na",
+     "hi",
+     "jñānena",
+     "sadṛśaṁ",
+     "pavitramiha",
+     "vidyate"
+    ],
+    "say": "na hi gyaanena sadrisham, pavitram iha vidyate",
+    "en": "Nothing in this world cleans like knowing.",
+    "who": "Krishna says",
+    "hi": "इस संसार में ज्ञान जैसा पवित्र करने वाला कुछ नहीं है।"
+   },
+   "think": {
+    "q": "What would you like to shine a light on?",
+    "opts": [
+     {
+      "i": "scary",
+      "l": "Something scary",
+      "r": "What is the smallest thing you could find out about it?"
+     },
+     {
+      "i": "new",
+      "l": "Something new",
+      "r": "Where could you look first? In a book, outside, or in a story someone tells you?"
+     },
+     {
+      "i": "wrong",
+      "l": "Something I got wrong",
+      "r": "Good! Mistakes show us where to point the torch. Where did it go wrong?"
+     }
+    ]
+   },
+   "try": {
+    "t": "Each day, find out one thing that you were not sure about.",
+    "btn": "I found out"
+   },
+   "note": "In the Gita, knowing means above all knowing who we truly are, and the verse says that it is found within, in time. The coat behind the door is a small first step towards that. The hundred-year-old dark room is an old way of explaining it, not a line from this verse."
+  },
+  {
+   "id": "l11",
+   "n": 11,
+   "ch": 5,
+   "ref": "5.10",
+   "title": "The Lotus Leaf",
+   "idea": "I can be in the pond and stay dry.",
+   "pages": [
+    {
+     "s": "pond",
+     "t": "Krishna said, think of a lotus leaf, Arjuna. It lives in the pond, with water all around it."
+    },
+    {
+     "s": "beads",
+     "t": "But when drops fall on the leaf, they roll away like tiny glass balls. The leaf does not get wet."
+    },
+    {
+     "s": "cricket",
+     "t": "Veer and his friends are playing cricket. Sam is too slow, says one boy. Do not let him play."
+    },
+    {
+     "s": "plip",
+     "t": "Say it too, Veer! The mean words fall on him, plip, plop. He could let them stick."
+    },
+    {
+     "s": "team",
+     "t": "But Veer lets them roll away. Sam can be on my team, he says."
+    },
+    {
+     "s": "six",
+     "t": "The pond is still the pond. The leaf is still dry. And Sam hits a great big six!"
+    }
+   ],
+   "verse": {
+    "dev": [
+     "लिप्यते",
+     "न",
+     "स",
+     "पापेन",
+     "पद्मपत्रमिवाम्भसा"
+    ],
+    "br": 4,
+    "iast": [
+     "lipyate",
+     "na",
+     "sa",
+     "pāpena",
+     "padmapatramivāmbhasā"
+    ],
+    "say": "lipyate na sa paapena, padma patram ivaambhasaa",
+    "en": "Wrong does not stick to them, just as water does not stick to a lotus leaf.",
+    "who": "Krishna says",
+    "hi": "उस पर पाप नहीं टिकता, जैसे कमल के पत्ते पर पानी नहीं टिकता।"
+   },
+   "think": {
+    "q": "Some words are sticky. What helps you let them roll away?",
+    "opts": [
+     {
+      "i": "breath",
+      "l": "One big breath",
+      "r": "Try one now. In, and out. Did anything change?"
+     },
+     {
+      "i": "true",
+      "l": "Asking, is it true?",
+      "r": "Clever question! If it is not true, does it need to stick?"
+     },
+     {
+      "i": "tell",
+      "l": "Telling someone",
+      "r": "Yes, words get lighter when you share them. Who would you tell?"
+     }
+    ]
+   },
+   "try": {
+    "t": "When a mean word comes, be a lotus leaf. Let it roll off, and do not pass it on.",
+    "btn": "I was a lotus leaf"
+   },
+   "note": "The first half says who the leaf is: someone who does their work, offers it to God and does not cling to it. The story uses only the picture of the leaf. If he is ready, add the first half in your own words."
+  },
+  {
+   "id": "l12",
+   "n": 12,
+   "ch": 6,
+   "ref": "6.35",
+   "title": "The Jumpy Mind",
+   "idea": "Minds jump. Practice brings them back.",
+   "pages": [
+    {
+     "s": "wind",
+     "t": "Arjuna said, my mind jumps about, Krishna! Holding it is like trying to hold the wind."
+    },
+    {
+     "s": "again",
+     "t": "You are right, said Krishna. It is hard. But with practice, again and again, you can do it."
+    },
+    {
+     "s": "tricky",
+     "t": "Veer is learning a new piece on the piano. One part is very tricky. Plink, plonk, oops!"
+    },
+    {
+     "s": "jumpy",
+     "t": "And his mind jumps away. What is for dinner? Is that a bird? Where are my skates?"
+    },
+    {
+     "s": "back",
+     "t": "Veer smiles, and he brings his mind back. Slowly now. Plink, plonk, plink. Once more."
+    },
+    {
+     "s": "sings",
+     "t": "On Monday it is bumpy. On Wednesday it is better. And on Sunday, the tricky part sings!"
+    }
+   ],
+   "verse": {
+    "dev": [
+     "अभ्यासेन",
+     "तु",
+     "कौन्तेय",
+     "वैराग्येण",
+     "च",
+     "गृह्यते"
+    ],
+    "br": 3,
+    "iast": [
+     "abhyāsena",
+     "tu",
+     "kaunteya",
+     "vairāgyeṇa",
+     "ca",
+     "gṛhyate"
+    ],
+    "say": "abhyaasena tu kaunteya, vairaagyena cha grihyate",
+    "en": "But with practice, Arjuna, and by letting go, you can hold it.",
+    "who": "Krishna says",
+    "hi": "पर हे अर्जुन, अभ्यास से और मोह छोड़ने से मन वश में आ जाता है।"
+   },
+   "think": {
+    "q": "When your mind jumps away, where does it go?",
+    "opts": [
+     {
+      "i": "food",
+      "l": "To food",
+      "r": "Hungry minds jump a lot! Does a little snack first help?"
+     },
+     {
+      "i": "ball",
+      "l": "To playing",
+      "r": "That is a fun place. Can you tell your mind, five more minutes, and then we will go?"
+     },
+     {
+      "i": "why",
+      "l": "Somewhere far away",
+      "r": "Ooh, where? Bring back a story about it, and then bring back your mind."
+     }
+    ]
+   },
+   "try": {
+    "t": "Pick one tricky thing. Practise it for five minutes every day this week.",
+    "btn": "I practised"
+   },
+   "note": "The verse names two helpers: practice, and vairagya, which means loosening your grip on what pulls you away. The story is mostly about the first. Arjuna's line about the wind is from 6.34."
+  },
+  {
+   "id": "l13",
+   "n": 13,
+   "ch": 0,
+   "ref": "",
+   "title": "Teach It Back",
+   "idea": "Five more stories. Now he is the teacher.",
+   "review": 1,
+   "recall": [
+    {
+     "s": "sock",
+     "q": "Veer threw his sock on the floor. What did Mini do?",
+     "a": "She threw her sock too! Somebody is always copying you."
+    },
+    {
+     "s": "newgirl",
+     "q": "Nobody was playing with Tara. What did Veer do?",
+     "a": "He went over and asked her to play. One smile, and then two."
+    },
+    {
+     "s": "monster",
+     "q": "What was the tall, thin monster behind the door?",
+     "a": "Only a coat! One little light, and the scary thing was gone."
+    },
+    {
+     "s": "beads",
+     "q": "What happens to water on a lotus leaf?",
+     "a": "It rolls away. Mean words can roll away too."
+    },
+    {
+     "s": "wind",
+     "q": "Arjuna said that his mind was hard to hold. Like what?",
+     "a": "Like the wind! But practice brings it back, again and again."
+    }
+   ],
+   "think": {
+    "q": "Which one did you try, and it worked?",
+    "opts": [
+     {
+      "s": "t8",
+      "l": "Somebody Is Copying You",
+      "r": "Who copied you? What did they do?"
+     },
+     {
+      "s": "t9",
+      "l": "When Good Grows Small",
+      "r": "Who did you help? What did their face look like?"
+     },
+     {
+      "s": "t10",
+      "l": "The Lamp of Knowing",
+      "r": "What did you find out? Was it a surprise?"
+     },
+     {
+      "s": "t11",
+      "l": "The Lotus Leaf",
+      "r": "Which words rolled away? How did that feel?"
+     },
+     {
+      "s": "t12",
+      "l": "The Jumpy Mind",
+      "r": "What did you practise? Show someone how it goes now."
+     }
+    ]
+   },
+   "try": {
+    "t": "Be the teacher this week. Each day, teach one lesson to someone in your family.",
+    "btn": "I was the teacher"
+   },
+   "note": "This week has no new verse. Let him teach it his way, and be a curious student: ask him why, and what would happen if. He is halfway through the book."
   }
  ],
  "later": [
-  [
-   5,
-   "The Clever Tortoise",
-   2,
-   "2.58"
-  ],
-  [
-   6,
-   "The Same You",
-   2,
-   "2.13"
-  ],
-  [
-   7,
-   "Looking back",
-   0,
-   ""
-  ],
-  [
-   8,
-   "Somebody Is Copying You",
-   3,
-   "3.21"
-  ],
-  [
-   9,
-   "When Good Grows Small",
-   4,
-   "4.7"
-  ],
-  [
-   10,
-   "The Lamp of Knowing",
-   4,
-   "4.38"
-  ],
-  [
-   11,
-   "The Lotus Leaf",
-   5,
-   "5.10"
-  ],
-  [
-   12,
-   "The Jumpy Mind",
-   6,
-   "6.35"
-  ],
-  [
-   13,
-   "Looking back",
-   0,
-   ""
-  ],
   [
    14,
    "The Taste in Water",
