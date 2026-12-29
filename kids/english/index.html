@@ -111,7 +111,9 @@ button{touch-action:manipulation}#les{-webkit-user-select:none;user-select:none;
 .go.txt{height:70px}
 .go:active,.alt:active i{transform:translateY(3px)}
 .go[disabled]{background:#cfc6e0;box-shadow:0 6px 0 #b0a5c7;cursor:default}
-.go.rec{background:#fff;color:var(--red);box-shadow:0 0 0 5px var(--red),0 0 0 calc(5px + var(--lv,0)*26px) #d6333f44}
+.pr p small{display:block;font-size:14px;color:#e9e0ff;margin-top:6px}
+.go.soon{opacity:.6}
+.go.rec{background:#fff;color:var(--red);box-shadow:0 0 0 5px var(--red),0 0 0 13px #d6333f44}
 .nomic{font-size:15px;line-height:1.35;color:var(--soft);text-align:center;margin:6px 0 0}
 /* talk with Mithu */
 .chat{position:absolute;inset:62px 0 40px;overflow:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:8px 16px}
@@ -202,11 +204,13 @@ body{font-size:20px}.hw{max-width:800px}
 .tree button.now{animation:bob 2.600s ease-in-out infinite}
 .shake{animation:sh .4s}
 .pop{animation:pop .5s cubic-bezier(.3,1.500,.5,1)}
+.go.rec{animation:ls 1.500s ease-in-out infinite}
 .hint i.tk{animation:tk .42s ease-in-out infinite alternate}
 }
 @keyframes bob{50%{transform:translate(-50%,-52%)}}
 @keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @keyframes pop{0%{transform:scale(.7)}}
+@keyframes ls{50%{box-shadow:0 0 0 5px var(--red),0 0 0 24px #d6333f33}}
 @keyframes tk{to{transform:translateY(-4px)}}
 </style>
 </head>
@@ -248,12 +252,15 @@ body{font-size:20px}.hw{max-width:800px}
     <p id="wl"></p>
     <h3>Recordings</h3>
     <p>They stay on this phone or iPad. Nothing is sent anywhere.</p>
+    <button type="button" class="pill" id="mic" style="width:100%">Check the microphone</button>
+    <p id="micr" role="status"></p>
     <button type="button" class="del" id="del">Delete all recordings</button>
   </div></section>
 </main>
 <div id="les" hidden><div class="sc" id="sc"></div></div>
 <script src="art.js"></script>
 <script src="letters.js"></script>
+<script src="mic.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
