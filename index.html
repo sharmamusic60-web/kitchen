@@ -156,6 +156,7 @@ html.mt .pop,html.mt .rp{animation-duration:3s!important}
 @keyframes mDone{0%{transform:scale(1)}40%{transform:scale(.98)}100%{transform:none}}
 @keyframes mRip{to{transform:scale(28);opacity:0}}
 @media(prefers-reduced-motion:reduce){.scrollbar,.nextup .bar{display:none}}
+.pbnote{background:#fff2c6;color:#3a2a00;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-weight:600}.pbnote small{display:block;font-weight:400}.pbday{margin:2px 0 8px;color:#b5540a;font-weight:700}.pbday small{display:block;font-weight:400}
 .nextup{background:var(--hi);color:var(--hiInk);border-radius:16px;padding:14px 16px;margin:0 0 14px}
 .nextup b{display:block;font:800 20px/1.3 "Baloo 2",sans-serif}
 .nextup .go{display:inline-block;margin-top:8px;background:var(--hiInk);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
@@ -298,6 +299,10 @@ header.band.photo.alt::before{opacity:1}
 <script>
 {
 const wd=(new Date().getDay()+6)%7;
+// PLAN B START: menu version B. starts = first day, ends = first day back on the usual menu ('' = open). starts:'' turns it off.
+const PLAN_B={starts:'2027-01-08',ends:''};
+const planB=d=>{const z=n=>String(n).padStart(2,'0'),k=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;return !!PLAN_B.starts&&k>=PLAN_B.starts&&(!PLAN_B.ends||k<PLAN_B.ends)};
+// PLAN B END
 const menu=[
  ['Monday','सोमबार',['Moong chilla stuffed with paneer and palak','मुगीको चिल्ला, पनिर-पालुङ्गो भरेर'],['Sarson saag, mooli salad, chaach','तोरीको साग, मुलाको सलाद, मही'],['Tomato-carrot','गोलभेडा-गाजर'],['Cucumber','काँक्रो'],['Mexican bowl: spiced paneer, corn, peppers, salsa and hung curd', 'मेक्सिकन बाउल: मसाला पनिर, मकै, भेडे खुर्सानी, साल्सा र हङ कर्ड (बाक्लो दही)'],'ABC',['2 makki or protein-atta roti, no ghee','2 मकै वा प्रोटीन आटाको रोटी, घिउ नहालेको'],['2 to 3 makki or protein-atta roti, 1 tsp ghee is fine','2-3 मकै वा प्रोटीन आटाको रोटी, 1 चम्चा घिउ ठीक छ'],['no roti, big salad', 'रोटी नदिने, ठूलो प्लेट सलाद'],['with a bowl of rice or 2 roti', 'साथमा एक कचौरा भात वा 2 वटा रोटी'],['100 g paneer', '100 ग्राम पनिर'],null,null],
  ['Tuesday','मङ्गलबार',['Ragi-besan chilla with onion and tomato','रागी-बेसनको चिल्ला, प्याज-गोलभेडा हालेर'],['Methi matar, dal','मेथी केराउ, दाल'],['Palak','पालुङ्गो'],['Beetroot','चुकन्दर'],['Chilli soya with stir-fried vegetables, Indo-Chinese style', 'चिली सोया, भुटेको तरकारीसँग, इन्डो-चाइनिज स्टाइल'],'fruit',['2 protein-atta roti, no ghee','2 प्रोटीन आटाको रोटी, घिउ नहालेको'],['2 to 3 roti, 1 tsp ghee is fine','2-3 रोटी, 1 चम्चा घिउ ठीक छ'],['no roti, extra stir-fried vegetables', 'रोटी नदिने, धेरै भुटेको तरकारी'],['with a bowl of rice', 'साथमा एक कचौरा भात'],['50 g dry soya', '50 ग्राम सुकेको सोया'],null,null],
@@ -339,8 +344,9 @@ const lunch=(d,r)=>[`${d[3][0]}${d[5]?`, ${LW(d[5][0])} raita`:''}, ${r[0]}`,`${
 document.getElementById('menu').innerHTML=[0,1,2,3,4,5,6].map(k=>[dayMenu(addDays(NOW,k)),k]).map(([d,i])=>{
 const pr=d[12];
 const fr=d[7]==='ABC'?['ABC juice, 150 ml, no sugar','ABC जुस 150 मिलि, चिनी नहालेको']:['Guava, orange or amla','अम्बा, सुन्तला वा अमला'];
-const row=(t,th,u,uh,n,nh)=>`<dt>${t}<br>${th}</dt><dd><p class="who"><b>Umesh bhaiya:</b> ${u}<small lang="ne">उमेश दाइ: ${uh}</small></p><p class="who"><b>Neha bhabhi:</b> ${n}<small lang="ne">नेहा भाउजू: ${nh}</small></p></dd>`;
-return `<article class="${i===0?'today':''}"><h4>${d[0]} · ${d[1]}</h4><dl>
+const pb=planB(addDays(NOW,i));
+const row=(t,th,u,uh,n,nh)=>`<dt>${t}<br>${th}</dt><dd>${pb?'':`<p class="who"><b>Umesh bhaiya:</b> ${u}<small lang="ne">उमेश दाइ: ${uh}</small></p>`}<p class="who"><b>Neha bhabhi:</b> ${n}<small lang="ne">नेहा भाउजू: ${nh}</small></p></dd>`;
+return `<article class="${i===0?'today':''}"><h4>${d[0]} · ${d[1]}</h4>${pb?'<p class="pbday">Only Neha bhabhi\'s food today<small lang="ne">आज नेहा भाउजूको मात्र खाना</small></p>':''}<dl>
 ${row('Breakfast','नास्ता',bU(d)[0],bU(d)[1],bN(d)[0],bN(d)[1])}
 ${row('11 AM','11 बजे',fr[0],fr[1],`${fr[0]}, a bowl of curd`,`${fr[1]}, एक कचौरा दही`)}
 ${row('Lunch','दिउँसो',lunch(d,d[8])[0],lunch(d,d[8])[1],lunch(d,d[9])[0],lunch(d,d[9])[1])}
@@ -364,6 +370,16 @@ const GX=[
  [['Rajma 250 g, lobia 250 g, kala chana 250 g','राजमा 250 ग्राम, बोडी 250 ग्राम, कालो चना 250 ग्राम'],['Whole urad 200 g, whole green moong 250 g','साबुत मास 200 ग्राम, साबुत हरियो मुग 250 ग्राम'],['Oats 500 g, sooji 500 g, peanuts 250 g','ओट्स 500 ग्राम, सुजी 500 ग्राम, बदाम 250 ग्राम'],['Pumpkin 1 kg, mushrooms 400 g, lettuce 1','फर्सी 1 किलो, च्याउ 400 ग्राम, लेट्युस 1'],['Mozzarella 100 g, dry yeast 1 small pack','मोजरेला 100 ग्राम, सुख्खा खमिर 1 सानो प्याकेट'],['Paneer 200 g more (1.2 kg this week)','पनिर 200 ग्राम बढी (यो हप्ता 1.2 किलो)']],
  [['Kabuli chana 500 g, arhar dal 500 g, whole masoor 250 g','काबुली चना 500 ग्राम, रहर दाल 500 ग्राम, साबुत मसुर 250 ग्राम'],['Rava 500 g, oats 250 g, peanuts 250 g','रवा 500 ग्राम, ओट्स 250 ग्राम, बदाम 250 ग्राम'],['Fruit salt (Eno) 1 small pack, sambar powder, achar masala','फ्रुट सल्ट (इनो) 1 सानो प्याकेट, साम्भर मसला, अचार मसला'],['Curry leaves, mustard seeds, dried basil','करी पात, रायो, सुकेको बेसिल'],['Light coconut milk 200 ml: green dot, no egg','हलुका नरिवलको दूध 200 मिलि: हरियो चिन्ह, अण्डा बिना'],['Sweet potato 1 kg, baingan 1 kg','सखरखण्ड 1 किलो, भान्टा 1 किलो'],['4 pav from the bakery, eggless','बेकरीबाट 4 वटा पाउ, अण्डा बिना'],['Paneer 300 g more (1.3 kg this week)','पनिर 300 ग्राम बढी (यो हप्ता 1.3 किलो)']]
 ];
+const AQ={'Sarson 2 kg, bathua 500 g':[1,250],'Palak 1.5 kg, methi 4 bunches':[1,2],'Carrots 3 kg':[1.5],'Tomatoes 3 kg':[1.5],'Onions 2 kg':[1],'Beetroot 1.5 kg':[1],'Mooli 1 kg, cucumber 2 kg':[0.5,1],'Gobhi 2, lauki 1, bhindi 500 g, cabbage 1':[1,1,250,1],'Green peas 1 kg':[0.5],'Capsicum 4':[2],
+ 'Apples 1 kg (for ABC juice)':[0.5],'Guava, oranges or amla 2 kg':[1],'Toned milk 2 litres a day (tea, curd, Neha)':[1.5],'Paneer 1 kg, in two lots':[0.5],
+ 'Protein atta 2 kg':[1],'Makki atta 1 kg':[0.5],'Besan 1 kg':[0.5],'Ragi flour 500 g':[250],'Daliya 750 g, poha 500 g':[null,250],
+ 'Yellow moong dal 1 kg':[0.5],'Chana dal 250 g, masoor dal 250 g':[150,150],'Soya chunks 500 g':[200],'Roasted chana 500 g':[250],'Makhana 200 g':[100],
+ '4 big capsicums for stuffing, red and yellow peppers 2':[2,1],'Spring onion 2 bunches, lettuce 1':[1,1],'Rajma 500 g, kabuli chana 750 g (chole and hummus)':[250,400],'Frozen sweet corn 750 g':[400],
+ 'Rajma 250 g, lobia 250 g, kala chana 250 g':[150,150,150],'Whole urad 200 g, whole green moong 250 g':[100,150],'Oats 500 g, sooji 500 g, peanuts 250 g':[250,250,150],'Pumpkin 1 kg, mushrooms 400 g, lettuce 1':[0.5,200,1],'Mozzarella 100 g, dry yeast 1 small pack':[50,1],'Paneer 200 g more (1.2 kg this week)':[100,0.6],
+ 'Kabuli chana 500 g, arhar dal 500 g, whole masoor 250 g':[250,250,150],'Rava 500 g, oats 250 g, peanuts 250 g':[250,150,150],'Sweet potato 1 kg, baingan 1 kg':[0.5,0.5],'4 pav from the bakery, eggless':[2],'Paneer 300 g more (1.3 kg this week)':[150,0.65]};
+const AX=/^Whey and yeast protein/;
+const swapN=(t,a)=>{let k=0;return t.replace(/\d+(\.\d+)?/g,m=>{const v=a[k++];return v==null?m:String(v)})};
+const forNeha=list=>list.map(x=>AX.test(x[0])?null:AQ[x[0]]?[swapN(x[0],AQ[x[0]]),swapN(x[1],AQ[x[0]])]:x);
 G.push([NOW.getDay()===0?'Extras for the coming week':'Extras for this week',NOW.getDay()===0?'आउने हप्ताको छुट्टै सामान':'यो हप्ताको छुट्टै सामान',GX[planWeek]]);
 const PC=[['Every night','हरेक राति','Set curd','दही जमाउनुहोस्'],['Soya days','सोया पकाउने दिन','Soak the soya at the 5 PM soup alarm, or at noon for a soya lunch','बेलुका 5 बजे सुपको अलार्ममा सोया भिजाउनुहोस्, दिउँसो सोया छ भने 12 बजे']];
 const PW=[
@@ -372,15 +388,16 @@ const PW=[
  [['Monday night','सोमबार राति','Soak chana for Tuesday lunch','मंगलबार दिउँसोका लागि चना भिजाउनुहोस्'],['Wednesday 1 PM','बुधबार 1 बजे','Soak moong dal for the dinner wrap','बेलुकाको र्‍यापका लागि मुगको दाल भिजाउनुहोस्'],['Thursday night','बिहीबार राति','Soak whole masoor for Friday lunch','शुक्रबार दिउँसोका लागि साबुत मसुर भिजाउनुहोस्'],['Friday 5 PM','शुक्रबार 5 बजे','Coat the paneer for the steak','स्टेकका लागि पनिरमा मसला लगाउनुहोस्']]
 ];
 const P=PC.concat(PW[planWeek]);
+const AWG=planB(NOW);if(AWG)G.forEach(g=>g[2]=forNeha(g[2]));
 document.querySelectorAll('.recipes[data-week]').forEach(el=>{el.hidden=+el.dataset.week!==planWeek});
 let T={};try{T=JSON.parse(localStorage.getItem('fam-groc')||'{}')}catch(e){T={}}
 const box=document.getElementById('groc');
-box.innerHTML=G.map((g,i)=>`<fieldset><legend>${g[0]} · ${g[1]}</legend>${g[2].map((x,j)=>`<label><input type="checkbox" id="g-${i}-${j}${i===G.length-1?'-w'+planWeek:''}" ${T['g-'+i+'-'+j+(i===G.length-1?'-w'+planWeek:'')]?'checked':''}><span>${x[0]}<small lang="ne">${x[1]}</small></span></label>`).join('')}</fieldset>`).join('');
+box.innerHTML=G.map((g,i)=>`<fieldset><legend>${g[0]} · ${g[1]}</legend>${g[2].map((x,j)=>!x?'':`<label><input type="checkbox" id="g-${i}-${j}${i===G.length-1?'-w'+planWeek:''}" ${T['g-'+i+'-'+j+(i===G.length-1?'-w'+planWeek:'')]?'checked':''}><span>${x[0]}<small lang="ne">${x[1]}</small></span></label>`).join('')}</fieldset>`).join('');
 const put=()=>{try{localStorage.setItem('fam-groc',JSON.stringify(T))}catch(e){}};
 box.addEventListener('change',e=>{T[e.target.id]=e.target.checked;put()});
 document.getElementById('groc-clear').addEventListener('click',()=>{T={};put();box.querySelectorAll('input').forEach(c=>c.checked=false)});
 document.getElementById('prep').innerHTML=P.map(x=>`<li><b>${x[0]}:</b> ${x[2]}<small lang="ne">${x[1]}: ${x[3]}</small></li>`).join('');
-addEventListener('claude:export',e=>e.detail.setRows('#groc',G.flatMap((g,i)=>g[2].map((x,j)=>({Group:g[0],Item:x[0],Nepali:x[1],Have:T['g-'+i+'-'+j]?'yes':'no'})))));
+addEventListener('claude:export',e=>e.detail.setRows('#groc',G.flatMap((g,i)=>g[2].map((x,j)=>x&&({Group:g[0],Item:x[0],Nepali:x[1],Have:T['g-'+i+'-'+j]?'yes':'no'})).filter(Boolean))));
 }
 // MOTION START
 try{
@@ -416,6 +433,20 @@ if(ok){
 }catch(e){}
 // MOTION2 END
 
+// PLAN B2 START
+if(planB(NOW)){
+ const pbx=document.getElementById('pbx');if(pbx)pbx.replaceWith(...pbx.children);
+ const cw=document.querySelector('#v-cook .wrap');
+ if(cw){const b=document.createElement('p');b.className='pbnote';b.innerHTML='Cook only Neha bhabhi\'s food for now, her full share. The menu and grocery amounts below are already for her alone; the children eat as before.<small lang="ne">अहिले नेहा भाउजूको मात्र खाना पकाउनुहोस्, उहाँको पूरा भाग। तलको मेनु र सामान उहाँको लागि मात्र हो; बच्चाहरूले पहिले जस्तै खान्छन्।</small>';cw.prepend(b)}
+ const por=document.querySelector('.por>div');if(por&&/Umesh/.test(por.textContent))por.hidden=true;
+ document.querySelectorAll('ol.rules li').forEach(li=>{if(/^Umesh's tea/.test(li.textContent.trim()))li.hidden=true});
+ const gs=document.querySelector('#groc');const sp=gs&&gs.previousElementSibling;if(sp&&sp.classList.contains('sub'))sp.innerHTML='Amounts for one week for Neha bhabhi. Add more for the rest of the family. Check on Sunday evening, buy fresh things twice a week. Ticks stay on this phone only.<small lang="ne">एक हप्ताको सामान, नेहा भाउजूको लागि मात्र।</small>';
+ const wn=[...document.querySelectorAll('#v-umesh p.note')].find(p=>/DLF club/.test(p.textContent));
+ if(wn)wn.textContent='Use any gym you can get to, or the no-weights routine below. Walk instead of running or jumping for the first two months.';
+ document.querySelectorAll('#v-umesh .wk b').forEach(b=>{b.textContent=b.textContent.replace('(club)','(any gym)');if(/^At home/.test(b.textContent)){b.textContent='No weights, 3 rounds';const ul=b.nextElementSibling;if(ul)ul.innerHTML='<li>Chair squats, 15</li><li>Push-ups against a table or wall, 12</li><li>Backpack rows, with water bottles inside, 12 each arm</li><li>Reverse lunges, holding a chair, 10 each leg</li><li>Glute bridge, 15</li><li>Plank, 30 seconds</li>'}});
+ const ml=document.querySelector('#m-umesh');if(ml){const n=document.createElement('p');n.className='note';n.textContent='Weigh on the same scale every Friday. Two scales can read a little differently, so judge the trend from one scale.';ml.after(n)}
+}
+// PLAN B2 END
 // GROC END
 // ALERTS START
 {
